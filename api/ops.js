@@ -20,7 +20,7 @@ module.exports = async (req, res) => {
     const d = day();
     const jobs = admin ? st.jobs.filter(j => j.date >= day(-7)) : st.jobs.filter(j => j.tech === me && j.date >= d);
     const parts = admin ? st.parts.slice(-200) : st.parts.filter(p => p.by === me).slice(-50);
-    const techs = Object.keys(TECH_NAMES).concat(users.filter(x => x.r === 'tech').map(x => x.u)).filter((v, i, a) => a.indexOf(v) === i).map(u => ({ u, n: nm(users, u), acct: users.some(x => x.u === u) }));
+    const techs = Object.keys(TECH_NAMES).concat(users.filter(x => x.r === 'tech' && !x.off).map(x => x.u)).filter((v, i, a) => a.indexOf(v) === i).map(u => ({ u, n: nm(users, u), acct: users.some(x => x.u === u) }));
     return res.json({ ok: true, me, role, day: d, jobs, parts, catalog: PARTS, sups: SUPS, techs, push: !!(st.subs[me] || []).length });
   }
   if (req.method !== 'POST' || !sameOrigin(req)) return res.status(405).json({ ok: false });
@@ -93,6 +93,12 @@ module.exports = async (req, res) => {
       await pushTo(st, [j.tech], { title: 'زيارة جديدة', body: `${j.c.ar} — ${d === day() ? 'اليوم' : d} ${j.time}`, url: '/admin' });
       await saveState(st);
       return res.json({ ok: true, job: j });
+    }
+    case 'jobDel': {
+      if (!admin || !job) return res.status(403).json({ ok: false });
+      st.jobs = st.jobs.filter(j => j.id !== job.id);
+      await saveState(st);
+      return res.json({ ok: true });
     }
     default: return res.status(400).json({ ok: false });
   }

@@ -44,13 +44,13 @@ async function read(req) {
   if (d.exp < Date.now()) return null;
   const users = await loadUsers();
   const user = users.find(x => x.u === d.u);
-  return user ? { user, c: !!d.c, users } : null;
+  return user && !user.off ? { user, c: !!d.c, users } : null;
 }
 const hash = (pw, salt) => crypto.scryptSync(String(pw), salt, 32).toString('hex');
 async function check(u, pw) {
   const users = await loadUsers();
   const x = users.find(y => y.u === String(u || '').trim().toLowerCase());
-  if (!x) return null;
+  if (!x || x.off) return null;
   const h = Buffer.from(hash(pw || '', x.s), 'hex'), t = Buffer.from(x.h, 'hex');
   return t.length === h.length && crypto.timingSafeEqual(t, h) ? x : null;
 }

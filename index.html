@@ -55,9 +55,9 @@ label.l{display:block;font-size:14px;color:var(--mu);margin:12px 0 4px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;white-space:nowrap}
 .logo img{display:block;height:40px;width:auto}.logo i{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,#f4f5f6,#9ea4ab);display:grid;place-items:center;color:#1b2027;font-style:normal;font-weight:700}
 #site nav{display:flex;gap:18px;margin-inline-start:auto;font-size:15px}
-#site nav a{color:var(--pt);text-decoration:none;opacity:.85}
+#site nav a{color:var(--pt);text-decoration:none;opacity:.85;white-space:nowrap}#adB{white-space:nowrap}
 #site nav a:hover{opacity:1}
-@media(max-width:900px){#site nav{display:none}#site header .tools{margin-inline-start:auto}}
+@media(max-width:1180px){#site nav{display:none}#site header .tools{margin-inline-start:auto}}
 .hero{position:relative;overflow:hidden;color:#f2f3f4;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:32px;align-items:center;padding:clamp(32px,5vw,80px) max(5vw,16px);background:radial-gradient(900px 520px at 78% 18%,#5a421455 0%,transparent 62%),linear-gradient(rgba(10,10,12,.80),rgba(10,10,12,.90)),url(img/hero.jpg) center/cover,#0d1115}
 .hero::before{content:'';position:absolute;inset:0;background:linear-gradient(#ffffff08 1px,transparent 1px) 0 0/100% 56px,linear-gradient(90deg,#ffffff08 1px,transparent 1px) 0 0/56px 100%;mask-image:radial-gradient(ellipse at 60% 40%,#000 30%,transparent 75%);pointer-events:none}
 .hero>*{position:relative}
@@ -102,6 +102,42 @@ label.l{display:block;font-size:14px;color:var(--mu);margin:12px 0 4px}
 .prt svg{aspect-ratio:300/200;background:radial-gradient(circle at 50% 40%,#2a3442,#12161b 75%)}
 .ph{position:relative;display:block}.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}.big .ph{border-radius:14px;overflow:hidden;margin:10px 0}.big .ph svg{margin:0}
 .big svg{width:100%;height:auto;border-radius:14px;display:block;margin:10px 0}
+.offs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
+.offs button{all:unset;cursor:pointer;position:relative;border-radius:20px;overflow:hidden;min-height:230px;display:flex;flex-direction:column;justify-content:flex-end;padding:22px;color:#fff;background:linear-gradient(180deg,rgba(10,10,12,.1),rgba(10,10,12,.85)),var(--bgi,linear-gradient(135deg,#2a2416,#0d1115));background-size:cover;background-position:center;transition:transform .2s,box-shadow .2s}
+.offs button:hover{transform:translateY(-4px);box-shadow:0 24px 50px -24px #c89a32}
+.offs .bd{position:absolute;top:16px;inset-inline-start:16px;background:var(--gold);color:#1a1206;font-size:14px}
+.offs h3{font-size:22px;margin-bottom:6px}.offs p{margin:0;color:#e4e0d6;font-size:15px}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.why button{all:unset;cursor:pointer;display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:start;background:var(--pn);border:1px solid var(--ln);border-radius:18px;padding:20px;transition:border-color .2s}
+.why button:hover{border-color:#c89a32}
+.why i{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-style:normal;font-size:24px;background:var(--acs)}
+.why h3{font-size:18px;margin-bottom:4px}.why p{margin:0;color:var(--mu);font-size:15px}
+.brands{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:center;align-items:center;padding:22px max(5vw,16px);background:#0d1115;color:#c9b88f;font:600 20px Inter,sans-serif;letter-spacing:.5px}
+.brands span:first-child{font:600 15px 'IBM Plex Sans Arabic',sans-serif;color:#8f97a1;width:100%;text-align:center}
+.proc{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;position:relative}
+.proc>div{position:relative;background:var(--pn);border:1px solid var(--ln);border-radius:18px;padding:18px}
+.proc b.n{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--gold);color:#1a1206;font:700 18px Inter;margin-bottom:10px}
+.proc h3{font-size:17px;margin-bottom:4px}.proc p{margin:0;color:var(--mu);font-size:14px}
+@media(max-width:900px){.proc{grid-template-columns:1fr 1fr}}@media(max-width:520px){.proc{grid-template-columns:1fr}}
+.calc{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px;align-items:stretch}
+.calc .res{background:radial-gradient(400px 220px at 80% 0%,#5a4214,transparent 70%),#12161b;color:#f2f3f4;border-radius:20px;padding:26px;display:grid;gap:10px;align-content:center}
+.calc .res b{font:700 clamp(30px,4vw,44px) Inter,sans-serif;color:#f0d9a6}
+.calc .res span{color:#aab3bd;font-size:14px}
+input[type=range]{width:100%;accent-color:#c89a32;height:32px}
+@media(max-width:820px){.calc{grid-template-columns:1fr}}
+.wks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:12px}
+.wks figure{margin:0;border-radius:16px;overflow:hidden;background:var(--pn);border:1px solid var(--ln);cursor:pointer}
+.wks img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}.wks figcaption{padding:10px 12px;font-size:14px;color:var(--mu)}
+.faq{display:grid;gap:10px;max-width:900px}
+.faq details{background:var(--pn);border:1px solid var(--ln);border-radius:14px;padding:4px 18px}
+.faq summary{cursor:pointer;font-weight:600;padding:14px 0;min-height:44px;list-style:none;display:flex;justify-content:space-between;gap:10px}
+.faq summary::after{content:'+';color:#c89a32;font-size:22px;line-height:1}.faq details[open] summary::after{content:'−'}
+.faq p{margin:0 0 14px;color:var(--mu)}
+.stick{display:none}
+@media(max-width:760px){.stick{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;inset-inline:0;bottom:0;z-index:30;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(13,17,21,.92);backdrop-filter:blur(10px);border-top:1px solid #ffffff1a}#site footer{padding-bottom:90px}}
+.wa{position:fixed;bottom:22px;inset-inline-end:22px;z-index:31;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 12px 30px #0006}
+.wa svg{width:30px;height:30px}
+@media(max-width:760px){.wa{bottom:86px}}
 .svc h3{font-size:19px}.svc p{margin:0;color:var(--mu);font-size:15px}
 .pk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
 .pk>div{background:var(--pn);border:1px solid var(--ln);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px;cursor:pointer}
@@ -128,7 +164,7 @@ footer b{color:#f2f3f4}
 <header>
   <a class="logo" href="/" aria-label="Platinumlift"><img src="img/logo.png" alt="Platinumlift" width="146" height="45"></a>
   <nav>
-    <a href="#svc" data-t="nSvc"></a><a href="#cabs" data-t="nCab"></a><a href="#parts" data-t="nPrt"></a><a href="#how" data-t="nHow"></a><a href="#pk" data-t="nPk"></a><a href="#rep" data-t="nRep"></a><a href="#trk" data-t="nTrk"></a><a href="#quote" data-t="nQuote"></a>
+    <a href="#offers" data-t="nOff"></a><a href="#svc" data-t="nSvc"></a><a href="#new" data-t="nNew"></a><a href="#cabs" data-t="nCab"></a><a href="#calc" data-t="nCalc"></a><a href="#rep" data-t="nRep"></a><a href="#quote" data-t="nQuote"></a>
   </nav>
   <div class="tools">
     <button class="ib" id="lgB" aria-label="language"><b style="font-size:14px" id="lgL">EN</b></button>
@@ -178,11 +214,23 @@ footer b{color:#f2f3f4}
 </section>
 
 <div class="emg"><span data-t="emgT"></span><a class="btn sm" href="#rep" id="emgB" data-t="emgB"></a></div>
+<section class="band" id="offers"><h2 data-t="offT"></h2><p class="sub" data-t="offP"></p><div class="offs" id="offL"></div><p class="sample" id="offS" data-t="offSample"></p></section>
+<section class="band" id="why" style="background:var(--pn)"><h2 data-t="whyT"></h2><p class="sub" data-t="whyP"></p><div class="why" id="whyL"></div></section>
+<div class="brands"><span data-t="brT"></span><span>OTIS</span><span>KONE</span><span>Schindler</span><span>MITSUBISHI</span><span>HYUNDAI</span><span>FUJI</span><span>Thyssenkrupp</span></div>
 
 <section class="band" id="svc"><h2 data-t="svcT"></h2><p class="sub" data-t="svcP"></p><div class="svc" id="svcL"></div></section>
+<section class="band" id="new"><h2 data-t="newT"></h2><p class="sub" data-t="newP"></p><div class="proc"><div><b class="n">1</b><h3 data-t="n1"></h3><p data-t="n1p"></p></div><div><b class="n">2</b><h3 data-t="n2"></h3><p data-t="n2p"></p></div><div><b class="n">3</b><h3 data-t="n3"></h3><p data-t="n3p"></p></div><div><b class="n">4</b><h3 data-t="n4"></h3><p data-t="n4p"></p></div><div><b class="n">5</b><h3 data-t="n5"></h3><p data-t="n5p"></p></div></div><div style="margin-top:18px"><a class="btn" href="#quote" id="newCta" data-t="newCta"></a></div></section>
 <section class="band" id="cabs" style="background:var(--pn)"><h2 data-t="cabT"></h2><p class="sub" data-t="cabP"></p><div class="gal" id="cabL"></div><p class="sample" data-t="illus"></p></section>
 <section class="band" id="parts"><h2 data-t="prtT"></h2><p class="sub" data-t="prtP"></p><div class="gal prt" id="prtL"></div><p class="sample" data-t="illus"></p></section>
 
+<section class="band" id="calc" style="background:var(--pn)"><h2 data-t="calcT"></h2><p class="sub" data-t="calcP"></p>
+<div class="calc"><div class="box" style="background:var(--bg)">
+<label class="l" for="cN"><span data-t="calcN"></span>: <b class="num" id="cNv">3</b></label><input type="range" id="cN" min="1" max="50" value="3">
+<label class="l" data-t="calcPk"></label><div class="chips" id="cPk"></div>
+<label class="l" data-t="calcTerm"></label><div class="chips" id="cTm"></div>
+</div><div class="res"><span data-t="calcMo"></span><b id="cMo"></b><span data-t="calcYr"></span><b id="cYr" style="font-size:clamp(22px,3vw,30px)"></b><span id="cDs"></span><a class="btn" href="#quote" id="calcCta" data-t="calcCta" style="margin-top:8px"></a></div></div>
+<p class="sample" data-t="calcNote"></p></section>
+<section class="band" id="works" hidden><h2 data-t="worksT"></h2><div class="wks" id="wkL"></div></section>
 <section class="band" id="how"><h2 data-t="howT"></h2><p class="sub" data-t="howP"></p><div class="steps"><div><h3 data-t="s1"></h3><p data-t="s1p"></p></div><div><h3 data-t="s2"></h3><p data-t="s2p"></p></div><div><h3 data-t="s3"></h3><p data-t="s3p"></p></div></div></section>
 
 <section class="band" id="pk" style="background:var(--pn)"><h2 data-t="pkT"></h2><p class="sub" data-t="pkP"></p><div class="pk" id="pkL"></div><p class="sample" data-t="sample"></p></section>
@@ -220,36 +268,57 @@ footer b{color:#f2f3f4}
   </form>
 </section>
 
-<footer><div><img src="img/logo.png" alt="Platinumlift" width="160" height="49" style="display:block;margin-bottom:6px"><b data-t="brand"></b><br><span data-t="fAddr"></span></div><div><span data-t="fPh"></span> 0555 000 111 · info@platinumlift.net<br><span class="sample" style="color:#8b939c" data-t="sample"></span></div><div>© 2026 <span data-t="brand"></span> — by NEXORA. <span data-t="rights"></span><br><a href="/admin" style="color:#cfd5dc" data-t="admin"></a></div></footer>
+<section class="band" id="faq"><h2 data-t="faqT"></h2><div class="faq"><details><summary data-t="q1"></summary><p data-t="a1"></p></details><details><summary data-t="q2"></summary><p data-t="a2"></p></details><details><summary data-t="q3"></summary><p data-t="a3"></p></details><details><summary data-t="q4"></summary><p data-t="a4"></p></details><details><summary data-t="q5"></summary><p data-t="a5"></p></details><details><summary data-t="q6"></summary><p data-t="a6"></p></details></div></section>
+<div class="stick"><a class="btn" href="#quote" data-t="stQ"></a><a class="btn rd" href="#rep" id="stE" data-t="stE"></a></div>
+<a class="wa" id="waB" hidden target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.8-1.1-4.6-4-4.8-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.5.5c-.2.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l2 .9c.3.2.5.2.6.4 0 .1 0 .7-.2 1.2z"/></svg></a>
+<footer><div><img src="img/logo.png" alt="Platinumlift" width="160" height="49" style="display:block;margin-bottom:6px"><b data-t="brand"></b><br><span data-t="fAddr"></span></div><div><span data-t="fPh"></span> <span id="fPhone" class="num">0555 000 111</span> · <span id="fEmail">info@platinumlift.net</span><br><span class="sample" style="color:#8b939c" data-t="sample"></span></div><div>© 2026 <span data-t="brand"></span> — by NEXORA. <span data-t="rights"></span><br><a href="/admin" style="color:#cfd5dc" data-t="admin"></a></div></footer>
 </div>
 
 <!-- ============ LOGIN ============ -->
 <div id="login" hidden>
 <style>
-#login{position:fixed;inset:0;z-index:60;background:radial-gradient(ellipse at 30% 20%,#2a323d,#0d1014 70%);display:grid;place-items:center;padding:16px}
-#login form{background:var(--pn);width:min(420px,100%);border-radius:20px;padding:28px;box-shadow:0 30px 80px #0008}
-#login h2{font-size:28px;margin:10px 0 2px}
+#login{position:fixed;inset:0;z-index:60;background:radial-gradient(ellipse at 30% 20%,#2a2416,#0b0d10 70%);display:grid;place-items:center;padding:16px;overflow:auto}
+.lgw{width:min(960px,100%);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);border-radius:26px;overflow:hidden;background:var(--pn);box-shadow:0 40px 100px #000a}
+.lgv{position:relative;color:#f2f3f4;padding:40px;display:flex;flex-direction:column;justify-content:space-between;gap:30px;min-height:560px;background:linear-gradient(165deg,rgba(11,13,16,.55),rgba(11,13,16,.85) 60%,rgba(120,88,24,.75)),url(img/hero.jpg) center/cover}
+.lgv h2{font-size:clamp(28px,3vw,38px);line-height:1.15;margin:0 0 10px}.lgv p{color:#cfd5dc;margin:0}
+.lgv ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}.lgv li{display:flex;gap:10px;align-items:center;font-size:15px;color:#e8e2d2}
+.lgv li i{width:30px;height:30px;border-radius:9px;background:#c89a3233;border:1px solid #c89a3266;display:grid;place-items:center;font-style:normal}
+.lgf{padding:40px;display:grid;align-content:center}
+#login form{background:none;box-shadow:none;padding:0;width:100%}
+#login h2.ft2{font-size:28px;margin:6px 0 2px}
+.mlogo{display:none;margin-bottom:10px}
 .rem{display:flex;align-items:center;gap:10px;margin:14px 0;min-height:44px}
-.rem input{width:20px;height:20px;accent-color:var(--ac)}
+.rem input{width:20px;height:20px;accent-color:#c89a32}
+.pw{position:relative}.pw .f{padding-inline-end:48px}
+.eye{position:absolute;inset-inline-end:4px;top:50%;transform:translateY(-50%);width:40px;height:40px;border:0;background:none;color:var(--mu);display:grid;place-items:center;border-radius:8px}
+@media(max-width:760px){.lgw{grid-template-columns:1fr}.lgv{display:none}.mlogo{display:block}.lgf{padding:24px}}
 </style>
+<div class="lgw">
+ <div class="lgv"><img src="img/logo.png" alt="Platinumlift" width="230" height="70" style="height:auto;max-width:230px">
+  <div><h2 data-t="lgvT"></h2><p data-t="lgvP"></p></div>
+  <ul><li><i>📅</i><span data-t="lgv1"></span></li><li><i>📍</i><span data-t="lgv2"></span></li><li><i>📷</i><span data-t="lgv3"></span></li><li><i>🔔</i><span data-t="lgv4"></span></li></ul>
+ </div>
+ <div class="lgf">
 <form id="lgF">
-  <div style="background:#14171b;border-radius:14px;padding:14px;display:grid;place-items:center"><img src="img/logo.png" alt="Platinumlift" width="220" height="67"></div>
-  <h2 data-t="lgT"></h2><p class="sample" style="margin:0" data-t="lgP"></p>
+  <div class="mlogo"><div style="background:#14171b;border-radius:14px;padding:14px;display:grid;place-items:center"><img src="img/logo.png" alt="Platinumlift" width="220" height="67"></div></div>
+  <h2 class="ft2" data-t="lgT"></h2><p class="sample" style="margin:0" data-t="lgP"></p>
   <label class="l" for="lgU" data-t="user"></label><input class="f" id="lgU" autocomplete="username" required>
-  <label class="l" for="lgPw" data-t="pass"></label><input class="f" id="lgPw" type="password" autocomplete="current-password" required>
+  <label class="l" for="lgPw" data-t="pass"></label><div class="pw"><input class="f" id="lgPw" type="password" autocomplete="current-password" required><button type="button" class="eye" data-eye="lgPw" aria-label="show password"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div><p id="caps" class="sample" hidden>⇪ Caps Lock</p>
   <label class="rem"><input type="checkbox" id="lgR" checked><span data-t="rem"></span></label>
   <p id="lgE" class="bd r" style="white-space:normal;padding:8px 12px" hidden></p>
-  <button class="btn" style="width:100%" type="submit" data-t="enter"></button>
+  <button class="btn" style="width:100%" type="submit" data-t="enter"></button><p class="sample" style="text-align:center;margin:12px 0 0" data-t="forgot"></p>
   <button class="btn gh" style="width:100%;margin-top:8px" type="button" id="lgX" data-t="back"></button>
 </form>
 <form id="chF" hidden novalidate>
-  <div style="background:#14171b;border-radius:14px;padding:14px;display:grid;place-items:center"><img src="img/logo.png" alt="Platinumlift" width="220" height="67"></div>
-  <h2 data-t="chT"></h2><p class="sample" style="margin:0" id="chP"></p>
+  <div class="mlogo"><div style="background:#14171b;border-radius:14px;padding:14px;display:grid;place-items:center"><img src="img/logo.png" alt="Platinumlift" width="220" height="67"></div></div>
+  <h2 class="ft2" data-t="chT"></h2><p class="sample" style="margin:0" id="chP"></p>
   <label class="l" for="chN" data-t="chN"></label><input class="f" id="chN" type="password" autocomplete="new-password" minlength="6" required>
   <label class="l" for="chN2" data-t="chN2"></label><input class="f" id="chN2" type="password" autocomplete="new-password" minlength="6" required>
   <p id="chE" class="bd r" style="white-space:normal;padding:8px 12px;margin-top:12px" hidden></p>
   <button class="btn" style="width:100%;margin-top:16px" type="submit" data-t="chS"></button>
 </form>
+ </div>
+</div>
 </div>
 
 <!-- ============ ADMIN APP ============ -->
@@ -397,7 +466,7 @@ svcT:'خدماتنا',svcP:'اضغط على أي خدمة لعرض تفاصيل�
 repP:'رمز المصعد مكتوب على ملصق QR داخل الكابينة، أو امسح الملصق مباشرة.',rCode:'رمز المصعد',rType:'نوع العطل',rName:'الاسم',rPhone:'رقم الجوال',rPhoto:'صورة (اختياري)',send:'إرسال',
 trkP:'جرّب مثلاً رقم بلاغ مفتوح من النظام: ',trk:'تتبّع',qP:'عبّئ البيانات ويتواصل معك فريق المبيعات خلال يوم عمل.',qName:'الاسم أو الجهة',qType:'نوع المبنى',qSvc:'الخدمة المطلوبة',qN:'عدد المصاعد',qDate:'موعد الزيارة المفضّل',
 fAddr:'جدة، المملكة العربية السعودية',fPh:'الهاتف:',rights:'جميع الحقوق محفوظة.',
-lgT:'دخول الإدارة',lgP:'ادخل باسم المستخدم وكلمة المرور الخاصة بك.',lgErr:'اسم المستخدم أو كلمة المرور غير صحيحة.',lgOff:'الدخول يعمل على الموقع الحي فقط.',logout:'تسجيل الخروج',user:'اسم المستخدم',pass:'كلمة المرور',rem:'تذكرني',enter:'دخول',back:'رجوع للموقع',site:'الموقع العام',
+lgT:'تسجيل الدخول',lgP:'ادخل باسم المستخدم وكلمة المرور الخاصة بك.',lgErr:'اسم المستخدم أو كلمة المرور غير صحيحة.',lgOff:'الدخول يعمل على الموقع الحي فقط.',logout:'تسجيل الخروج',user:'اسم المستخدم',pass:'كلمة المرور',rem:'تذكرني',enter:'دخول',back:'رجوع للموقع',site:'الموقع العام',
 dash:'لوحة التحكم',tickets:'البلاغات',elev:'المصاعد',maint:'الصيانة الدورية',contracts:'العقود والشهادات',finance:'المحاسبة والتحصيل',stock:'المخزون والمشتريات',techs:'الفنيون والجدولة',leads:'طلبات الموقع',
 hi:'يا هلا بالغالي',hiP:'هذا ملخص التشغيل اليوم',kOpen:'بلاغات مفتوحة',kEmg:'طوارئ مفتوحة',kDown:'مصاعد متوقفة',kVis:'إنجاز زيارات الشهر',kCert:'شهادات تنتهي خلال 30 يوم',kRec:'مستحقات غير محصّلة',
 pOpen:'البلاغات المفتوحة الآن',pType:'البلاغات حسب النوع',pRev:'الإيراد الشهري (قبل الضريبة)',pToday:'زيارات اليوم',none:'لا يوجد',
@@ -418,7 +487,20 @@ min_:'د',hr_:'س',late:'متجاوز',
 ntT:'التنبيهات',instT:'تثبيت التطبيق',instP:'على الآيفون: افتح الموقع في Safari ← زر المشاركة ← «إضافة إلى الشاشة الرئيسية». على أندرويد والكمبيوتر: قائمة المتصفح ← «تثبيت التطبيق».',
 okRep:'تم استلام بلاغك. رقم البلاغ: ',okQ:'وصلنا طلبك، وسنتواصل معك قريباً.',notF:'ما لقينا بلاغ بهذا الرقم.',badDate:'اكتب التاريخ بصيغة DD / MM / YYYY',
 editE:'تعديل بيانات المصعد',saved:'تم الحفظ',poMade:'تم إنشاء طلب شراء كمسودة',remindOk:'جُهّزت رسالة التذكير (تجريبي، لم تُرسل)',addNew:'اكتب القيمة الجديدة',
-svcDet:'التفاصيل',opsT:'جدولة الفنيين',opsToday:'جدول اليوم',opsParts:'طلبات القطع',opsTechs:'الفنيون',newJob:'زيارة جديدة',pushOn:'تفعيل الإشعارات',pushDone:'الإشعارات مفعّلة على هذا الجهاز',pushNo:'المتصفح ما يدعم الإشعارات. على الآيفون: ثبّت التطبيق على الشاشة الرئيسية أولاً.',pushDen:'تم رفض الإشعارات من إعدادات المتصفح.',liveOnly:'هذا القسم يعمل على الموقع الحي فقط.',loading:'جاري التحميل…',
+svcDet:'التفاصيل',lgvT:'بوابة فريق Platinumlift',lgvP:'منصة واحدة للإدارة والفنيين والمتابعة الميدانية.',lgv1:'جدول زيارات يومي لكل فني',lgv2:'تسجيل الوصول بالموقع الجغرافي',lgv3:'صور قبل وبعد وملاحظات الفني',lgv4:'إشعارات فورية للإدارة والفنيين',forgot:'نسيت كلمة المرور؟ تواصل مع الإدارة لإعادة تعيينها.',
+users:'المستخدمون',cms:'محتوى الموقع',uNew:'مستخدم جديد',uName:'الاسم (عربي)',uNameEn:'الاسم (إنجليزي)',uUser:'اسم المستخدم (إنجليزي)',uRole:'الصلاحية',rTech:'فني',rAdmin:'مدير',uTmp:'كلمة المرور المؤقتة',uActive:'نشط',uMust:'بانتظار تغيير كلمة المرور',uOff:'موقوف',uReset:'إعادة تعيين كلمة المرور',uDis:'إيقاف',uEn:'تفعيل',uMsg:'رسالة جاهزة للمستخدم',uErrUser:'اسم المستخدم بالإنجليزي فقط (3 أحرف على الأقل، يبدأ بحرف).',uErrEx:'اسم المستخدم موجود.',uErrPw:'كلمة المرور المؤقتة 4 خانات على الأقل.',uErrName:'اكتب الاسم.',uSelf:'ما تقدر توقف حسابك.',
+cHero:'الواجهة',cOffers:'العروض',cWorks:'معرض الأعمال',cContact:'التواصل',cSet:'الإعدادات',cPub:'حفظ ونشر',cPubOk:'تم النشر على الموقع',cTitle:'العنوان',cSub:'النص',cAr:'عربي',cEn:'إنجليزي',cImg:'صورة',cUp:'رفع صورة',cAddOffer:'عرض جديد',cAddWork:'إضافة صور',cCap:'وصف الصورة',cBadge:'شارة (مثل: خصم 15%)',cActive:'ظاهر في الموقع',cDel:'حذف',cWa:'رقم واتساب (مع رمز الدولة، مثل 9665xxxxxxxx)',cDemo:'إظهار شريط «نسخة تجريبية»',cNoItems:'ما فيه عناصر للحين.',cUnsaved:'عندك تعديلات غير منشورة',
+nOff:'العروض',nWhy:'لماذا نحن',nNew:'مصعد جديد',nCalc:'احسب التكلفة',nFaq:'الأسئلة الشائعة',
+offT:'عروض حصرية',offP:'عروض لفترة محدودة على الصيانة والتركيب والتحديث.',offSample:'أمثلة عروض — تعدّلها الإدارة من «محتوى الموقع».',
+whyT:'ليش تختار Platinumlift؟',whyP:'خدمة مبنية على الشفافية: كل زيارة موثقة بالصور والموقع والوقت، وتشوفها بنفسك.',
+w1:'طوارئ 24/7',w1p:'فريق جاهز على مدار الساعة ومهلة استجابة مكتوبة في العقد.',w2:'فنيون معتمدون',w2p:'وصول الفني يُسجَّل بالموقع الجغرافي، وتعرف مين جاك ومتى.',w3:'تقرير مصوّر',w3p:'صور قبل وبعد مع ملاحظات الفني بعد كل زيارة.',w4:'قطع أصلية',w4p:'مخزون جاهز لأشهر الماركات يقلّل مدة توقف المصعد.',w5:'تتبّع لحظي',w5p:'ارفع البلاغ بمسح الـQR وتابع حالته خطوة بخطوة.',w6:'شهادات السلامة',w6p:'نذكّرك قبل انتهاء الشهادة ونجهّز المصعد للفحص الدوري.',
+brT:'نصون جميع الماركات',
+newT:'مصعد جديد لمبناك — من الفكرة إلى التشغيل',newP:'نتولى كل شي: المعاينة، التصميم، التوريد، التركيب، الاختبار، والتسليم مع الضمان.',
+n1:'معاينة مجانية',n1p:'نزور المبنى ونقيس البئر ونفهم احتياجك.',n2:'تصميم وعرض سعر',n2p:'نقترح المصعد والتشطيب المناسب بعرض واضح.',n3:'توريد وتصنيع',n3p:'من ماركات عالمية موثوقة حسب اختيارك.',n4:'تركيب واختبار',n4p:'فريق متخصص واختبارات سلامة كاملة.',n5:'تسليم وضمان',n5p:'تسليم مع الشهادة وعقد صيانة يبدأ من أول يوم.',newCta:'احجز معاينة مجانية',
+calcT:'احسب تكلفة الصيانة',calcP:'تقدير فوري حسب عدد المصاعد ونوع الباقة.',calcN:'عدد المصاعد',calcPk:'الباقة',calcTerm:'مدة العقد',tMonthly:'شهري',tYearly:'سنوي (خصم 10%)',calcMo:'التكلفة الشهرية التقديرية',calcYr:'التكلفة السنوية التقديرية',calcDisc:'خصم الكمية',calcNote:'تقدير مبدئي بأسعار تجريبية، والعرض الرسمي بعد المعاينة. الأسعار قبل ضريبة القيمة المضافة.',calcCta:'احصل على عرض رسمي',
+worksT:'من أعمالنا',faqT:'الأسئلة الشائعة',
+q1:'كم مرة يحتاج المصعد صيانة؟',a1:'زيارة دورية شهرية على الأقل، وفي الباقة الشاملة زيارتان شهرياً.',q2:'وش يشمل عقد الصيانة؟',a2:'الفحص الدوري وقائمة فحص من 30 بنداً والتقرير المصوّر، والطوارئ حسب الباقة، وقطع الغيار في الباقة الشاملة.',q3:'كم تستغرق الاستجابة للطوارئ؟',a3:'حسب الباقة، وتصل في الشاملة إلى 30 دقيقة داخل جدة. وفي حال وجود محتجز اتصل بالدفاع المدني 998.',q4:'هل تصونون مصاعد ركّبتها شركة ثانية؟',a4:'نعم، نصون جميع الماركات المعروفة بعد معاينة أولية مجانية.',q5:'هل تساعدون في شهادة السلامة والفحص الدوري؟',a5:'نتابع تاريخ الشهادة ونجهّز المصعد للفحص قبل موعده.',q6:'كيف أتابع بلاغي؟',a6:'برقم البلاغ من قسم «تتبّع بلاغ»، أو بمسح ملصق QR داخل الكابينة.',
+stQ:'اطلب عرض سعر',stE:'بلاغ طارئ',opsT:'جدولة الفنيين',opsToday:'جدول اليوم',opsParts:'طلبات القطع',opsTechs:'الفنيون',newJob:'زيارة جديدة',pushOn:'تفعيل الإشعارات',pushDone:'الإشعارات مفعّلة على هذا الجهاز',pushNo:'المتصفح ما يدعم الإشعارات. على الآيفون: ثبّت التطبيق على الشاشة الرئيسية أولاً.',pushDen:'تم رفض الإشعارات من إعدادات المتصفح.',liveOnly:'هذا القسم يعمل على الموقع الحي فقط.',loading:'جاري التحميل…',
 jPend:'لم يبدأ',jArr:'وصل الموقع',jWork:'جاري العمل',jDone:'منجزة',kPm:'صيانة دورية',kFault:'بلاغ عطل',tHi:'يا هلا',tToday:'زياراتك اليوم',tNone:'ما عندك زيارات اليوم 👌',tMap:'افتح الموقع في الخريطة',iArr:'وصلت',iStart:'بدء العمل',iBefore:'صور قبل',iAfter:'صور بعد',iNote:'الملاحظات',iNoteP:'اكتب وش لقيت ووش سويت…',iSaveNote:'حفظ الملاحظة',iPart:'طلب قطعة غيار',iFinish:'إنهاء وإرسال التقرير',iFinOk:'تم إرسال التقرير للإدارة',iArrOk:'تم إبلاغ الإدارة بوصولك',iNoGps:'ما قدرنا نحدد موقعك، تم تسجيل الوصول بدون إحداثيات.',iUp:'جاري رفع الصورة…',iUpOk:'تم رفع الصورة',iNeedAfter:'أضف صورة بعد الإصلاح قبل الإنهاء.',myParts:'طلبات القطع حقتي',
 pr_requested:'بانتظار الموافقة',pr_approved:'تمت الموافقة',pr_ordered:'تم الطلب من المورد',pr_received:'وصلت القطعة',pr_rejected:'مرفوض',
 prApprove:'موافقة',prOrder:'إرسال للمورد',prRecv:'تم الاستلام',prReject:'رفض',supMsg:'رسالة جاهزة للمورد',copy:'نسخ',copied:'تم النسخ',
@@ -430,7 +512,7 @@ svcT:'Our services',svcP:'Tap any service to see its details.',pkT:'Maintenance 
 repP:'The elevator code is on the QR sticker inside the cabin, or scan the sticker directly.',rCode:'Elevator code',rType:'Fault type',rName:'Name',rPhone:'Mobile number',rPhoto:'Photo (optional)',send:'Send',
 trkP:'Try an open ticket number from the system, e.g. ',trk:'Track',qP:'Fill in the details and our sales team will contact you within one working day.',qName:'Name or organisation',qType:'Building type',qSvc:'Service needed',qN:'Number of elevators',qDate:'Preferred visit date',
 fAddr:'Jeddah, Saudi Arabia',fPh:'Phone:',rights:'All rights reserved.',
-lgT:'Admin login',lgP:'Sign in with your username and password.',lgErr:'Wrong username or password.',lgOff:'Sign-in works on the live site only.',logout:'Sign out',user:'Username',pass:'Password',rem:'Remember me',enter:'Sign in',back:'Back to site',site:'Public site',
+lgT:'Sign in',lgP:'Sign in with your username and password.',lgErr:'Wrong username or password.',lgOff:'Sign-in works on the live site only.',logout:'Sign out',user:'Username',pass:'Password',rem:'Remember me',enter:'Sign in',back:'Back to site',site:'Public site',
 dash:'Dashboard',tickets:'Tickets',elev:'Elevators',maint:'Preventive visits',contracts:'Contracts & certificates',finance:'Accounting & collection',stock:'Stock & purchasing',techs:'Technicians & schedule',leads:'Website requests',
 hi:'Welcome back',hiP:'Here is today\'s operations summary',kOpen:'Open tickets',kEmg:'Open emergencies',kDown:'Elevators down',kVis:'Monthly visits done',kCert:'Certificates expiring in 30 days',kRec:'Uncollected receivables',
 pOpen:'Open tickets now',pType:'Tickets by type',pRev:'Monthly revenue (excl. VAT)',pToday:'Today\'s visits',none:'None',
@@ -451,7 +533,20 @@ min_:'m',hr_:'h',late:'Overdue',
 ntT:'Notifications',instT:'Install the app',instP:'On iPhone: open the site in Safari → Share → “Add to Home Screen”. On Android and desktop: browser menu → “Install app”.',
 okRep:'Your report was received. Ticket number: ',okQ:'We received your request and will contact you soon.',notF:'No ticket found with this number.',badDate:'Enter the date as DD / MM / YYYY',
 editE:'Edit elevator',saved:'Saved',poMade:'Purchase order created as draft',remindOk:'Reminder message prepared (demo, not sent)',addNew:'Type the new value',
-svcDet:'Details',opsT:'Technician scheduling',opsToday:"Today's schedule",opsParts:'Part requests',opsTechs:'Technicians',newJob:'New visit',pushOn:'Enable notifications',pushDone:'Notifications enabled on this device',pushNo:'This browser does not support notifications. On iPhone, install the app to the home screen first.',pushDen:'Notifications were blocked in browser settings.',liveOnly:'This section works on the live site only.',loading:'Loading…',
+svcDet:'Details',lgvT:'Platinumlift team portal',lgvP:'One platform for management, technicians and field follow-up.',lgv1:'Daily visit schedule for every technician',lgv2:'GPS check-in on arrival',lgv3:'Before/after photos and technician notes',lgv4:'Instant notifications for managers and technicians',forgot:'Forgot your password? Ask management to reset it.',
+users:'Users',cms:'Website content',uNew:'New user',uName:'Name (Arabic)',uNameEn:'Name (English)',uUser:'Username (English)',uRole:'Role',rTech:'Technician',rAdmin:'Manager',uTmp:'Temporary password',uActive:'Active',uMust:'Must change password',uOff:'Disabled',uReset:'Reset password',uDis:'Disable',uEn:'Enable',uMsg:'Ready message for the user',uErrUser:'English username only (min 3 chars, starts with a letter).',uErrEx:'Username already exists.',uErrPw:'Temporary password must be at least 4 characters.',uErrName:'Enter the name.',uSelf:"You can't disable your own account.",
+cHero:'Hero',cOffers:'Offers',cWorks:'Our work',cContact:'Contact',cSet:'Settings',cPub:'Save & publish',cPubOk:'Published to the website',cTitle:'Title',cSub:'Text',cAr:'Arabic',cEn:'English',cImg:'Image',cUp:'Upload image',cAddOffer:'New offer',cAddWork:'Add photos',cCap:'Caption',cBadge:'Badge (e.g. 15% off)',cActive:'Visible on site',cDel:'Delete',cWa:'WhatsApp number (with country code, e.g. 9665xxxxxxxx)',cDemo:'Show the «demo» banner',cNoItems:'No items yet.',cUnsaved:'You have unpublished changes',
+nOff:'Offers',nWhy:'Why us',nNew:'New elevator',nCalc:'Price estimate',nFaq:'FAQ',
+offT:'Exclusive offers',offP:'Limited-time offers on maintenance, installation and modernisation.',offSample:'Sample offers — management edits them in «Website content».',
+whyT:'Why choose Platinumlift?',whyP:'Service built on transparency: every visit is documented with photos, location and time — and you can see it.',
+w1:'24/7 emergencies',w1p:'A team on call round the clock with a contractual response time.',w2:'Certified technicians',w2p:'Technician arrival is logged by GPS, so you know who came and when.',w3:'Photo reports',w3p:'Before/after photos with the technician\'s notes after every visit.',w4:'Genuine parts',w4p:'Ready stock for leading brands to cut downtime.',w5:'Live tracking',w5p:'Report by scanning the QR and follow every step.',w6:'Safety certificates',w6p:'We remind you before expiry and prepare the elevator for inspection.',
+brT:'We service all brands',
+newT:'A new elevator for your building — from idea to operation',newP:'We handle everything: survey, design, supply, installation, testing and handover with warranty.',
+n1:'Free survey',n1p:'We visit, measure the shaft and understand your needs.',n2:'Design & quote',n2p:'We propose the right lift and finish with a clear quote.',n3:'Supply & manufacture',n3p:'From trusted global brands of your choice.',n4:'Install & test',n4p:'Specialist crew and full safety testing.',n5:'Handover & warranty',n5p:'Handover with certificate and maintenance from day one.',newCta:'Book a free survey',
+calcT:'Estimate your maintenance cost',calcP:'Instant estimate by number of elevators and package.',calcN:'Number of elevators',calcPk:'Package',calcTerm:'Contract term',tMonthly:'Monthly',tYearly:'Yearly (10% off)',calcMo:'Estimated monthly cost',calcYr:'Estimated yearly cost',calcDisc:'Volume discount',calcNote:'Preliminary estimate with sample prices; the official quote follows the survey. Prices exclude VAT.',calcCta:'Get an official quote',
+worksT:'Our work',faqT:'Frequently asked questions',
+q1:'How often does an elevator need maintenance?',a1:'At least one periodic visit a month; two a month in the comprehensive package.',q2:"What's included in a maintenance contract?",a2:'Periodic inspection with a 30-point checklist and photo report, emergencies per package, and parts in the comprehensive package.',q3:'How fast is the emergency response?',a3:'Depends on the package — down to 30 minutes in Jeddah on comprehensive. If someone is trapped, call Civil Defense 998.',q4:'Do you service elevators installed by another company?',a4:'Yes, all major brands, after a free initial survey.',q5:'Do you help with the safety certificate and periodic inspection?',a5:'We track the certificate date and prepare the elevator before the inspection.',q6:'How do I track my report?',a6:'With the ticket number in «Track a ticket», or by scanning the QR sticker in the cabin.',
+stQ:'Request a quote',stE:'Emergency',opsT:'Technician scheduling',opsToday:"Today's schedule",opsParts:'Part requests',opsTechs:'Technicians',newJob:'New visit',pushOn:'Enable notifications',pushDone:'Notifications enabled on this device',pushNo:'This browser does not support notifications. On iPhone, install the app to the home screen first.',pushDen:'Notifications were blocked in browser settings.',liveOnly:'This section works on the live site only.',loading:'Loading…',
 jPend:'Not started',jArr:'On site',jWork:'Working',jDone:'Done',kPm:'Preventive visit',kFault:'Breakdown',tHi:'Welcome',tToday:'Your visits today',tNone:'No visits today 👌',tMap:'Open in maps',iArr:"I've arrived",iStart:'Start work',iBefore:'Before photos',iAfter:'After photos',iNote:'Notes',iNoteP:'What did you find and what did you do…',iSaveNote:'Save note',iPart:'Request a spare part',iFinish:'Finish & send report',iFinOk:'Report sent to management',iArrOk:'Management notified of your arrival',iNoGps:'Location unavailable; arrival logged without coordinates.',iUp:'Uploading photo…',iUpOk:'Photo uploaded',iNeedAfter:'Add an after photo before finishing.',myParts:'My part requests',
 pr_requested:'Awaiting approval',pr_approved:'Approved',pr_ordered:'Ordered from supplier',pr_received:'Part received',pr_rejected:'Rejected',
 prApprove:'Approve',prOrder:'Send to supplier',prRecv:'Received',prReject:'Reject',supMsg:'Ready message for supplier',copy:'Copy',copied:'Copied',
@@ -559,7 +654,7 @@ const SV=[['maint','صيانة دورية','Preventive maintenance','زيارة 
 const PK=[['basic',['زيارة شهرية وتقرير','بلاغات الأعطال في أوقات الدوام','قطع الغيار على العميل'],['Monthly visit & report','Breakdown calls in working hours','Parts charged separately']],['semi',['زيارة شهرية وتقرير','طوارئ 24/7','القطع الصغيرة مشمولة'],['Monthly visit & report','24/7 emergencies','Small parts included']],['full',['زيارتان شهرياً','طوارئ 24/7 باستجابة 30 دقيقة','جميع القطع مشمولة','تجهيز الفحص الدوري'],['Two visits a month','24/7 emergencies, 30-min response','All parts included','Periodic inspection preparation']]];
 let rType='stop';
 const drawSite=()=>{
- drawGal();
+ drawGal();drawSales();
  document.getElementById('svcL').innerHTML=SV.map((s,i)=>`<button data-sv="${i}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="${s[5]}"/></svg><h3>${lang==='ar'?s[1]:s[2]}</h3><p>${lang==='ar'?s[3]:s[4]}</p></button>`).join('');
  document.getElementById('pkL').innerHTML=PK.map(p=>`<div class="${p[0]==='full'?'top':''}" data-pk="${p[0]}" tabindex="0"><h3>${t('c_'+p[0])}</h3><div><b class="pr num">${n0(FEE[p[0]])}</b> ${lang==='ar'?'ر.س / مصعد / شهرياً':'SAR / elevator / month'}</div><ul>${(lang==='ar'?p[1]:p[2]).map(x=>`<li>${x}</li>`).join('')}</ul><span class="btn ${p[0]==='full'?'':'gh'}">${t('reqThis')}</span></div>`).join('');
  document.getElementById('rTypes').innerHTML=L.fType.map(f=>`<button type="button" class="${f.v==='trap'?'trap ':''}${f.v===rType?'on':''}" data-rt="${esc(f.v)}">${esc(N(f))}</button>`).join('');
@@ -646,8 +741,8 @@ document.getElementById('qF').onsubmit=e=>{e.preventDefault();const dv=document.
  document.getElementById('qOk').innerHTML=`<span class="bd g">${t('okQ')}</span>`;e.target.reset();drawAdmin()};
 
 /* ---------- ADMIN ---------- */
-const IC={dash:'M3 13h8V3H3zM13 21h8V11h-8zM3 21h8v-6H3zM13 9h8V3h-8z',tickets:'M12 9v4M12 17h.01M10.3 3.9 2 18a2 2 0 0 0 1.7 3h16.6a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z',elev:'M5 3h14v18H5zM12 3v18M8.5 9l1.5-2 1.5 2M12.5 15l1.5 2 1.5-2',maint:'M4 5h16v16H4zM4 10h16M9 3v4M15 3v4M8 15l2 2 4-4',contracts:'M7 3h8l4 4v14H7zM15 3v4h4M10 12h6M10 16h6',finance:'M4 4h16v16H4zM4 9h16M9 14h2M13 14h3',stock:'M3 7l9-4 9 4-9 4zM3 7v10l9 4 9-4V7M12 11v10',techs:'M16 11a4 4 0 1 0-8 0M3 21a9 9 0 0 1 18 0M12 3v4',leads:'M4 4h16v12H8l-4 4z'};
-const VIEWS=['dash','tickets','elev','maint','contracts','finance','stock','techs','leads'];
+const IC={dash:'M3 13h8V3H3zM13 21h8V11h-8zM3 21h8v-6H3zM13 9h8V3h-8z',tickets:'M12 9v4M12 17h.01M10.3 3.9 2 18a2 2 0 0 0 1.7 3h16.6a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z',elev:'M5 3h14v18H5zM12 3v18M8.5 9l1.5-2 1.5 2M12.5 15l1.5 2 1.5-2',maint:'M4 5h16v16H4zM4 10h16M9 3v4M15 3v4M8 15l2 2 4-4',contracts:'M7 3h8l4 4v14H7zM15 3v4h4M10 12h6M10 16h6',finance:'M4 4h16v16H4zM4 9h16M9 14h2M13 14h3',stock:'M3 7l9-4 9 4-9 4zM3 7v10l9 4 9-4V7M12 11v10',techs:'M16 11a4 4 0 1 0-8 0M3 21a9 9 0 0 1 18 0M12 3v4',leads:'M4 4h16v12H8l-4 4z',users:'M16 11a4 4 0 1 0-8 0M3 21a9 9 0 0 1 18 0M19 8v6M16 11h6',cms:'M4 5h16v14H4zM4 15l4-4 4 4 3-3 5 5M15 9h.01'};
+const VIEWS=['dash','tickets','elev','maint','contracts','finance','stock','techs','leads','users','cms'];
 let view='dash',F={tk:'open',el:'all',q:'',vs:'all',inv:'all',ctab:'c',ftab:'i',stab:'p'};
 const nav=()=>{const cnt={tickets:tickets.filter(isOpen).length,leads:leads.filter(l=>l.st==='new').length};
  document.getElementById('navL').innerHTML=VIEWS.map(v=>`<button data-v="${v}" class="${v===view?'on':''}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="${IC[v]}"/></svg>${t(v)}${cnt[v]?`<span class="cnt">${cnt[v]}</span>`:''}</button>`).join('')};
@@ -731,6 +826,8 @@ stock(){const head=tabs('stab',[['p',t('parts')],['o',t('purch')]]);
 
 techs(){return opsView()},
 
+users(){return usersView()},
+cms(){return cmsView()},
 leads(){return tbl([t('date'),t('lead'),t('rName'),t('phone'),t('status')],leads.map((l,i)=>`<tr data-ld="${i}"><td class="num">${fmt(l.d)}</td><td><span class="bd ${l.src==='r'?'r':'b'}">${l.src==='r'?t('srcRep'):t('srcQ')}</span> ${esc(N(l.txt))}</td><td>${esc(l.name)}</td><td class="num">${esc(l.ph)}</td><td>${l.st==='new'?`<span class="bd a">${t('new')}</span>`:`<span class="bd g">${t('contact')}</span>`}</td></tr>`))+`<p class="sample">${t('sample')}</p>`}
 };
 const notifs=()=>{const a=[];tickets.filter(x=>isOpen(x)&&x.pr==='emg').forEach(x=>a.push([`<span class="bd r">${t('p_emg')}</span> ${x.id} · ${x.e}`,`data-tk="${x.id}"`]));
@@ -874,7 +971,7 @@ function opsView(){
  tbl([t('timeL'),t('site2'),t('kind'),t('tech'),t('status'),t('evcheckin'),t('photos')],JJ.map(j=>{const a=j.ev.find(e=>e.t==='checkin');return `<tr data-oj="${esc(j.id)}"><td class="num"><b>${esc(j.time)}</b></td><td>${esc(N(j.c))}<br><small class="sample">${j.elev.map(esc).join(' · ')}</small></td><td>${kB(j.kind)}</td><td>${esc(tName(j.tech))}</td><td>${jB(j.status)}</td><td class="num">${a?tHM(a.at)+(a.lat?` <a href="https://www.google.com/maps/search/?api=1&query=${a.lat},${a.lng}" target="_blank" rel="noopener">📍</a>`:''):'—'}</td><td class="num">${j.photos.length||'—'}</td></tr>`}));
 }
 const ojModal=id=>{const j=OPS.jobs.find(x=>x.id===id);if(!j)return;const P=OPS.parts.filter(p=>p.job===id);
- show(`<h3>${esc(N(j.c))}</h3><div class="row" style="display:flex;gap:6px;flex-wrap:wrap">${kB(j.kind)}${jB(j.status)}</div>${kv([[t('tech'),esc(tName(j.tech))],[t('timeL'),esc(j.time)+' · '+esc(j.date)],[t('elevs'),j.elev.map(esc).join(' · ')],[t('addr'),`${esc(N(j.addr))} · <a href="${mapUrl(j)}" target="_blank" rel="noopener">${t('map')}</a>`]])}${evList(j)}${phGrid(j)}${P.length?`<h3 style="font-size:17px;margin-top:14px">${t('opsParts')}</h3>`+P.map(p=>`<button class="it" data-pr="${esc(p.id)}"><span>${esc(N(p.part))} × ${p.qty}</span>${prSB(p.status)}</button>`).join(''):''}`)};
+ show(`<h3>${esc(N(j.c))}</h3><div class="row" style="display:flex;gap:6px;flex-wrap:wrap">${kB(j.kind)}${jB(j.status)}</div>${kv([[t('tech'),esc(tName(j.tech))],[t('timeL'),esc(j.time)+' · '+esc(j.date)],[t('elevs'),j.elev.map(esc).join(' · ')],[t('addr'),`${esc(N(j.addr))} · <a href="${mapUrl(j)}" target="_blank" rel="noopener">${t('map')}</a>`]])}${evList(j)}${phGrid(j)}${P.length?`<h3 style="font-size:17px;margin-top:14px">${t('opsParts')}</h3>`+P.map(p=>`<button class="it" data-pr="${esc(p.id)}"><span>${esc(N(p.part))} × ${p.qty}</span>${prSB(p.status)}</button>`).join(''):''}<div class="ft"><button class="btn sm rd" id="ojDel">${t('cDel')}</button></div>`);document.getElementById('ojDel').onclick=async()=>{try{await api({a:'jobDel',id});hide();toast(t('saved'));loadOps(true)}catch(e){toast(t('chErr'))}}};
 const prModal=id=>{const p=OPS.parts.find(x=>x.id===id);if(!p)return;const sup=p.sup!=null?OPS.sups[p.sup]:null;
  const msg=`السلام عليكم ${sup?sup.ar:''}،\nنرغب بتوريد: ${p.part.ar} — الكمية ${p.qty}${p.note?`\nملاحظة: ${p.note}`:''}\nلموقع: ${p.b.ar} (${(p.elev||[]).join('، ')})\nرقم الطلب: ${p.po||p.id}\nنرجو تأكيد السعر وموعد التوريد.\nPlatinumlift — المصاعد البلاتينية`;
  show(`<h3>${esc(p.id)} · ${esc(N(p.part))} × ${p.qty}</h3>${prSB(p.status)}${kv([[t('site2'),esc(N(p.b))],[t('tech'),esc(tName(p.by))],[t('noteL'),esc(p.note||'—')],[t('supplier'),sup?esc(N(sup)):'—'],[t('po'),esc(p.po||'—')]])}
@@ -941,6 +1038,106 @@ tapp.addEventListener('click',async e=>{
   else{await api({a,id,text:txt?txt.value.trim():undefined});if(a==='finish')toast(t('iFinOk'));else toast(t('saved'))}
   await loadOps(true)}catch(x){toast(t('chErr'));b.disabled=false}});
 
+
+/* ============ WEBSITE CONTENT (CMS) ============ */
+let CMS={},CW=null,CDIRTY=false,USERS=null;
+const OFF_DEF=[{id:'d1',badge:{ar:'مجاناً',en:'Free'},t:{ar:'فحص شامل لمصعدك',en:'Full elevator check-up'},p:{ar:'معاينة وتقرير حالة مجاني قبل توقيع أي عقد.',en:'A free survey and condition report before any contract.'},img:'img/hero.jpg',on:true},
+ {id:'d2',badge:{ar:'خصم 15%',en:'15% off'},t:{ar:'عقد سنوي لأكثر من 3 مصاعد',en:'Yearly contract for 3+ elevators'},p:{ar:'خصم على الباقة الشاملة للمجمعات والأبراج.',en:'Discount on the comprehensive package for compounds and towers.'},img:'https://images.unsplash.com/photo-1746702475459-89ff401cafd8?auto=format&fit=crop&w=900&q=70',on:true},
+ {id:'d3',badge:{ar:'بالتقسيط',en:'Instalments'},t:{ar:'حدّث مصعدك القديم',en:'Modernise your old elevator'},p:{ar:'تحديث لوحة التحكم والأبواب والكابينة بدفعات مريحة.',en:'Upgrade the controller, doors and cabin in easy payments.'},img:'https://images.unsplash.com/photo-1794202219641-9051ff338493?auto=format&fit=crop&w=900&q=70',on:true}];
+const WHY=[['⏱','w1'],['🛡','w2'],['📷','w3'],['⚙','w4'],['📍','w5'],['📜','w6']];
+const mediaUrl=p=>!p?'':/^site\//.test(p)?'/api/media?p='+encodeURIComponent(p):p;
+const T2=o=>o?(lang==='ar'?(o.ar||o.en||''):(o.en||o.ar||'')):'';
+let cPk='semi',cTm='m';
+function drawSales(){
+ const real=(CMS.offers||[]).filter(o=>o.on!==false),list=real.length?real:OFF_DEF;
+ document.getElementById('offS').hidden=!!real.length;
+ document.getElementById('offL').innerHTML=list.map((o,k)=>`<button data-off="${k}" style="${o.img?`--bgi:url('${mediaUrl(o.img)}')`:''}">${T2(o.badge)?`<span class="bd">${esc(T2(o.badge))}</span>`:''}<h3>${esc(T2(o.t))}</h3><p>${esc(T2(o.p))}</p></button>`).join('');
+ document.getElementById('whyL').innerHTML=WHY.map(w=>`<button data-why="${w[1]}"><i>${w[0]}</i><span><h3>${t(w[1])}</h3><p>${t(w[1]+'p')}</p></span></button>`).join('');
+ document.getElementById('cPk').innerHTML=['basic','semi','full'].map(k=>`<button type="button" data-cpk="${k}" class="${k===cPk?'on':''}">${t('c_'+k)}</button>`).join('');
+ document.getElementById('cTm').innerHTML=[['m',t('tMonthly')],['y',t('tYearly')]].map(k=>`<button type="button" data-ctm="${k[0]}" class="${k[0]===cTm?'on':''}">${k[1]}</button>`).join('');
+ calc();
+ const W=CMS.works||[];document.getElementById('works').hidden=!W.length;
+ document.getElementById('wkL').innerHTML=W.map((w,k)=>`<figure data-wk="${k}"><img src="${mediaUrl(w.img)}" alt="${esc(T2(w.cap))}" loading="lazy">${T2(w.cap)?`<figcaption>${esc(T2(w.cap))}</figcaption>`:''}</figure>`).join('');
+ const c=CMS.contact||{};if(c.phone)document.getElementById('fPhone').textContent=c.phone;if(c.email)document.getElementById('fEmail').textContent=c.email;
+ const wa=document.getElementById('waB'),dg=String(c.wa||'').replace(/\D/g,'');wa.hidden=!dg;if(dg)wa.href='https://wa.me/'+dg;
+ const dm=document.querySelector('.demo');if(dm)dm.hidden=CMS.demo===false;
+}
+function calc(){const n=+document.getElementById('cN').value,base=FEE[cPk]*n,disc=n>=20?.15:n>=10?.1:n>=5?.05:0,mo=base*(1-disc),yr=mo*12*(cTm==='y'?.9:1);
+ document.getElementById('cNv').textContent=n;document.getElementById('cMo').textContent=sar(cTm==='y'?yr/12:mo);document.getElementById('cYr').textContent=sar(yr);
+ document.getElementById('cDs').textContent=disc?`${t('calcDisc')}: ${Math.round(disc*100)}%`:''}
+const applyCMS=()=>{const h=CMS.hero||{};['ar','en'].forEach(l=>{if(h.t&&(h.t[l]||h.t.ar))D[l].heroT=h.t[l]||h.t.ar;if(h.p&&(h.p[l]||h.p.ar))D[l].heroP=h.p[l]||h.p.ar})};
+const loadCMS=async()=>{try{const r=await fetch('/api/content');if(r.ok){const d=await r.json();CMS=d.content||{};applyCMS();applyLang()}}catch(e){}};
+document.getElementById('cN').oninput=calc;
+document.getElementById('site').addEventListener('click',e=>{
+ const a=e.target.closest('[data-cpk]');if(a){cPk=a.dataset.cpk;drawSales();return}
+ const b=e.target.closest('[data-ctm]');if(b){cTm=b.dataset.ctm;drawSales();return}
+ const o=e.target.closest('[data-off]');if(o){const real=(CMS.offers||[]).filter(x=>x.on!==false),x=(real.length?real:OFF_DEF)[+o.dataset.off];show(`${x.img?`<img src="${mediaUrl(x.img)}" alt="" style="width:100%;border-radius:14px;margin-bottom:10px">`:''}<h3>${esc(T2(x.t))}</h3>${T2(x.badge)?`<span class="bd a">${esc(T2(x.badge))}</span>`:''}<p>${esc(T2(x.p))}</p>${real.length?'':`<p class="sample">${t('offSample')}</p>`}<div class="ft"><a class="btn" href="#quote" id="goQ">${t('reqThis')}</a></div>`);document.getElementById('goQ').onclick=hide;return}
+ const w=e.target.closest('[data-why]');if(w){show(`<h3>${t(w.dataset.why)}</h3><p>${t(w.dataset.why+'p')}</p><div class="ft"><a class="btn" href="#quote" id="goQ">${t('reqThis')}</a></div>`);document.getElementById('goQ').onclick=hide;return}
+ const k=e.target.closest('[data-wk]');if(k){const x=(CMS.works||[])[+k.dataset.wk];show(`<img src="${mediaUrl(x.img)}" alt="" style="width:100%;border-radius:14px">${T2(x.cap)?`<p>${esc(T2(x.cap))}</p>`:''}`);return}
+ if(e.target.closest('#newCta')||e.target.closest('#calcCta')){const b2=document.getElementById('qSvc');if(b2){const v=e.target.closest('#newCta')?'install':'maint',it=L.svcs.find(i=>i.v===v);b2.dataset.v=v;b2.firstChild.textContent=N(it)}}
+ if(e.target.closest('#stE')){rType='trap';drawSite()}
+});
+
+/* ---- admin: users ---- */
+const loadUsers=async()=>{try{const r=await fetch('/api/users',{credentials:'same-origin'});if(!r.ok)throw 0;USERS=(await r.json()).users}catch(e){USERS=false}if(view==='users'&&mdl.hidden)drawAdmin()};
+const uApi=async b=>{const r=await fetch('/api/users',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify(b)});const d=await r.json().catch(()=>({}));if(!r.ok||!d.ok)throw new Error(d.e||'x');USERS=d.users;return d};
+const uErr=e=>t({user:'uErrUser',exists:'uErrEx',pw:'uErrPw',name:'uErrName',self:'uSelf'}[e.message]||'chErr');
+L.roles=[{v:'tech',ar:'فني',en:'Technician'},{v:'admin',ar:'مدير',en:'Manager'}];
+const credMsg=(u,pw)=>`${lang==='ar'?'يا هلا':'Hello'} ${N(u.n)}\n${lang==='ar'?'رابط الدخول':'Sign-in link'}: ${location.origin}/admin\n${lang==='ar'?'اسم المستخدم':'Username'}: ${u.u}\n${lang==='ar'?'كلمة المرور المؤقتة':'Temporary password'}: ${pw}\n${lang==='ar'?'بيطلب منك النظام تغييرها أول دخول.':"You'll be asked to change it on first sign-in."}`;
+const showCred=(u,pw)=>{show(`<h3>${t('uMsg')}</h3><textarea class="f" id="ucM" rows="6">${esc(credMsg(u,pw))}</textarea><div class="ft"><button class="btn" id="ucC">${t('copy')}</button></div>`);document.getElementById('ucC').onclick=async()=>{try{await navigator.clipboard.writeText(document.getElementById('ucM').value);toast(t('copied'))}catch(e){document.getElementById('ucM').select()}}};
+function usersView(){if(USERS==null){loadUsers();return `<p class="sample">${t('loading')}</p>`}if(USERS===false)return `<div class="pnl"><p>${t('liveOnly')}</p></div>`;
+ return `<div class="bar2"><button class="btn" id="uNewB" style="margin-inline-start:auto">+ ${t('uNew')}</button></div>`+tbl([t('rName'),t('user'),t('uRole'),t('status'),''],USERS.map(u=>`<tr data-us="${esc(u.u)}"><td><b>${esc(N(u.n))}</b></td><td class="num">${esc(u.u)}</td><td><span class="bd ${u.r==='admin'?'b':'n'}">${u.r==='admin'?t('rAdmin'):t('rTech')}</span></td><td>${u.off?`<span class="bd r">${t('uOff')}</span>`:u.must?`<span class="bd a">${t('uMust')}</span>`:`<span class="bd g">${t('uActive')}</span>`}</td><td><button class="ed" data-ued="${esc(u.u)}" aria-label="edit">${pen}</button></td></tr>`))}
+const uModal=u=>{const isNew=!u;
+ show(`<h3>${isNew?t('uNew'):esc(N(u.n))}</h3>
+ <label class="l" for="uNa">${t('uName')}</label><input class="f" id="uNa" value="${isNew?'':esc(u.n.ar)}">
+ <label class="l" for="uNe">${t('uNameEn')}</label><input class="f" id="uNe" value="${isNew?'':esc(u.n.en)}" dir="ltr">
+ ${isNew?`<label class="l" for="uU">${t('uUser')}</label><input class="f" id="uU" dir="ltr" autocapitalize="none" placeholder="ahmed.t">`:''}
+ <label class="l">${t('uRole')}</label><div class="cb" data-list="roles" data-id="uR"><button type="button" class="cbb" data-v="${isNew?'tech':u.r}"></button></div>
+ ${isNew?`<label class="l" for="uP">${t('uTmp')}</label><input class="f" id="uP" value="123456" dir="ltr">`:''}
+ <p id="uE" class="bd r" style="white-space:normal;padding:8px 12px;margin-top:12px" hidden></p>
+ <div class="ft"><button class="btn" id="uS">${t('save')}</button>${isNew?'':`<button class="btn gh" id="uRs">${t('uReset')}</button><button class="btn ${u.off?'':'rd'}" id="uT">${u.off?t('uEn'):t('uDis')}</button>`}</div>`);
+ const er=m=>{const p=document.getElementById('uE');p.textContent=m;p.hidden=false};
+ document.getElementById('uS').onclick=async()=>{try{if(isNew){const pw=document.getElementById('uP').value.trim(),uu=document.getElementById('uU').value.trim().toLowerCase();await uApi({a:'create',u:uu,nar:document.getElementById('uNa').value,nen:document.getElementById('uNe').value,r:document.getElementById('uR').dataset.v,pw});showCred(USERS.find(x=>x.u===uu),pw)}else{await uApi({a:'edit',u:u.u,nar:document.getElementById('uNa').value,nen:document.getElementById('uNe').value,r:document.getElementById('uR').dataset.v});hide();toast(t('saved'))}drawAdmin();OPS=null}catch(e){er(uErr(e))}};
+ if(!isNew){document.getElementById('uRs').onclick=async()=>{const pw=String(Math.floor(100000+Math.random()*900000));try{await uApi({a:'reset',u:u.u,pw});showCred(USERS.find(x=>x.u===u.u),pw);drawAdmin()}catch(e){er(uErr(e))}};
+  document.getElementById('uT').onclick=async()=>{try{await uApi({a:'toggle',u:u.u});hide();toast(t('saved'));drawAdmin()}catch(e){er(uErr(e))}}}};
+
+/* ---- admin: website content ---- */
+const cmsDef=()=>({hero:{t:{ar:D.ar.heroT,en:D.en.heroT},p:{ar:D.ar.heroP,en:D.en.heroP}},offers:[],works:[],contact:{phone:document.getElementById('fPhone').textContent,wa:'',email:document.getElementById('fEmail').textContent},demo:true});
+const getP=(o,p)=>p.split('.').reduce((a,k)=>a==null?a:a[k],o),setP=(o,p,v)=>{const ks=p.split('.');let a=o;ks.slice(0,-1).forEach(k=>{if(a[k]==null)a[k]={};a=a[k]});a[ks[ks.length-1]]=v};
+const fld=(p,lbl,opt={})=>`<label class="l">${lbl}</label>${opt.area?`<textarea class="f" rows="3" data-cm="${p}" ${opt.dir?`dir="${opt.dir}"`:''}>${esc(getP(CW,p)||'')}</textarea>`:`<input class="f" data-cm="${p}" value="${esc(getP(CW,p)||'')}" ${opt.dir?`dir="${opt.dir}"`:''}>`}`;
+function cmsView(){if(!CW)CW=JSON.parse(JSON.stringify(Object.keys(CMS).length?{...cmsDef(),...CMS}:cmsDef()));F.cms=F.cms||'h';
+ const head=`<div class="bar2">${tabs('cms',[['h',t('cHero')],['o',t('cOffers')],['w',t('cWorks')],['c',t('cContact')],['s',t('cSet')]])}<span style="margin-inline-start:auto;display:flex;gap:8px;align-items:center">${CDIRTY?`<span class="bd a">${t('cUnsaved')}</span>`:''}<button class="btn" id="cPubB">${t('cPub')}</button></span></div>`;
+ if(F.cms==='h')return head+`<div class="gd"><div class="pnl"><h3>${t('cAr')}</h3>${fld('hero.t.ar',t('cTitle'))}${fld('hero.p.ar',t('cSub'),{area:1})}</div><div class="pnl"><h3>${t('cEn')}</h3>${fld('hero.t.en',t('cTitle'),{dir:'ltr'})}${fld('hero.p.en',t('cSub'),{area:1,dir:'ltr'})}</div></div>`;
+ if(F.cms==='o')return head+`<div class="bar2"><button class="btn gh" id="cAddO">+ ${t('cAddOffer')}</button></div><div class="offs">${CW.offers.map((o,k)=>`<button data-co="${k}" style="${o.img?`--bgi:url('${mediaUrl(o.img)}')`:''}${o.on===false?';opacity:.45':''}">${T2(o.badge)?`<span class="bd">${esc(T2(o.badge))}</span>`:''}<h3>${esc(T2(o.t))||'—'}</h3><p>${esc(T2(o.p))}</p></button>`).join('')||`<p class="sample">${t('cNoItems')}</p>`}</div>`;
+ if(F.cms==='w')return head+`<div class="bar2"><label class="btn gh">📷 ${t('cAddWork')}<input type="file" accept="image/*" multiple id="cWkU" hidden></label></div><div class="wks">${CW.works.map((w,k)=>`<figure><img src="${mediaUrl(w.img)}" alt=""><figcaption><input class="f" data-cm="works.${k}.cap.ar" value="${esc(getP(CW,'works.'+k+'.cap.ar')||'')}" placeholder="${t('cCap')}"><button class="btn sm rd" data-cwd="${k}" style="margin-top:6px">${t('cDel')}</button></figcaption></figure>`).join('')||`<p class="sample">${t('cNoItems')}</p>`}</div>`;
+ if(F.cms==='c')return head+`<div class="pnl" style="max-width:640px">${fld('contact.phone',t('phone'),{dir:'ltr'})}${fld('contact.wa',t('cWa'),{dir:'ltr'})}${fld('contact.email','Email',{dir:'ltr'})}</div>`;
+ return head+`<div class="pnl" style="max-width:640px"><label class="rem"><input type="checkbox" id="cDemoC" ${CW.demo!==false?'checked':''}> ${t('cDemo')}</label></div>`}
+const upImg=async file=>{const data=await compress(file);const r=await fetch('/api/content',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify({a:'img',data})});const d=await r.json();if(!r.ok||!d.ok)throw 0;return d.p};
+const coModal=k=>{const o=k==null?{id:'o'+Date.now(),badge:{ar:'',en:''},t:{ar:'',en:''},p:{ar:'',en:''},img:'',on:true}:JSON.parse(JSON.stringify(CW.offers[k]));
+ show(`<h3>${k==null?t('cAddOffer'):esc(T2(o.t))}</h3><div id="coImg">${o.img?`<img src="${mediaUrl(o.img)}" style="width:100%;border-radius:12px">`:''}</div><label class="btn gh" style="margin-top:8px">📷 ${t('cUp')}<input type="file" accept="image/*" id="coU" hidden></label>
+ <label class="l">${t('cBadge')} (${t('cAr')})</label><input class="f" id="coBa" value="${esc(o.badge.ar)}"><label class="l">${t('cTitle')} (${t('cAr')})</label><input class="f" id="coTa" value="${esc(o.t.ar)}"><label class="l">${t('cSub')} (${t('cAr')})</label><textarea class="f" id="coPa" rows="2">${esc(o.p.ar)}</textarea>
+ <label class="l">${t('cBadge')} (${t('cEn')})</label><input class="f" id="coBe" dir="ltr" value="${esc(o.badge.en)}"><label class="l">${t('cTitle')} (${t('cEn')})</label><input class="f" id="coTe" dir="ltr" value="${esc(o.t.en)}"><label class="l">${t('cSub')} (${t('cEn')})</label><textarea class="f" id="coPe" dir="ltr" rows="2">${esc(o.p.en)}</textarea>
+ <label class="rem"><input type="checkbox" id="coOn" ${o.on!==false?'checked':''}> ${t('cActive')}</label>
+ <div class="ft"><button class="btn" id="coS">${t('save')}</button>${k==null?'':`<button class="btn rd" id="coD">${t('cDel')}</button>`}</div>`);
+ document.getElementById('coU').onchange=async e=>{const f=e.target.files[0];if(!f)return;toast(t('iUp'));try{o.img=await upImg(f);document.getElementById('coImg').innerHTML=`<img src="${mediaUrl(o.img)}" style="width:100%;border-radius:12px">`;toast(t('iUpOk'))}catch(x){toast(t('chErr'))}};
+ document.getElementById('coS').onclick=()=>{const v=i=>document.getElementById(i).value.trim();o.badge={ar:v('coBa'),en:v('coBe')};o.t={ar:v('coTa'),en:v('coTe')};o.p={ar:v('coPa'),en:v('coPe')};o.on=document.getElementById('coOn').checked;if(k==null)CW.offers.push(o);else CW.offers[k]=o;CDIRTY=true;hide();drawAdmin()};
+ const dl=document.getElementById('coD');if(dl)dl.onclick=()=>{CW.offers.splice(k,1);CDIRTY=true;hide();drawAdmin()}};
+document.getElementById('main').addEventListener('input',e=>{const el=e.target.closest('[data-cm]');if(!el)return;setP(CW,el.dataset.cm,el.value);if(!CDIRTY){CDIRTY=true;const b=document.getElementById('cPubB');if(b)b.insertAdjacentHTML('beforebegin',`<span class="bd a">${t('cUnsaved')}</span>`)}});
+document.getElementById('main').addEventListener('change',async e=>{
+ if(e.target.id==='cDemoC'){CW.demo=e.target.checked;CDIRTY=true;drawAdmin();return}
+ if(e.target.id==='cWkU'){const fs=[...e.target.files];for(const f of fs){toast(t('iUp'));try{const p=await upImg(f);CW.works.push({img:p,cap:{ar:'',en:''}});CDIRTY=true}catch(x){toast(t('chErr'))}}toast(t('iUpOk'));drawAdmin()}});
+document.getElementById('main').addEventListener('click',async e=>{
+ if(e.target.closest('#uNewB')){uModal(null);return}
+ const ue=e.target.closest('[data-ued]')||e.target.closest('[data-us]');if(ue&&view==='users'){uModal(USERS.find(x=>x.u===(ue.dataset.ued||ue.dataset.us)));return}
+ if(e.target.closest('#cAddO')){coModal(null);return}
+ const co=e.target.closest('[data-co]');if(co){coModal(+co.dataset.co);return}
+ const wd=e.target.closest('[data-cwd]');if(wd){CW.works.splice(+wd.dataset.cwd,1);CDIRTY=true;drawAdmin();return}
+ if(e.target.closest('#cPubB')){CW.works.forEach(w=>{w.cap=w.cap||{};w.cap.en=w.cap.en||w.cap.ar});try{const r=await fetch('/api/content',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify({a:'save',content:CW})});const d=await r.json();if(!r.ok||!d.ok)throw 0;CMS=JSON.parse(JSON.stringify(CW));CDIRTY=false;applyCMS();applyLang();toast(t('cPubOk'))}catch(x){toast(t('liveOnly'))}}
+});
+/* login extras */
+document.addEventListener('click',e=>{const b=e.target.closest('[data-eye]');if(!b)return;const i=document.getElementById(b.dataset.eye);i.type=i.type==='password'?'text':'password'});
+document.getElementById('lgPw').addEventListener('keyup',e=>{const c=document.getElementById('caps');if(c&&e.getModifierState)c.hidden=!e.getModifierState('CapsLock')});
+
 /* hero elevator animation */
 {const cab=document.getElementById('cab'),dl=document.getElementById('dl'),dr=document.getElementById('dr'),cbl=document.getElementById('cbl'),cw=document.getElementById('cw'),cwl=document.getElementById('cwl'),flr=document.getElementById('flr'),dst=document.getElementById('dst');
  const yOf=f=>430-(f-1)*70-62;let cur=1,y=yOf(1),phase='open',t0=performance.now(),from=y,to=y,tgt=1,dir='';
@@ -961,7 +1158,7 @@ setInterval(()=>{if(ME&&document.visibilityState==='visible'&&(!tapp.hidden||!ap
 setInterval(()=>{tickets.filter(isOpen).forEach(x=>x.mins++);if(!app.hidden&&(view==='dash'||view==='tickets')&&mdl.hidden)drawAdmin()},60000);
 
 const th=ls.get('pe_theme');if(th)document.documentElement.dataset.theme=th;
-lang=ls.get('pe_lang')||'ar';applyLang();
+lang=ls.get('pe_lang')||'ar';applyLang();loadCMS();
 if(/^\/(admin|login|tech)\/?$/.test(location.pathname)||location.hash==='#admin')document.getElementById('adB').click();
 }
 </script>
