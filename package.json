@@ -1,0 +1,7 @@
+{
+  "name": "platinum-elevators",
+  "private": true,
+  "dependencies": {
+    "@vercel/blob": "2.9.0"
+  }
+}
