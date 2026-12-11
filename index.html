@@ -1186,7 +1186,8 @@ setInterval(()=>{tickets.filter(isOpen).forEach(x=>x.mins++);if(!app.hidden&&(vi
 
 const th=ls.get('pe_theme');if(th)document.documentElement.dataset.theme=th;
 lang=ls.get('pe_lang')||'ar';applyLang();loadCMS();
-if(/^\/(admin|login|tech)\/?$/.test(location.pathname)||location.hash==='#admin')document.getElementById('adB').click();
+{const staff=/^\/(admin|login|tech)\/?$/.test(location.pathname)||location.hash==='#admin',h=location.hash;
+ if(staff){history.replaceState(null,'','/'+(h&&h!=='#admin'?h:''));tryAuto()}}
 }
 </script>
 </body>
