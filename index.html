@@ -33,7 +33,9 @@ h1,h2,h3{line-height:1.1;margin:0}
 .ib svg{width:20px;height:20px}
 .btn{min-height:44px;padding:0 18px;border-radius:12px;border:0;background:var(--gold);color:#1a1206;font-weight:600;display:inline-flex;align-items:center;gap:8px;justify-content:center}
 a.btn{text-decoration:none}
-@media(max-width:600px){#adB{padding:0 10px;font-size:13px;white-space:nowrap}.logo img{height:28px}.logo span{font-size:16px}#site header{gap:8px}#site .tools{gap:6px}}
+#adB .short{display:none}#adB{flex:none;overflow:hidden}
+@media(max-width:420px){#site header{padding:8px 12px;gap:6px}#site header .ib{width:40px;height:40px}#site header .tools{gap:5px}#adB{min-height:40px;padding:0 10px}.logo img{height:24px!important}}
+@media(max-width:600px){#adB{padding:0 12px;font-size:14px;white-space:nowrap;gap:6px}#adB .full{display:none}#adB .short{display:inline}.logo img{height:28px}.logo span{font-size:16px}#site header{gap:8px}#site .tools{gap:6px}}
 .btn.gh{background:transparent;border:1px solid var(--ln);color:var(--ink)}
 .btn.rd{background:var(--red);color:#fff}
 .btn.sm{min-height:36px;padding:0 12px;font-size:14px}
@@ -170,7 +172,7 @@ footer b{color:#f2f3f4}
     <button class="ib" id="lgB" aria-label="language"><b style="font-size:14px" id="lgL">EN</b></button>
     <button class="ib" id="thB" aria-label="theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
     <button class="ib" id="inB" aria-label="install"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v3h16v-3"/></svg></button>
-    <button class="btn" id="adB"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span data-t="admin"></span></button>
+    <button class="btn" id="adB"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span class="full" data-t="admin"></span><span class="short" data-t="adminS"></span></button>
   </div>
 </header>
 
@@ -487,7 +489,7 @@ min_:'د',hr_:'س',late:'متجاوز',
 ntT:'التنبيهات',instT:'تثبيت التطبيق',instP:'على الآيفون: افتح الموقع في Safari ← زر المشاركة ← «إضافة إلى الشاشة الرئيسية». على أندرويد والكمبيوتر: قائمة المتصفح ← «تثبيت التطبيق».',
 okRep:'تم استلام بلاغك. رقم البلاغ: ',okQ:'وصلنا طلبك، وسنتواصل معك قريباً.',notF:'ما لقينا بلاغ بهذا الرقم.',badDate:'اكتب التاريخ بصيغة DD / MM / YYYY',
 editE:'تعديل بيانات المصعد',saved:'تم الحفظ',poMade:'تم إنشاء طلب شراء كمسودة',remindOk:'جُهّزت رسالة التذكير (تجريبي، لم تُرسل)',addNew:'اكتب القيمة الجديدة',
-svcDet:'التفاصيل',lgvT:'بوابة فريق Platinumlift',lgvP:'منصة واحدة للإدارة والفنيين والمتابعة الميدانية.',lgv1:'جدول زيارات يومي لكل فني',lgv2:'تسجيل الوصول بالموقع الجغرافي',lgv3:'صور قبل وبعد وملاحظات الفني',lgv4:'إشعارات فورية للإدارة والفنيين',forgot:'نسيت كلمة المرور؟ تواصل مع الإدارة لإعادة تعيينها.',
+svcDet:'التفاصيل',adminS:'الإدارة',lgvT:'بوابة فريق Platinumlift',lgvP:'منصة واحدة للإدارة والفنيين والمتابعة الميدانية.',lgv1:'جدول زيارات يومي لكل فني',lgv2:'تسجيل الوصول بالموقع الجغرافي',lgv3:'صور قبل وبعد وملاحظات الفني',lgv4:'إشعارات فورية للإدارة والفنيين',forgot:'نسيت كلمة المرور؟ تواصل مع الإدارة لإعادة تعيينها.',
 users:'المستخدمون',cms:'محتوى الموقع',uNew:'مستخدم جديد',uName:'الاسم (عربي)',uNameEn:'الاسم (إنجليزي)',uUser:'اسم المستخدم (إنجليزي)',uRole:'الصلاحية',rTech:'فني',rAdmin:'مدير',uTmp:'كلمة المرور المؤقتة',uActive:'نشط',uMust:'بانتظار تغيير كلمة المرور',uOff:'موقوف',uReset:'إعادة تعيين كلمة المرور',uDis:'إيقاف',uEn:'تفعيل',uMsg:'رسالة جاهزة للمستخدم',uErrUser:'اسم المستخدم بالإنجليزي فقط (3 أحرف على الأقل، يبدأ بحرف).',uErrEx:'اسم المستخدم موجود.',uErrPw:'كلمة المرور المؤقتة 4 خانات على الأقل.',uErrName:'اكتب الاسم.',uSelf:'ما تقدر توقف حسابك.',
 cHero:'الواجهة',cOffers:'العروض',cWorks:'معرض الأعمال',cContact:'التواصل',cSet:'الإعدادات',cPub:'حفظ ونشر',cPubOk:'تم النشر على الموقع',cTitle:'العنوان',cSub:'النص',cAr:'عربي',cEn:'إنجليزي',cImg:'صورة',cUp:'رفع صورة',cAddOffer:'عرض جديد',cAddWork:'إضافة صور',cCap:'وصف الصورة',cBadge:'شارة (مثل: خصم 15%)',cActive:'ظاهر في الموقع',cDel:'حذف',cWa:'رقم واتساب (مع رمز الدولة، مثل 9665xxxxxxxx)',cDemo:'إظهار شريط «نسخة تجريبية»',cNoItems:'ما فيه عناصر للحين.',cUnsaved:'عندك تعديلات غير منشورة',
 nOff:'العروض',nWhy:'لماذا نحن',nNew:'مصعد جديد',nCalc:'احسب التكلفة',nFaq:'الأسئلة الشائعة',
@@ -533,7 +535,7 @@ min_:'m',hr_:'h',late:'Overdue',
 ntT:'Notifications',instT:'Install the app',instP:'On iPhone: open the site in Safari → Share → “Add to Home Screen”. On Android and desktop: browser menu → “Install app”.',
 okRep:'Your report was received. Ticket number: ',okQ:'We received your request and will contact you soon.',notF:'No ticket found with this number.',badDate:'Enter the date as DD / MM / YYYY',
 editE:'Edit elevator',saved:'Saved',poMade:'Purchase order created as draft',remindOk:'Reminder message prepared (demo, not sent)',addNew:'Type the new value',
-svcDet:'Details',lgvT:'Platinumlift team portal',lgvP:'One platform for management, technicians and field follow-up.',lgv1:'Daily visit schedule for every technician',lgv2:'GPS check-in on arrival',lgv3:'Before/after photos and technician notes',lgv4:'Instant notifications for managers and technicians',forgot:'Forgot your password? Ask management to reset it.',
+svcDet:'Details',adminS:'Staff',lgvT:'Platinumlift team portal',lgvP:'One platform for management, technicians and field follow-up.',lgv1:'Daily visit schedule for every technician',lgv2:'GPS check-in on arrival',lgv3:'Before/after photos and technician notes',lgv4:'Instant notifications for managers and technicians',forgot:'Forgot your password? Ask management to reset it.',
 users:'Users',cms:'Website content',uNew:'New user',uName:'Name (Arabic)',uNameEn:'Name (English)',uUser:'Username (English)',uRole:'Role',rTech:'Technician',rAdmin:'Manager',uTmp:'Temporary password',uActive:'Active',uMust:'Must change password',uOff:'Disabled',uReset:'Reset password',uDis:'Disable',uEn:'Enable',uMsg:'Ready message for the user',uErrUser:'English username only (min 3 chars, starts with a letter).',uErrEx:'Username already exists.',uErrPw:'Temporary password must be at least 4 characters.',uErrName:'Enter the name.',uSelf:"You can't disable your own account.",
 cHero:'Hero',cOffers:'Offers',cWorks:'Our work',cContact:'Contact',cSet:'Settings',cPub:'Save & publish',cPubOk:'Published to the website',cTitle:'Title',cSub:'Text',cAr:'Arabic',cEn:'English',cImg:'Image',cUp:'Upload image',cAddOffer:'New offer',cAddWork:'Add photos',cCap:'Caption',cBadge:'Badge (e.g. 15% off)',cActive:'Visible on site',cDel:'Delete',cWa:'WhatsApp number (with country code, e.g. 9665xxxxxxxx)',cDemo:'Show the «demo» banner',cNoItems:'No items yet.',cUnsaved:'You have unpublished changes',
 nOff:'Offers',nWhy:'Why us',nNew:'New elevator',nCalc:'Price estimate',nFaq:'FAQ',
