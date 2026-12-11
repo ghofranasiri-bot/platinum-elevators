@@ -1,17 +1,32 @@
 const crypto = require('crypto');
-const { get, put } = require('@vercel/blob');
+const { get, put, list } = require('@vercel/blob');
 const SECRET = process.env.SESSION_SECRET || '';
-const PATH = 'auth/users.json';
+const PREFIX = 'auth/users-';
 const seed = () => { try { return JSON.parse(process.env.ADMIN_USERS || '[]'); } catch { return []; } };
+// Each save is a new file (never served stale from cache); the newest file wins.
+// A seed user with a higher "rev" than the stored one replaces it (admin reset).
 async function loadUsers() {
+  const sd = seed();
+  let stored = [];
   try {
-    const r = await get(PATH, { access: 'private' });
-    if (r && r.statusCode === 200) return JSON.parse(await new Response(r.stream).text());
-  } catch (e) { /* fall back to seed */ }
-  return seed();
+    let cursor, all = [];
+    do { const r = await list({ prefix: PREFIX, cursor, limit: 1000 }); all = all.concat(r.blobs); cursor = r.hasMore ? r.cursor : null; } while (cursor);
+    if (all.length) {
+      const latest = all.sort((a, b) => a.pathname < b.pathname ? 1 : -1)[0];
+      const g = await get(latest.pathname, { access: 'private' });
+      if (g && g.statusCode === 200) stored = JSON.parse(await new Response(g.stream).text());
+    }
+  } catch (e) { stored = []; }
+  const out = stored.slice();
+  for (const s of sd) {
+    const i = out.findIndex(x => x.u === s.u);
+    if (i < 0) out.push(s); else if ((s.rev || 0) > (out[i].rev || 0)) out[i] = s;
+  }
+  return out;
 }
-async function saveUsers(list) {
-  await put(PATH, JSON.stringify(list), { access: 'private', allowOverwrite: true, addRandomSuffix: false, contentType: 'application/json' });
+async function saveUsers(users) {
+  const name = PREFIX + String(Date.now()).padStart(15, '0') + '.json';
+  await put(name, JSON.stringify(users), { access: 'private', addRandomSuffix: false, contentType: 'application/json', cacheControlMaxAge: 60 });
 }
 const sign = (d) => crypto.createHmac('sha256', SECRET).update(d).digest('base64url');
 const make = (u, mins, c) => {
