@@ -32,7 +32,7 @@ h1,h2,h3{line-height:1.1;margin:0}
 .ib svg{width:20px;height:20px}
 .btn{min-height:44px;padding:0 18px;border-radius:12px;border:0;background:var(--ac);color:#fff;font-weight:600;display:inline-flex;align-items:center;gap:8px;justify-content:center}
 a.btn{text-decoration:none}
-@media(max-width:600px){#adB span{display:none}#adB{padding:0 12px}.logo span{font-size:16px}#site header{gap:8px}#site .tools{gap:6px}}
+@media(max-width:600px){#adB{padding:0 12px;font-size:14px}.logo span{font-size:16px}#site header{gap:8px}#site .tools{gap:6px}}
 .btn.gh{background:transparent;border:1px solid var(--ln);color:var(--ink)}
 .btn.rd{background:var(--red);color:#fff}
 .btn.sm{min-height:36px;padding:0 12px;font-size:14px}
@@ -92,6 +92,14 @@ label.l{display:block;font-size:14px;color:var(--mu);margin:12px 0 4px}
 .steps>div::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--gr);color:#fff;font:700 17px Inter;margin-bottom:12px;box-shadow:0 0 0 6px var(--acs)}
 .steps h3{font-size:18px;margin-bottom:6px}.steps p{margin:0;color:var(--mu);font-size:15px}
 @media(max-width:760px){.steps{grid-template-columns:1fr}}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px}
+.gal button{all:unset;cursor:pointer;background:var(--pn);border:1px solid var(--ln);border-radius:20px;overflow:hidden;display:grid;transition:transform .2s,box-shadow .2s,border-color .2s}
+.gal button:hover{transform:translateY(-4px);border-color:var(--ac);box-shadow:0 22px 44px -22px #000a}
+.gal svg{display:block;width:100%;height:auto;aspect-ratio:300/220;background:#0d1115}
+.gal .tx{padding:14px 16px 16px;display:grid;gap:4px}.gal h3{font-size:18px}.gal small{color:var(--mu);font-size:14px}
+.gal .tg{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.prt svg{aspect-ratio:300/200;background:radial-gradient(circle at 50% 40%,#2a3442,#12161b 75%)}
+.big svg{width:100%;height:auto;border-radius:14px;display:block;margin:10px 0}
 .svc h3{font-size:19px}.svc p{margin:0;color:var(--mu);font-size:15px}
 .pk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
 .pk>div{background:var(--pn);border:1px solid var(--ln);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px;cursor:pointer}
@@ -118,7 +126,7 @@ footer b{color:#f2f3f4}
 <header>
   <div class="logo"><i>P</i><span data-t="brand"></span></div>
   <nav>
-    <a href="#svc" data-t="nSvc"></a><a href="#how" data-t="nHow"></a><a href="#pk" data-t="nPk"></a><a href="#rep" data-t="nRep"></a><a href="#trk" data-t="nTrk"></a><a href="#quote" data-t="nQuote"></a>
+    <a href="#svc" data-t="nSvc"></a><a href="#cabs" data-t="nCab"></a><a href="#parts" data-t="nPrt"></a><a href="#how" data-t="nHow"></a><a href="#pk" data-t="nPk"></a><a href="#rep" data-t="nRep"></a><a href="#trk" data-t="nTrk"></a><a href="#quote" data-t="nQuote"></a>
   </nav>
   <div class="tools">
     <button class="ib" id="lgB" aria-label="language"><b style="font-size:14px" id="lgL">EN</b></button>
@@ -170,6 +178,8 @@ footer b{color:#f2f3f4}
 <div class="emg"><span data-t="emgT"></span><a class="btn sm" href="#rep" id="emgB" data-t="emgB"></a></div>
 
 <section class="band" id="svc"><h2 data-t="svcT"></h2><p class="sub" data-t="svcP"></p><div class="svc" id="svcL"></div></section>
+<section class="band" id="cabs" style="background:var(--pn)"><h2 data-t="cabT"></h2><p class="sub" data-t="cabP"></p><div class="gal" id="cabL"></div><p class="sample" data-t="illus"></p></section>
+<section class="band" id="parts"><h2 data-t="prtT"></h2><p class="sub" data-t="prtP"></p><div class="gal prt" id="prtL"></div><p class="sample" data-t="illus"></p></section>
 
 <section class="band" id="how"><h2 data-t="howT"></h2><p class="sub" data-t="howP"></p><div class="steps"><div><h3 data-t="s1"></h3><p data-t="s1p"></p></div><div><h3 data-t="s2"></h3><p data-t="s2p"></p></div><div><h3 data-t="s3"></h3><p data-t="s3p"></p></div></div></section>
 
@@ -208,7 +218,7 @@ footer b{color:#f2f3f4}
   </form>
 </section>
 
-<footer><div><b data-t="brand"></b><br><span data-t="fAddr"></span></div><div><span data-t="fPh"></span> 0555 000 111 · info@platinum-elevators.sa<br><span class="sample" style="color:#8b939c" data-t="sample"></span></div><div>© 2026 <span data-t="brand"></span> — by NEXORA. <span data-t="rights"></span></div></footer>
+<footer><div><b data-t="brand"></b><br><span data-t="fAddr"></span></div><div><span data-t="fPh"></span> 0555 000 111 · info@platinum-elevators.sa<br><span class="sample" style="color:#8b939c" data-t="sample"></span></div><div>© 2026 <span data-t="brand"></span> — by NEXORA. <span data-t="rights"></span><br><a href="/admin" style="color:#cfd5dc" data-t="admin"></a></div></footer>
 </div>
 
 <!-- ============ LOGIN ============ -->
@@ -369,7 +379,7 @@ min_:'د',hr_:'س',late:'متجاوز',
 ntT:'التنبيهات',instT:'تثبيت التطبيق',instP:'على الآيفون: افتح الموقع في Safari ← زر المشاركة ← «إضافة إلى الشاشة الرئيسية». على أندرويد والكمبيوتر: قائمة المتصفح ← «تثبيت التطبيق».',
 okRep:'تم استلام بلاغك. رقم البلاغ: ',okQ:'وصلنا طلبك، وسنتواصل معك قريباً.',notF:'ما لقينا بلاغ بهذا الرقم.',badDate:'اكتب التاريخ بصيغة DD / MM / YYYY',
 editE:'تعديل بيانات المصعد',saved:'تم الحفظ',poMade:'تم إنشاء طلب شراء كمسودة',remindOk:'جُهّزت رسالة التذكير (تجريبي، لم تُرسل)',addNew:'اكتب القيمة الجديدة',
-svcDet:'التفاصيل',demo:'نسخة تجريبية للعرض — البيانات وهمية والبلاغات والطلبات لا تُرسل فعلياً',nHow:'كيف نعمل',howT:'من البلاغ إلى التقرير الموقّع',howP:'كل خطوة مسجّلة ويشوفها العميل لحظة بلحظة.',s1:'امسح ملصق QR',s1p:'كل مصعد عليه ملصق برمزه؛ الساكن يرفع البلاغ بصورة في ثوانٍ بدون تطبيق.',s2:'يتحرك أقرب فني',s2p:'البلاغ يُسند تلقائياً، وعدّاد المهلة يبدأ، وتتابع حالة الفني مباشرة.',s3:'تقرير موقّع',s3p:'بعد الإصلاح يوقّع العميل، ويُغلق البلاغ ويُحفظ في سجل المصعد.',avgR:'بلاغات قيد المعالجة:',live:'مباشر: {a} مصعد يعمل الآن من أصل {b}',dDoor:'الأبواب مفتوحة',dUp:'صاعد',dDown:'نازل',kTrend:'آخر 6 أشهر',pStat:'حالة المصاعد',reqThis:'اطلب هذه الخدمة',ofOpen:'من أصل',notes:'ملاحظات'},
+svcDet:'التفاصيل',nCab:'الكبائن',nPrt:'قطع الغيار',cabT:'تصاميم الكبائن',cabP:'اختر تشطيب الكابينة المناسب لمبناك، واضغط على أي تصميم لعرض مواصفاته.',prtT:'قطع غيار أصلية',prtP:'مخزون جاهز لأشهر الماركات. اضغط على القطعة لعرض تفاصيلها وطلبها.',illus:'الصور رسوم توضيحية للعرض، وتُستبدل بصور مشاريع الشركة الفعلية.',cap:'الحمولة',fin:'التشطيب',fit:'مناسبة لـ',compat:'متوافقة مع',warr:'الضمان',reqPart:'اطلب القطعة',reqCab:'اطلب عرض سعر لهذا التصميم',inStock:'متوفرة',onOrder:'حسب الطلب',persons:'أشخاص',demo:'نسخة تجريبية للعرض — البيانات وهمية والبلاغات والطلبات لا تُرسل فعلياً',nHow:'كيف نعمل',howT:'من البلاغ إلى التقرير الموقّع',howP:'كل خطوة مسجّلة ويشوفها العميل لحظة بلحظة.',s1:'امسح ملصق QR',s1p:'كل مصعد عليه ملصق برمزه؛ الساكن يرفع البلاغ بصورة في ثوانٍ بدون تطبيق.',s2:'يتحرك أقرب فني',s2p:'البلاغ يُسند تلقائياً، وعدّاد المهلة يبدأ، وتتابع حالة الفني مباشرة.',s3:'تقرير موقّع',s3p:'بعد الإصلاح يوقّع العميل، ويُغلق البلاغ ويُحفظ في سجل المصعد.',avgR:'بلاغات قيد المعالجة:',live:'مباشر: {a} مصعد يعمل الآن من أصل {b}',dDoor:'الأبواب مفتوحة',dUp:'صاعد',dDown:'نازل',kTrend:'آخر 6 أشهر',pStat:'حالة المصاعد',reqThis:'اطلب هذه الخدمة',ofOpen:'من أصل',notes:'ملاحظات'},
 en:{brand:'Platinum Elevators',nSvc:'Services',nPk:'Packages',nRep:'Report a fault',nTrk:'Track a ticket',nQuote:'Request a quote',admin:'Admin login',
 heroT:'Your elevators running, our team ready around the clock',heroP:'Preventive maintenance, breakdown repair, installation and modernisation in Jeddah, with a signed report after every visit and safety-certificate tracking.',
 hsE:'elevators under maintenance',hsS:'emergency response',hsT:'certified technicians',emgT:'If someone is trapped: call Civil Defense 998, then file an emergency report and the nearest technician moves immediately.',emgB:'Emergency report',
@@ -398,7 +408,7 @@ min_:'m',hr_:'h',late:'Overdue',
 ntT:'Notifications',instT:'Install the app',instP:'On iPhone: open the site in Safari → Share → “Add to Home Screen”. On Android and desktop: browser menu → “Install app”.',
 okRep:'Your report was received. Ticket number: ',okQ:'We received your request and will contact you soon.',notF:'No ticket found with this number.',badDate:'Enter the date as DD / MM / YYYY',
 editE:'Edit elevator',saved:'Saved',poMade:'Purchase order created as draft',remindOk:'Reminder message prepared (demo, not sent)',addNew:'Type the new value',
-svcDet:'Details',demo:'Demo version — sample data; reports and requests are not actually sent',nHow:'How it works',howT:'From report to signed report',howP:'Every step is logged and visible to the client in real time.',s1:'Scan the QR sticker',s1p:'Every elevator carries a coded sticker; residents report with a photo in seconds, no app needed.',s2:'Nearest technician moves',s2p:'The ticket is auto-assigned, the SLA timer starts, and you follow the technician live.',s3:'Signed report',s3p:'After the repair the client signs, the ticket closes and is saved to the elevator history.',avgR:'Tickets in progress:',live:'Live: {a} of {b} elevators running now',dDoor:'Doors open',dUp:'Going up',dDown:'Going down',kTrend:'Last 6 months',pStat:'Elevator status',reqThis:'Request this service',ofOpen:'of',notes:'Notes'}};
+svcDet:'Details',nCab:'Cabins',nPrt:'Spare parts',cabT:'Cabin designs',cabP:'Pick the cabin finish that suits your building; tap any design to see its specs.',prtT:'Genuine spare parts',prtP:'Ready stock for leading brands. Tap a part to see details and request it.',illus:'Images are demo illustrations, to be replaced with the company\'s real project photos.',cap:'Capacity',fin:'Finish',fit:'Suits',compat:'Compatible with',warr:'Warranty',reqPart:'Request this part',reqCab:'Request a quote for this design',inStock:'In stock',onOrder:'On order',persons:'persons',demo:'Demo version — sample data; reports and requests are not actually sent',nHow:'How it works',howT:'From report to signed report',howP:'Every step is logged and visible to the client in real time.',s1:'Scan the QR sticker',s1p:'Every elevator carries a coded sticker; residents report with a photo in seconds, no app needed.',s2:'Nearest technician moves',s2p:'The ticket is auto-assigned, the SLA timer starts, and you follow the technician live.',s3:'Signed report',s3p:'After the repair the client signs, the ticket closes and is saved to the elevator history.',avgR:'Tickets in progress:',live:'Live: {a} of {b} elevators running now',dDoor:'Doors open',dUp:'Going up',dDown:'Going down',kTrend:'Last 6 months',pStat:'Elevator status',reqThis:'Request this service',ofOpen:'of',notes:'Notes'}};
 let lang='ar';
 const t=k=>D[lang][k]??k;
 const N=o=>o?(lang==='ar'?o.ar:o.en):'';
@@ -502,6 +512,7 @@ const SV=[['maint','صيانة دورية','Preventive maintenance','زيارة 
 const PK=[['basic',['زيارة شهرية وتقرير','بلاغات الأعطال في أوقات الدوام','قطع الغيار على العميل'],['Monthly visit & report','Breakdown calls in working hours','Parts charged separately']],['semi',['زيارة شهرية وتقرير','طوارئ 24/7','القطع الصغيرة مشمولة'],['Monthly visit & report','24/7 emergencies','Small parts included']],['full',['زيارتان شهرياً','طوارئ 24/7 باستجابة 30 دقيقة','جميع القطع مشمولة','تجهيز الفحص الدوري'],['Two visits a month','24/7 emergencies, 30-min response','All parts included','Periodic inspection preparation']]];
 let rType='stop';
 const drawSite=()=>{
+ drawGal();
  document.getElementById('svcL').innerHTML=SV.map((s,i)=>`<button data-sv="${i}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="${s[5]}"/></svg><h3>${lang==='ar'?s[1]:s[2]}</h3><p>${lang==='ar'?s[3]:s[4]}</p></button>`).join('');
  document.getElementById('pkL').innerHTML=PK.map(p=>`<div class="${p[0]==='full'?'top':''}" data-pk="${p[0]}" tabindex="0"><h3>${t('c_'+p[0])}</h3><div><b class="pr num">${n0(FEE[p[0]])}</b> ${lang==='ar'?'ر.س / مصعد / شهرياً':'SAR / elevator / month'}</div><ul>${(lang==='ar'?p[1]:p[2]).map(x=>`<li>${x}</li>`).join('')}</ul><span class="btn ${p[0]==='full'?'':'gh'}">${t('reqThis')}</span></div>`).join('');
  document.getElementById('rTypes').innerHTML=L.fType.map(f=>`<button type="button" class="${f.v==='trap'?'trap ':''}${f.v===rType?'on':''}" data-rt="${esc(f.v)}">${esc(N(f))}</button>`).join('');
@@ -509,6 +520,65 @@ const drawSite=()=>{
  const op=tickets.find(isOpen);document.querySelector('[data-t=trkP]').textContent=t('trkP')+(op?op.id:'');
  fillCombos(document.getElementById('qF'));
 };
+
+/* ---------- cabin & parts illustrations ---------- */
+const CABS=[
+ {k:'mirror',ar:'ستانلس مرآة',en:'Mirror stainless',fa:'ستانلس ستيل مصقول مع جدار خلفي مرآة',fe:'Polished stainless steel with a mirrored back wall',ca:'8–13',ua:'سكني وتجاري',ue:'Residential & commercial',w:['#e6e9ec','#8d959e'],b:'mirror',fl:['#2b2f35','#16191d'],rl:'#d9dde1',lt:'spot'},
+ {k:'wood',ar:'خشب فاخر',en:'Luxury wood',fa:'ألواح خشب جوز مع حواف ذهبية وأرضية رخام',fe:'Walnut panels with gold trims and a marble floor',ca:'8–10',ua:'فلل وأبراج سكنية',ue:'Villas & residential towers',w:['#8a5a36','#3d2414'],b:'panel',fl:['#efe6d6','#c9b99c'],rl:'#d4b26a',lt:'strip'},
+ {k:'pano',ar:'بانوراما زجاجية',en:'Panoramic glass',fa:'جدار خلفي زجاجي مقسّى بإطلالة كاملة',fe:'Full tempered-glass back wall with an open view',ca:'10–13',ua:'مولات وفنادق وأبراج',ue:'Malls, hotels & towers',w:['#cfd4d9','#7b848e'],b:'glass',fl:['#1c2026','#0c0e11'],rl:'#e2e5e8',lt:'strip'},
+ {k:'gold',ar:'ذهبي ملكي',en:'Royal gold',fa:'ستانلس ذهبي شامبين مع مرايا بإطارات',fe:'Champagne-gold stainless with framed mirrors',ca:'8–13',ua:'فنادق وقصور',ue:'Hotels & palaces',w:['#ecd9a8','#9c7a3c'],b:'framed',fl:['#7a1f2b','#4a1219'],rl:'#f3dfa6',lt:'chand'},
+ {k:'hosp',ar:'مصعد أسرّة طبي',en:'Hospital bed lift',fa:'جدران بيضاء مضادة للبكتيريا مع مصدّات حماية',fe:'White antibacterial walls with protective bumpers',ca:'21–26',ua:'مستشفيات ومراكز طبية',ue:'Hospitals & medical centres',w:['#f6f8fa','#c3cad2'],b:'plain',fl:['#9fb3c4','#6d8395'],rl:'#2f7de1',lt:'panel',wide:1},
+ {k:'cargo',ar:'مصعد بضائع',en:'Freight lift',fa:'ستانلس مضلّع وأرضية ألمنيوم مخدّدة',fe:'Ribbed stainless with a chequer-plate aluminium floor',ca:'1,000–3,000 kg',ua:'مستودعات ومولات',ue:'Warehouses & malls',w:['#a9b0b8','#5d656e'],b:'ribs',fl:['#8f969e','#5b6168'],rl:'#f2c230',lt:'panel',kg:1}];
+const cabSvg=(c,i)=>{const g='c'+i,W=c.wide?24:70;const L=W,R=300-W;let back='';
+ if(c.b==='mirror')back=`<rect x="${L}" y="40" width="${R-L}" height="140" fill="url(#${g}m)"/><path d="M${L+30} 40 L${L+70} 40 L${L+20} 180 L${L-20+30} 180Z" fill="#fff" opacity=".12"/>`;
+ else if(c.b==='panel')back=`<rect x="${L}" y="40" width="${R-L}" height="140" fill="url(#${g}w)"/>`+[0,1,2].map(k=>`<rect x="${L+6+k*(R-L-12)/3}" y="48" width="${(R-L-12)/3-6}" height="124" rx="2" fill="none" stroke="${c.rl}" stroke-width="1.2" opacity=".8"/>`).join('');
+ else if(c.b==='glass')back=`<rect x="${L}" y="40" width="${R-L}" height="140" fill="url(#${g}s)"/><path d="M${L} 150 h14 v-30 h12 v18 h10 v-44 h14 v34 h12 v-22 h16 v40 h10 v-56 h14 v50 h12 v-26 h14 v34 h${R-L-152} v30 h-${R-L}Z" fill="#0d1a2b" opacity=".85"/><line x1="${(L+R)/2}" y1="40" x2="${(L+R)/2}" y2="180" stroke="#cfd6dd" stroke-width="2"/><path d="M${L+20} 40 L${L+50} 40 L${L+10} 180 L${L-10} 180Z" fill="#fff" opacity=".1"/>`;
+ else if(c.b==='framed')back=`<rect x="${L}" y="40" width="${R-L}" height="140" fill="url(#${g}w)"/><rect x="${L+22}" y="54" width="${R-L-44}" height="100" rx="3" fill="url(#${g}m)" stroke="${c.rl}" stroke-width="3"/>`;
+ else if(c.b==='ribs')back=`<rect x="${L}" y="40" width="${R-L}" height="140" fill="url(#${g}w)"/>`+Array.from({length:9},(_,k)=>`<line x1="${L+10+k*(R-L-20)/8}" y1="40" x2="${L+10+k*(R-L-20)/8}" y2="180" stroke="#00000033" stroke-width="2"/>`).join('')+`<rect x="${L}" y="150" width="${R-L}" height="14" fill="url(#${g}h)"/>`;
+ else back=`<rect x="${L}" y="40" width="${R-L}" height="140" fill="url(#${g}w)"/><rect x="${L}" y="122" width="${R-L}" height="12" rx="3" fill="#e3e8ee" stroke="#b8c0c9"/>`;
+ const lights=c.lt==='spot'?[0,1,2].map(k=>`<ellipse cx="${100+k*50}" cy="20" rx="9" ry="3.5" fill="#fff6dc"/>`).join(''):c.lt==='strip'?`<path d="M60 10 H240 L225 30 H75Z" fill="#fff6dc" opacity=".9"/>`:c.lt==='chand'?`<ellipse cx="150" cy="20" rx="70" ry="10" fill="none" stroke="#fff1c8" stroke-width="3"/><ellipse cx="150" cy="20" rx="40" ry="5" fill="#fff1c8"/>`:`<rect x="${L+20}" y="12" width="${R-L-40}" height="16" rx="3" fill="#f4f8ff"/>`;
+ const floor=c.kg?Array.from({length:12},(_,k)=>`<line x1="${L+(R-L)*k/11}" y1="180" x2="${(300)*k/11}" y2="220" stroke="#ffffff22"/>`).join(''):c.fl[0]==='#efe6d6'?`<path d="M${L+30} 182 L${L+120} 220 M${R-40} 184 L${R+10} 220" stroke="#b8a47e" stroke-width="1" opacity=".7"/>`:'';
+ return `<svg viewBox="0 0 300 220" role="img" aria-label="${esc(N(c))}"><defs>
+ <linearGradient id="${g}w" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c.w[0]}"/><stop offset="1" stop-color="${c.w[1]}"/></linearGradient>
+ <linearGradient id="${g}m" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f6f8"/><stop offset=".5" stop-color="#b9c1c9"/><stop offset="1" stop-color="#7d8792"/></linearGradient>
+ <linearGradient id="${g}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2a65a"/><stop offset=".55" stop-color="#7d6aa8"/><stop offset="1" stop-color="#25304a"/></linearGradient>
+ <linearGradient id="${g}f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c.fl[1]}"/><stop offset="1" stop-color="${c.fl[0]}"/></linearGradient>
+ <linearGradient id="${g}l" x1="0" x2="1"><stop offset="0" stop-color="${c.w[1]}"/><stop offset="1" stop-color="${c.w[0]}"/></linearGradient>
+ <pattern id="${g}h" width="16" height="14" patternUnits="userSpaceOnUse" patternTransform="skewX(-35)"><rect width="8" height="14" fill="#f2c230"/><rect x="8" width="8" height="14" fill="#1a1a1a"/></pattern></defs>
+ <path d="M0 0 H300 L${R} 40 H${L}Z" fill="#2a2f36"/>${lights}
+ <path d="M0 0 L${L} 40 V180 L0 220Z" fill="url(#${g}l)"/><path d="M300 0 L${R} 40 V180 L300 220Z" fill="url(#${g}w)" opacity=".92"/>
+ ${back}
+ <path d="M${L} 180 H${R} L300 220 H0Z" fill="url(#${g}f)"/>${floor}
+ <line x1="${L}" y1="118" x2="${R}" y2="118" stroke="${c.rl}" stroke-width="4" stroke-linecap="round"/>
+ <line x1="8" y1="${118+70*(8/L)}" x2="${L}" y2="118" stroke="${c.rl}" stroke-width="5" stroke-linecap="round"/>
+ <path d="M${R+8} 70 L${R+22} 62 V120 L${R+8} 124Z" fill="#20262d" stroke="#9aa3ad"/>${[0,1,2,3].map(k=>`<circle cx="${R+15}" cy="${76+k*11}" r="2.6" fill="${k===1?'#6aa2ff':'#d0d5da'}"/>`).join('')}
+ <rect x="0" y="0" width="300" height="220" fill="url(#${g}v)" opacity="0"/></svg>`};
+const PRTS=[
+ {k:'motor',ar:'محرك جرّ بدون تروس',en:'Gearless traction machine',da:'محرك مغناطيسي دائم موفّر للطاقة مع بكرة مخدّدة.',de:'Energy-saving permanent-magnet machine with a grooved sheave.',st:1},
+ {k:'door',ar:'مشغّل أبواب الكابينة',en:'Cabin door operator',da:'مشغّل أبواب بمحرك VVVF لحركة ناعمة وهادئة.',de:'VVVF door operator for smooth, quiet movement.',st:0},
+ {k:'curtain',ar:'حساس باب ضوئي',en:'Door light curtain',da:'ستارة أشعة تحت الحمراء تمنع إغلاق الباب على الركاب.',de:'Infrared curtain that stops doors closing on passengers.',st:1},
+ {k:'board',ar:'لوحة تحكم رئيسية',en:'Main controller board',da:'لوحة تحكم بمعالج حديث متوافقة مع أنظمة المراقبة عن بعد.',de:'Modern controller board ready for remote monitoring.',st:1},
+ {k:'rope',ar:'حبال جرّ فولاذية',en:'Steel hoist ropes',da:'حبال فولاذية عالية الشد مطابقة للمواصفات القياسية.',de:'High-tensile steel ropes to standard specifications.',st:1},
+ {k:'cop',ar:'لوحة أزرار الكابينة',en:'Car operating panel',da:'لوحة ستانلس بأزرار لمسية وشاشة عرض الأدوار.',de:'Stainless panel with touch buttons and a floor display.',st:1},
+ {k:'gov',ar:'منظم السرعة',en:'Overspeed governor',da:'يفعّل كوابح الأمان تلقائياً عند تجاوز السرعة المسموحة.',de:'Triggers the safety gear automatically on overspeed.',st:0},
+ {k:'battery',ar:'وحدة إنقاذ آلي',en:'Automatic rescue device',da:'توصل الكابينة لأقرب دور وتفتح الباب عند انقطاع الكهرباء.',de:'Brings the car to the nearest floor and opens the doors on power loss.',st:1}];
+const BR='Otis · KONE · Schindler · Mitsubishi · Hyundai · Fuji';
+const prtSvg=(p,i)=>{const g='p'+i,M=`<defs><linearGradient id="${g}a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eef1f4"/><stop offset=".5" stop-color="#aab3bc"/><stop offset="1" stop-color="#5f6872"/></linearGradient><linearGradient id="${g}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a4552"/><stop offset="1" stop-color="#1a2028"/></linearGradient></defs><ellipse cx="150" cy="182" rx="100" ry="8" fill="#000" opacity=".45"/>`;let d='';
+ if(p.k==='motor')d=`<rect x="70" y="60" width="110" height="100" rx="14" fill="url(#${g}b)"/><circle cx="125" cy="110" r="44" fill="url(#${g}a)"/><circle cx="125" cy="110" r="30" fill="#2a323c"/><circle cx="125" cy="110" r="8" fill="#c9cfd5"/><rect x="180" y="78" width="54" height="64" rx="6" fill="url(#${g}a)"/>${[0,1,2,3,4].map(k=>`<line x1="${186+k*10}" y1="80" x2="${186+k*10}" y2="140" stroke="#5f6872" stroke-width="3"/>`).join('')}`;
+ else if(p.k==='door')d=`<rect x="40" y="70" width="220" height="40" rx="6" fill="url(#${g}a)"/><rect x="60" y="80" width="40" height="20" rx="4" fill="url(#${g}b)"/><line x1="105" y1="90" x2="245" y2="90" stroke="#1a2028" stroke-width="4"/><circle cx="245" cy="90" r="9" fill="#2a323c" stroke="#c9cfd5" stroke-width="2"/><rect x="120" y="110" width="50" height="60" fill="#d5dade" opacity=".9"/><rect x="170" y="110" width="50" height="60" fill="#c3c9cf" opacity=".9"/>`;
+ else if(p.k==='curtain')d=`<rect x="80" y="30" width="16" height="140" rx="5" fill="url(#${g}b)"/><rect x="204" y="30" width="16" height="140" rx="5" fill="url(#${g}b)"/>${Array.from({length:12},(_,k)=>`<line x1="96" y1="${40+k*11}" x2="204" y2="${40+k*11}" stroke="#ff4d4d" stroke-width="1.5" opacity=".75"/><circle cx="96" cy="${40+k*11}" r="2.5" fill="#ff8080"/>`).join('')}`;
+ else if(p.k==='board')d=`<rect x="50" y="45" width="200" height="125" rx="8" fill="#14532d"/><rect x="58" y="53" width="184" height="109" rx="5" fill="none" stroke="#3f9b62" stroke-dasharray="4 3"/><rect x="120" y="80" width="56" height="44" rx="4" fill="#111"/>${[0,1,2,3,4,5,6].map(k=>`<line x1="${124+k*8}" y1="76" x2="${124+k*8}" y2="80" stroke="#c9cfd5"/><line x1="${124+k*8}" y1="124" x2="${124+k*8}" y2="128" stroke="#c9cfd5"/>`).join('')}<rect x="70" y="70" width="34" height="22" rx="3" fill="#222"/><rect x="190" y="68" width="40" height="14" rx="2" fill="#e9e9e9"/><rect x="190" y="88" width="40" height="14" rx="2" fill="#e9e9e9"/><circle cx="80" cy="140" r="9" fill="#1f3b8a"/><circle cx="104" cy="140" r="9" fill="#1f3b8a"/><circle cx="220" cy="145" r="4" fill="#4cd69a"/>`;
+ else if(p.k==='rope')d=[0,1,2,3,4].map(k=>`<ellipse cx="150" cy="${70+k*20}" rx="${80-k*2}" ry="26" fill="none" stroke="url(#${g}a)" stroke-width="10"/>`).join('')+`<ellipse cx="150" cy="70" rx="80" ry="26" fill="none" stroke="#5f6872" stroke-width="2" stroke-dasharray="3 4"/>`;
+ else if(p.k==='cop')d=`<rect x="105" y="20" width="90" height="155" rx="8" fill="url(#${g}a)"/><rect x="118" y="32" width="64" height="26" rx="4" fill="#0b0e11"/><text x="150" y="51" fill="#6aa2ff" font-size="16" font-family="Inter" font-weight="700" text-anchor="middle">▲ 7</text>${[0,1,2,3,4].map(r=>[0,1].map(c=>`<circle cx="${132+c*36}" cy="${76+r*19}" r="7.5" fill="#d9dde1" stroke="#5f6872"/>`).join('')).join('')}`;
+ else if(p.k==='gov')d=`<rect x="70" y="140" width="160" height="22" rx="4" fill="url(#${g}b)"/><circle cx="150" cy="95" r="58" fill="none" stroke="url(#${g}a)" stroke-width="14"/><circle cx="150" cy="95" r="12" fill="#c9cfd5"/>${[0,60,120,180,240,300].map(a=>`<line x1="150" y1="95" x2="${150+46*Math.cos(a*Math.PI/180)}" y2="${95+46*Math.sin(a*Math.PI/180)}" stroke="#8d959e" stroke-width="5"/>`).join('')}<rect x="132" y="95" width="36" height="48" fill="url(#${g}b)"/>`;
+ else d=`<rect x="70" y="50" width="160" height="115" rx="10" fill="url(#${g}b)"/><rect x="84" y="64" width="132" height="34" rx="4" fill="#0b0e11"/><rect x="92" y="72" width="${0.78*116}" height="18" rx="2" fill="#4cd69a"/><rect x="92" y="110" width="30" height="40" rx="4" fill="url(#${g}a)"/><circle cx="196" cy="128" r="12" fill="#c42b2b"/><rect x="230" y="96" width="10" height="24" rx="2" fill="url(#${g}a)"/>`;
+ return `<svg viewBox="0 0 300 200" role="img" aria-label="${esc(N(p))}">${M}${d}</svg>`};
+const drawGal=()=>{
+ document.getElementById('cabL').innerHTML=CABS.map((c,i)=>`<button data-cab="${i}">${cabSvg(c,i)}<span class="tx"><h3>${esc(N(c))}</h3><small>${lang==='ar'?c.ua:c.ue}</small><span class="tg"><span class="bd n">${t('cap')}: <bdi dir="ltr">${c.ca}</bdi> ${c.kg?'':t('persons')}</span></span></span></button>`).join('');
+ document.getElementById('prtL').innerHTML=PRTS.map((p,i)=>`<button data-prt="${i}">${prtSvg(p,i)}<span class="tx"><h3>${esc(N(p))}</h3><small>${lang==='ar'?p.da:p.de}</small><span class="tg"><span class="bd ${p.st?'g':'a'}">${p.st?t('inStock'):t('onOrder')}</span></span></span></button>`).join('')};
+document.getElementById('cabL').onclick=e=>{const b=e.target.closest('[data-cab]');if(!b)return;const c=CABS[b.dataset.cab];show(`<h3>${esc(N(c))}</h3><div class="big">${cabSvg(c,'m'+b.dataset.cab)}</div>${kv([[t('fin'),lang==='ar'?c.fa:c.fe],[t('cap'),'<bdi dir="ltr">'+c.ca+'</bdi> '+(c.kg?'':t('persons'))],[t('fit'),lang==='ar'?c.ua:c.ue]])}<p class="sample">${t('illus')}</p><div class="ft"><a class="btn" href="#quote" id="goQ">${t('reqCab')}</a></div>`);document.getElementById('goQ').onclick=hide};
+document.getElementById('prtL').onclick=e=>{const b=e.target.closest('[data-prt]');if(!b)return;const p=PRTS[b.dataset.prt];show(`<h3>${esc(N(p))}</h3><div class="big">${prtSvg(p,'m'+b.dataset.prt)}</div><p>${lang==='ar'?p.da:p.de}</p>${kv([[t('compat'),BR],[t('status'),p.st?`<span class="bd g">${t('inStock')}</span>`:`<span class="bd a">${t('onOrder')}</span>`]])}<p class="sample">${t('illus')}</p><div class="ft"><a class="btn" href="#quote" id="goQ">${t('reqPart')}</a></div>`);document.getElementById('goQ').onclick=hide};
+
 document.getElementById('svcL').onclick=e=>{const b=e.target.closest('[data-sv]');if(!b)return;const s=SV[b.dataset.sv];show(`<h3>${lang==='ar'?s[1]:s[2]}</h3><p>${lang==='ar'?s[3]:s[4]}</p><div class="ft"><a class="btn" href="#quote" id="goQ">${t('reqThis')}</a></div>`);document.getElementById('goQ').onclick=hide};
 document.getElementById('pkL').onclick=e=>{const b=e.target.closest('[data-pk]');if(!b)return;const p=PK.find(x=>x[0]===b.dataset.pk);show(`<h3>${t('c_'+p[0])}</h3>${kv([[t('monthly'),sar(FEE[p[0]])+(lang==='ar'?' لكل مصعد':' per elevator')]])}<ul>${(lang==='ar'?p[1]:p[2]).map(x=>`<li>${x}</li>`).join('')}</ul><p class="sample">${t('sample')}</p><div class="ft"><a class="btn" href="#quote" id="goQ">${t('reqThis')}</a></div>`);document.getElementById('goQ').onclick=hide};
 document.getElementById('rTypes').onclick=e=>{const b=e.target.closest('[data-rt]');if(!b)return;rType=b.dataset.rt;drawSite()};
@@ -698,6 +768,7 @@ setInterval(()=>{tickets.filter(isOpen).forEach(x=>x.mins++);if(!app.hidden&&(vi
 
 const th=ls.get('pe_theme');if(th)document.documentElement.dataset.theme=th;
 lang=ls.get('pe_lang')||'ar';applyLang();
+if(/^\/(admin|login)\/?$/.test(location.pathname)||location.hash==='#admin')document.getElementById('adB').click();
 }
 </script>
 </body>
