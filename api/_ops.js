@@ -1,5 +1,5 @@
 const { get, put, list, del } = require('@vercel/blob');
-const webpush = require('web-push');
+let webpush = null;
 const PREFIX = 'ops/state-';
 const day = (off = 0) => new Date(Date.now() + 3 * 3600e3 + off * 864e5).toISOString().slice(0, 10); // Riyadh date
 const C = (ar, en, aar, aen, q) => ({ c: { ar, en }, addr: { ar: aar, en: aen }, q });
@@ -44,14 +44,15 @@ async function saveState(st) {
   if (old.length) { try { await del(old); } catch (e) { } }
 }
 let vapidOk = false;
-function initPush() {
+async function initPush() {
   if (vapidOk) return true;
   if (!process.env.VAPID_PUBLIC || !process.env.VAPID_PRIVATE) return false;
+  if (!webpush) { const m = await import('web-push'); webpush = m.default || m; }
   webpush.setVapidDetails(process.env.VAPID_SUBJECT || 'mailto:info@platinumlift.net', process.env.VAPID_PUBLIC, process.env.VAPID_PRIVATE);
   return (vapidOk = true);
 }
 async function pushTo(st, users, payload) {
-  if (!initPush()) return;
+  if (!(await initPush())) return;
   for (const u of users) {
     const subs = st.subs[u] || [];
     const keep = [];
