@@ -1,7 +1,7 @@
 {
   "name": "Platinumlift — المصاعد البلاتينية",
   "short_name": "Platinumlift",
-  "start_url": "/admin",
+  "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "background_color": "#0d1115",
