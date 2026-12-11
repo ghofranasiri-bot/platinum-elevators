@@ -905,8 +905,49 @@ const notifs=()=>{const a=[];tickets.filter(x=>isOpen(x)&&x.pr==='emg').forEach(
  clients.filter(c=>dd(c.end)<=60).forEach(c=>a.push([`<span class="bd a">${t('end')}</span> ${esc(N(c))} · ${fmt(c.end)}`,`data-cl="${c.id}"`]));
  {const y=today.getFullYear(),q=Math.floor(today.getMonth()/3),due=new Date(y,q*3+4,0);if(dd(due)<=60)a.push([`<span class="bd a">${t('vRet')}</span> Q${q+1} · ${fmt(due)}`,'data-k="ftab:v" data-go="finance"'])}
  leads.filter(l=>l.st==='new').forEach(l=>a.push([`<span class="bd b">${t('leads')}</span> ${esc(l.name)}`,`data-ld="${leads.indexOf(l)}"`]));return a};
+/* ---------- «سير العمل» (قرار غفران 11 ديسمبر 2026، مثل مواقع NEXORA وأورڤين) ----------
+   A slim strip on top of the admin pages: the steps of that part of the work in order (البلاغ ← الزيارة ← الفني والتقرير ←
+   القطع ← الفاتورة، and العملاء ← العقود ← المصاعد), each one opening its page, the open one in gold. On each step where it
+   stands, from the data already on the page: ✓ clear · ● waiting · ● red late (an emergency, an overdue visit or invoice).
+   It folds to a small pill (remembered on this device). Read-only. */
+const PF=(v,ar,en,hAr,hEn)=>({v,ar,en,h:[hAr,hEn]});
+const PF_FLOWS={svc:{ar:'التشغيل والصيانة',en:'Service & maintenance',steps:[PF('tickets','البلاغات','Tickets','استلم ووزّع','Receive & assign'),PF('maint','الزيارات','Visits','الجدول والتنفيذ','Schedule & do'),PF('techs','الفنيون والتقارير','Technicians & reports','الوصول والإنجاز','Arrival & completion'),PF('stock','القطع والمخزون','Parts & stock','اعتمد واطلب','Approve & order'),PF('finance','الفواتير','Invoices','أصدر وحصّل','Issue & collect')]},
+ crm:{ar:'العملاء والعقود',en:'Clients & contracts',steps:[PF('leads','العملاء المحتملون','Leads','تواصل وقدّم عرض','Contact & quote'),PF('contracts','العقود','Contracts','وقّع وجدّد','Sign & renew'),PF('elev','المصاعد','Elevators','الحالة والشهادات','Status & certificates')]}};
+const PF_OF={};Object.entries(PF_FLOWS).forEach(([g,f])=>f.steps.forEach(s=>PF_OF[s.v]=g));
+const pfLS=()=>{try{return JSON.parse(localStorage.getItem('pl-wf-fold')||'{}')||{}}catch(e){return {}}};
+const pfState=()=>{const o={},T2=(a,b)=>lang==='ar'?a:b,put=(k,f)=>{try{const x=f();if(x)o[k]=x}catch(e){}};
+ const c=(n,ar,en,bad)=>({n,lvl:n?(bad?'bad':'warn'):'good',t:n?T2(ar,en).replace('N',n):T2('تمام','All clear')});
+ put('tickets',()=>{const op=tickets.filter(isOpen),web=OPS&&OPS.tickets?OPS.tickets.filter(k=>!k.job&&!k.closed).length:0,emg=op.filter(x=>x.pr==='emg').length;const n=op.length+web;return {n,lvl:emg?'bad':n?'warn':'good',t:n?T2(`${n} مفتوح`+(emg?` · ${emg} طارئ`:''),`${n} open`+(emg?` · ${emg} emergency`:'')):T2('تمام','All clear')}});
+ put('maint',()=>{const late=visits.filter(v=>v.st==='overdue').length,td=visits.filter(v=>v.st==='pending'&&dd(v.d)===0).length;return late?c(late,'N زيارة متأخرة','N overdue visit(s)',1):c(td,'N زيارة اليوم','N visit(s) today')});
+ put('techs',()=>{if(!OPS||!OPS.jobs)return null;const d=OPS.day;return c(OPS.jobs.filter(j=>j.date===d&&j.status!=='done').length,'N زيارة قيد التنفيذ','N visit(s) in progress')});
+ put('stock',()=>{if(!OPS||!OPS.parts)return null;return c(OPS.parts.filter(p=>p.status==='requested').length,'N طلب قطع ينتظر','N part request(s) waiting')});
+ put('finance',()=>{const od=invoices.filter(overdueInv).length,un=invoices.filter(i=>i.st==='unpaid').length;return od?c(od,'N فاتورة متأخرة','N overdue invoice(s)',1):c(un,'N فاتورة غير مدفوعة','N unpaid invoice(s)')});
+ put('leads',()=>{if(!OPS||!OPS.leads)return null;return c(OPS.leads.filter(l=>l.st==='new').length,'N عميل جديد','N new lead(s)')});
+ put('elev',()=>{const down=elevators.filter(e=>e.st==='down').length,cert=elevators.filter(e=>dd(e.cert)<=30).length;return down||cert?{n:down+cert,lvl:'bad',t:T2([down?down+' متوقف':'',cert?cert+' شهادة خلال 30 يوم':''].filter(Boolean).join(' · '),[down?down+' down':'',cert?cert+' certificate(s) within 30 days':''].filter(Boolean).join(' · '))}:c(0)});
+ return o};
+const pfHTML=()=>{const g=PF_OF[view],f=g&&PF_FLOWS[g];if(!f)return '';const T2=(a,b)=>lang==='ar'?a:b,st=pfState(),LV={good:'#16a34a',warn:'#d97706',bad:'#dc2626'};
+ const steps=f.steps.filter(s=>VIEWS.includes(s.v)),bits=steps.map(s=>st[s.v]),waits=bits.filter(x=>x&&x.lvl!=='good').length,late=bits.some(x=>x&&x.lvl==='bad');
+ if(pfLS()[g])return `<button class="pf-pill" data-pffold="${g}">☰ ${T2('سير العمل','Workflow')} · ${esc(T2(f.ar,f.en))}${waits?`<i class="${late?'bad':''}">${waits}</i>`:''}</button>`;
+ return `<nav class="pf" aria-label="${T2('سير العمل','Workflow')}"><div class="pf-h"><b>☰ ${T2('سير العمل','Workflow')}</b><small>${esc(T2(f.ar,f.en))}</small></div><div class="pf-l">${steps.map((s,i)=>{const x=bits[i],on=s.v===view,cls=on?'on':x?(x.lvl==='good'?'ok':x.lvl):'';
+  return `<button type="button" class="pf-st ${cls}" data-pfgo="${s.v}" title="${esc(T2(...s.h))}"><em>${x&&x.lvl==='good'&&!on?'✓':i+1}</em><span><b>${esc(T2(s.ar,s.en))}</b>${x?`<small class="s" style="--c:${LV[x.lvl]}">${x.lvl==='good'?'✓ ':'● '}${esc(x.t)}</small>`:`<small>${esc(T2(...s.h))}</small>`}</span></button>`}).join('')}</div><button type="button" class="pf-f" data-pffold="${g}" title="${T2('تصغير','Collapse')}">⌃</button></nav>`};
+(()=>{const st=document.createElement('style');st.textContent=`
+.pf{display:flex;align-items:stretch;gap:10px;margin:0 0 14px;padding:9px 10px;border:1px solid var(--ln);border-radius:16px;background:radial-gradient(360px circle at 100% -40%,color-mix(in srgb,var(--gold) 14%,transparent),transparent 65%),var(--pn);min-width:0}
+.pf-h{flex:0 0 auto;display:flex;flex-direction:column;justify-content:center;gap:2px;border-inline-end:1px dashed var(--ln);padding-inline:4px 10px}.pf-h b{font-size:13px;font-weight:800;white-space:nowrap}.pf-h small{font-size:11px;color:var(--mu);white-space:nowrap}
+.pf-l{flex:1;min-width:0;display:flex;align-items:stretch;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin;scroll-snap-type:x proximity}
+.pf-st{all:unset;box-sizing:border-box;position:relative;flex:1 0 auto;min-width:130px;max-width:240px;display:flex;gap:8px;align-items:center;cursor:pointer;padding:7px 9px;border-radius:12px;border:1px solid transparent;scroll-snap-align:start}
+.pf-st:hover{background:color-mix(in srgb,var(--gold) 8%,transparent);border-color:var(--ln)}
+.pf-st+.pf-st:before{content:'‹';position:absolute;inset-inline-start:-6px;top:50%;transform:translateY(-55%);color:var(--gold);opacity:.7;font-weight:800}[dir=ltr] .pf-st+.pf-st:before{content:'›'}
+.pf-st>em{flex:0 0 auto;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:800;background:color-mix(in srgb,var(--gold) 18%,transparent);color:var(--gold)}
+.pf-st.ok>em{background:color-mix(in srgb,#22c55e 18%,transparent);color:#16a34a}.pf-st.warn>em{background:color-mix(in srgb,#f59e0b 20%,transparent);color:#d97706}.pf-st.bad>em{background:color-mix(in srgb,#ef4444 18%,transparent);color:#dc2626}
+.pf-st.on{border-color:var(--gold);background:linear-gradient(135deg,color-mix(in srgb,var(--gold) 16%,transparent),transparent)}.pf-st.on>em{background:var(--gold);color:#1a1206}
+.pf-st span{min-width:0}.pf-st b{display:block;font-size:13px;font-weight:700;line-height:1.3;white-space:nowrap}.pf-st small{display:block;font-size:11.5px;color:var(--mu);line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pf-st small.s{color:var(--c);font-weight:700}
+.pf-f{all:unset;box-sizing:border-box;flex:0 0 auto;align-self:center;width:30px;height:30px;border-radius:10px;border:1px solid var(--ln);color:var(--mu);cursor:pointer;display:grid;place-items:center}
+.pf-pill{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:6px;margin:0 0 12px;padding:6px 12px;border-radius:99px;border:1px solid var(--ln);background:var(--pn);color:var(--mu);font-size:12px;font-weight:700;cursor:pointer}.pf-pill i{font-style:normal;min-width:18px;height:18px;padding:0 5px;border-radius:99px;display:inline-grid;place-items:center;font-size:10.5px;color:#fff;background:#f59e0b}.pf-pill i.bad{background:#ef4444}
+@media(max-width:760px){.pf{padding:8px;gap:8px}.pf-h{display:none}.pf-st{flex:0 0 46%;max-width:none}}@media print{.pf,.pf-pill{display:none!important}}`;document.head.appendChild(st)})();
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('[data-pfgo]');if(a){e.stopPropagation();go(a.dataset.pfgo);return}
+ const f=e.target.closest&&e.target.closest('[data-pffold]');if(f){e.stopPropagation();const m=pfLS(),k=f.dataset.pffold;if(m[k])delete m[k];else m[k]=1;try{localStorage.setItem('pl-wf-fold',JSON.stringify(m))}catch(x){}drawAdmin()}},true);
 const drawAdmin=()=>{if(document.getElementById('app').hidden)return;nav();document.getElementById('vT').innerHTML=t(view)+` <span class="gx sample">· ${t('brand')}</span>`;
- const m=document.getElementById('main');m.innerHTML=V[view]();const n=notifs().length;const nc=document.getElementById('ntC');nc.textContent=n;nc.hidden=!n;
+ const m=document.getElementById('main');m.innerHTML=pfHTML()+V[view]();const n=notifs().length;const nc=document.getElementById('ntC');nc.textContent=n;nc.hidden=!n;
  const q=document.getElementById('eQ');if(q){q.oninput=()=>{F.q=q.value;const p=q.selectionStart;drawAdmin();const q2=document.getElementById('eQ');q2.focus();q2.setSelectionRange(p,p)}}};
 
 /* ---------- details modals ---------- */
