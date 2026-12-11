@@ -226,7 +226,7 @@ footer b{color:#f2f3f4}
 @keyframes up{from{transform:translateY(30px);opacity:0}}
 @media(max-width:760px){#sheet{place-items:end stretch;padding:0}.shw{width:100%;border-radius:22px 22px 0 0;max-height:90vh;padding-bottom:env(safe-area-inset-bottom)}.shw::before{content:'';display:block;width:44px;height:5px;border-radius:3px;background:var(--ln);margin:8px auto 0}}
 .tabbar{display:none}
-@media(max-width:760px){.hero .vis{display:none}.hero{padding-top:24px;padding-bottom:28px}.hstats b{font-size:22px}.hstats>div{padding:10px}}
+@media(max-width:760px){.hero .vis{order:3;max-width:340px;margin:6px auto 0;width:100%}.hero .vis svg{max-height:300px}.ind{top:4%;min-width:0;padding:8px 12px}.ind b{font-size:24px}.ind2{bottom:4%;padding:8px 10px}.hero{padding-top:24px;padding-bottom:28px}.hstats b{font-size:22px}.hstats>div{padding:10px}}
 @media(max-width:760px){.tabbar{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;inset-inline:0;bottom:0;z-index:30;background:rgba(13,17,21,.94);backdrop-filter:blur(12px);border-top:1px solid #ffffff1a;padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
 .tabbar button{all:unset;cursor:pointer;display:grid;justify-items:center;gap:3px;padding:6px 2px;color:#c9ced4;font-size:12px;border-radius:12px;min-height:44px}
 .tabbar svg{width:22px;height:22px}.tabbar .hot{color:#ff8a8a}#site footer{padding-bottom:96px}.wa{bottom:86px}}
@@ -297,6 +297,56 @@ footer b{color:#f2f3f4}
 <div class="brands"><span data-t="brT"></span><span>OTIS</span><span>KONE</span><span>Schindler</span><span>MITSUBISHI</span><span>HYUNDAI</span><span>FUJI</span><span>Thyssenkrupp</span></div>
 
 <section class="band" id="faq"><div class="sh2"><h2 data-t="faqT"></h2></div><div class="faq"><details><summary data-t="q1"></summary><p data-t="a1"></p></details><details><summary data-t="q2"></summary><p data-t="a2"></p></details><details><summary data-t="q3"></summary><p data-t="a3"></p></details><details><summary data-t="q4"></summary><p data-t="a4"></p></details><details><summary data-t="q5"></summary><p data-t="a5"></p></details><details><summary data-t="q6"></summary><p data-t="a6"></p></details></div></section>
+<style>
+/* ===== WOW layer ===== */
+#intro{position:fixed;inset:0;z-index:200;display:grid;grid-template-columns:1fr 1fr;background:transparent;cursor:pointer;overflow:hidden}
+#intro .dr{position:relative;background:linear-gradient(90deg,#8d959e,#e9ecef 18%,#b8bfc7 40%,#f4f5f6 62%,#9aa2ab 85%,#6e767f);transition:transform 1.05s cubic-bezier(.7,0,.2,1);box-shadow:inset 0 0 60px #0006}
+#intro .dr::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,#ffffff10 0 1px,transparent 1px 3px);mix-blend-mode:overlay}
+#intro{direction:ltr}#intro .l{border-right:2px solid #3a4048}#intro .r{border-left:2px solid #3a4048}
+#intro .lg{position:absolute;top:50%;width:min(70vw,420px);filter:drop-shadow(0 6px 14px #0007)}
+#intro .l .lg{right:0;transform:translate(50%,-50%);clip-path:inset(0 50% 0 0)}
+#intro .r .lg{left:0;transform:translate(-50%,-50%);clip-path:inset(0 0 0 50%)}
+#intro .fl{position:absolute;top:max(6vh,30px);left:50%;transform:translateX(-50%);z-index:3;background:#0b0e11;border:2px solid #3a4048;border-radius:12px;padding:6px 22px;font:700 34px Inter,sans-serif;color:#e7c27a;letter-spacing:2px;text-shadow:0 0 12px #e7c27a88;min-width:120px;text-align:center}
+#intro .tap{position:absolute;bottom:max(5vh,24px);left:50%;transform:translateX(-50%);z-index:3;color:#2b3036;font-size:13px;letter-spacing:.5px;direction:rtl}
+#intro.open .l{transform:translateX(-102%)}#intro.open .r{transform:translateX(102%)}
+#intro.open .fl,#intro.open .tap{opacity:0;transition:opacity .3s}
+#intro.gone{opacity:0;pointer-events:none;transition:opacity .35s}
+/* cabin doors */
+.gal button .ph,.gal button>svg{position:relative}
+.dw{position:relative;display:block;overflow:hidden}
+.dw::before,.dw::after{content:'';position:absolute;top:0;bottom:0;width:50.5%;z-index:2;background:linear-gradient(90deg,#9aa2ab,#eef0f2 30%,#c3c9cf 60%,#8a929b);box-shadow:inset 0 0 30px #0005;transition:transform 1.1s cubic-bezier(.7,0,.2,1)}
+.dw::before{left:0;border-right:1px solid #50575f}.dw::after{right:0;border-left:1px solid #50575f}
+.dw.open::before{transform:translateX(-101%)}.dw.open::after{transform:translateX(101%)}
+.dw .lamp{position:absolute;top:8px;left:50%;transform:translateX(-50%);z-index:3;width:46px;height:16px;border-radius:5px;background:#0b0e11;color:#e7c27a;font:700 11px Inter;display:grid;place-items:center;transition:opacity .4s}
+.dw.open .lamp{opacity:0}
+/* 3D tilt */
+.tilt{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty,0));transition:transform .25s ease;will-change:transform}
+.tilt:hover{--ty:-4px}
+/* reveal */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+/* shine */
+.btn{position:relative;overflow:hidden}
+.btn:not(.gh):not(.rd)::after{content:'';position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,#ffffff8c,transparent);transform:skewX(-20deg);animation:shine 4.5s ease-in-out infinite}
+@keyframes shine{0%,70%{left:-60%}100%{left:130%}}
+/* floor indicator + COP panel */
+#flI{position:fixed;z-index:25;inset-inline-start:14px;top:96px;display:flex;align-items:center;gap:8px;padding:6px 12px 6px 8px;border-radius:14px;background:rgba(11,14,17,.88);border:1px solid #ffffff1f;color:#e7c27a;backdrop-filter:blur(10px);cursor:pointer;box-shadow:0 10px 30px #0006;transition:opacity .3s,transform .3s}
+#flI b{font:700 20px Inter;min-width:26px;text-align:center;text-shadow:0 0 10px #e7c27a77}
+#flI i{font-style:normal;font-size:12px}#flI span{color:#c9ced4;font-size:12px;max-width:110px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#flI.hid{opacity:0;transform:translateY(-8px);pointer-events:none}
+#cop{position:fixed;inset:0;z-index:72;background:#000a;display:grid;place-items:center;padding:16px}
+#cop .pn{width:min(320px,100%);border-radius:24px;padding:20px;background:linear-gradient(160deg,#eef0f2,#aab2ba 45%,#e3e6e9 70%,#8f979f);box-shadow:inset 0 0 0 2px #ffffff88,0 30px 80px #000c}
+#cop .sc{background:#0b0e11;border-radius:12px;padding:10px;text-align:center;color:#e7c27a;font:700 30px Inter;margin-bottom:16px;text-shadow:0 0 12px #e7c27a88}
+#cop .bt{display:grid;grid-template-columns:repeat(2,1fr);gap:12px 18px}
+#cop .bt button{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;color:#1b2027;font-size:14px;font-weight:600}
+#cop .bt button i{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font:700 17px Inter;font-style:normal;background:radial-gradient(circle at 35% 30%,#fff,#c9ced4 60%,#8f979f);box-shadow:inset 0 -2px 4px #0003,0 2px 4px #0004;border:2px solid #7d858e}
+#cop .bt button.on i{border-color:#c89a32;color:#8a6414;box-shadow:0 0 0 3px #c89a3255,0 0 18px #e7c27a,inset 0 0 6px #e7c27a}
+@media(max-width:760px){#flI{top:auto;bottom:calc(80px + env(safe-area-inset-bottom));inset-inline-start:12px}}
+@media (prefers-reduced-motion:reduce){#intro{display:none}.rv{opacity:1;transform:none}.dw::before,.dw::after{display:none}.tilt{transform:none}}
+</style>
+<div id="intro" hidden aria-hidden="true"><div class="dr l"><img class="lg" src="img/logo.png" alt=""></div><div class="dr r"><img class="lg" src="img/logo.png" alt=""></div><div class="fl" id="inF">▲ 1</div><div class="tap" data-t="tapSkip"></div></div>
+<div id="flI" class="hid" role="button" aria-label="floors"><i id="flA">▲</i><b id="flN">G</b><span id="flS"></span></div>
+<div id="cop" hidden><div class="pn"><div class="sc" id="copS">G</div><div class="bt" id="copB"></div></div></div>
 <div id="ibn" hidden><img src="img/icon-192.png" alt=""><div><b data-t="ibT"></b><small data-t="ibS"></small></div><button class="btn sm" id="ibGo" data-t="ibGo"></button><button class="x" id="ibX" aria-label="close">✕</button></div>
 <div id="sheet" hidden><div class="shw" role="dialog" aria-modal="true"><button class="ib shx" id="shX" aria-label="close">✕</button>
 <div data-sh="rep"><div class="box" id="rep">
@@ -551,7 +601,7 @@ min_:'د',hr_:'س',late:'متجاوز',
 ntT:'التنبيهات',instT:'تثبيت التطبيق',instP:'على الآيفون: افتح الموقع في Safari ← زر المشاركة ← «إضافة إلى الشاشة الرئيسية». على أندرويد والكمبيوتر: قائمة المتصفح ← «تثبيت التطبيق».',
 okRep:'تم استلام بلاغك. رقم البلاغ: ',okQ:'وصلنا طلبك، وسنتواصل معك قريباً.',notF:'ما لقينا بلاغ بهذا الرقم.',badDate:'اكتب التاريخ بصيغة DD / MM / YYYY',
 editE:'تعديل بيانات المصعد',saved:'تم الحفظ',poMade:'تم إنشاء طلب شراء كمسودة',remindOk:'جُهّزت رسالة التذكير (تجريبي، لم تُرسل)',addNew:'اكتب القيمة الجديدة',
-svcDet:'التفاصيل',ibT:'ثبّت تطبيق Platinumlift',ibS:'بلاغات وعروض وتتبّع بضغطة من جوالك',ibGo:'تثبيت',iosT:'ثبّت التطبيق على الآيفون',ios1:'اضغط زر المشاركة أسفل Safari',ios2:'اختر «إضافة إلى الشاشة الرئيسية»',ios3:'اضغط «إضافة» وبيطلع التطبيق في شاشتك',instOk:'تم تثبيت التطبيق ✔',instDesk:'من قائمة المتصفح (⋮) اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».',iosSafari:'لازم تفتح الموقع من Safari عشان تقدر تثبّته على الآيفون.',addPh:'إضافة صورة',aRep:'بلاغ عطل',aRepS:'استجابة فورية',aMaint:'عقد صيانة',aMaintS:'احسب وانضم',aNew:'مصعد جديد',aNewS:'معاينة مجانية',aTrk:'تتبّع بلاغ',aTrkS:'برقم البلاغ',tbHome:'الرئيسية',tbQuote:'عرض سعر',rBld:'اسم المبنى أو الحي',eRate:'وصلنا عدد كبير من الطلبات من جهازك، حاول بعد شوي.',ePhone:'اكتب رقم جوال سعودي صحيح يبدأ بـ 05.',eName:'اكتب اسمك.',eNet:'تعذّر الإرسال، تأكد من الاتصال وحاول مرة ثانية.',sending:'جاري الإرسال…',webT:'بلاغات واردة من الموقع',webNone:'ما وصلت بلاغات من الموقع للحين.',assignT:'إسناد لفني',reopen:'إعادة فتح',closeT:'إغلاق البلاغ',callC:'اتصال بالعميل',ldWon:'تم التعاقد',ldLost:'لم يتم',ldNone:'ما وصلت طلبات من الموقع للحين.',client2:'العميل',techNow:'الفني',adminS:'الإدارة',lgvT:'بوابة فريق Platinumlift',lgvP:'منصة واحدة للإدارة والفنيين والمتابعة الميدانية.',lgv1:'جدول زيارات يومي لكل فني',lgv2:'تسجيل الوصول بالموقع الجغرافي',lgv3:'صور قبل وبعد وملاحظات الفني',lgv4:'إشعارات فورية للإدارة والفنيين',forgot:'نسيت كلمة المرور؟ تواصل مع الإدارة لإعادة تعيينها.',
+svcDet:'التفاصيل',tapSkip:'اضغط للدخول',fG:'الرئيسية',ibT:'ثبّت تطبيق Platinumlift',ibS:'بلاغات وعروض وتتبّع بضغطة من جوالك',ibGo:'تثبيت',iosT:'ثبّت التطبيق على الآيفون',ios1:'اضغط زر المشاركة أسفل Safari',ios2:'اختر «إضافة إلى الشاشة الرئيسية»',ios3:'اضغط «إضافة» وبيطلع التطبيق في شاشتك',instOk:'تم تثبيت التطبيق ✔',instDesk:'من قائمة المتصفح (⋮) اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».',iosSafari:'لازم تفتح الموقع من Safari عشان تقدر تثبّته على الآيفون.',addPh:'إضافة صورة',aRep:'بلاغ عطل',aRepS:'استجابة فورية',aMaint:'عقد صيانة',aMaintS:'احسب وانضم',aNew:'مصعد جديد',aNewS:'معاينة مجانية',aTrk:'تتبّع بلاغ',aTrkS:'برقم البلاغ',tbHome:'الرئيسية',tbQuote:'عرض سعر',rBld:'اسم المبنى أو الحي',eRate:'وصلنا عدد كبير من الطلبات من جهازك، حاول بعد شوي.',ePhone:'اكتب رقم جوال سعودي صحيح يبدأ بـ 05.',eName:'اكتب اسمك.',eNet:'تعذّر الإرسال، تأكد من الاتصال وحاول مرة ثانية.',sending:'جاري الإرسال…',webT:'بلاغات واردة من الموقع',webNone:'ما وصلت بلاغات من الموقع للحين.',assignT:'إسناد لفني',reopen:'إعادة فتح',closeT:'إغلاق البلاغ',callC:'اتصال بالعميل',ldWon:'تم التعاقد',ldLost:'لم يتم',ldNone:'ما وصلت طلبات من الموقع للحين.',client2:'العميل',techNow:'الفني',adminS:'الإدارة',lgvT:'بوابة فريق Platinumlift',lgvP:'منصة واحدة للإدارة والفنيين والمتابعة الميدانية.',lgv1:'جدول زيارات يومي لكل فني',lgv2:'تسجيل الوصول بالموقع الجغرافي',lgv3:'صور قبل وبعد وملاحظات الفني',lgv4:'إشعارات فورية للإدارة والفنيين',forgot:'نسيت كلمة المرور؟ تواصل مع الإدارة لإعادة تعيينها.',
 users:'المستخدمون',cms:'محتوى الموقع',uNew:'مستخدم جديد',uName:'الاسم (عربي)',uNameEn:'الاسم (إنجليزي)',uUser:'اسم المستخدم (إنجليزي)',uRole:'الصلاحية',rTech:'فني',rAdmin:'مدير',uTmp:'كلمة المرور المؤقتة',uActive:'نشط',uMust:'بانتظار تغيير كلمة المرور',uOff:'موقوف',uReset:'إعادة تعيين كلمة المرور',uDis:'إيقاف',uEn:'تفعيل',uMsg:'رسالة جاهزة للمستخدم',uErrUser:'اسم المستخدم بالإنجليزي فقط (3 أحرف على الأقل، يبدأ بحرف).',uErrEx:'اسم المستخدم موجود.',uErrPw:'كلمة المرور المؤقتة 4 خانات على الأقل.',uErrName:'اكتب الاسم.',uSelf:'ما تقدر توقف حسابك.',
 cHero:'الواجهة',cOffers:'العروض',cWorks:'معرض الأعمال',cContact:'التواصل',cSet:'الإعدادات',cPub:'حفظ ونشر',cPubOk:'تم النشر على الموقع',cTitle:'العنوان',cSub:'النص',cAr:'عربي',cEn:'إنجليزي',cImg:'صورة',cUp:'رفع صورة',cAddOffer:'عرض جديد',cAddWork:'إضافة صور',cCap:'وصف الصورة',cBadge:'شارة (مثل: خصم 15%)',cActive:'ظاهر في الموقع',cDel:'حذف',cWa:'رقم واتساب (مع رمز الدولة، مثل 9665xxxxxxxx)',cDemo:'إظهار شريط «نسخة تجريبية»',cNoItems:'ما فيه عناصر للحين.',cUnsaved:'عندك تعديلات غير منشورة',
 nOff:'العروض',nWhy:'لماذا نحن',nNew:'مصعد جديد',nCalc:'احسب التكلفة',nFaq:'الأسئلة الشائعة',
@@ -597,7 +647,7 @@ min_:'m',hr_:'h',late:'Overdue',
 ntT:'Notifications',instT:'Install the app',instP:'On iPhone: open the site in Safari → Share → “Add to Home Screen”. On Android and desktop: browser menu → “Install app”.',
 okRep:'Your report was received. Ticket number: ',okQ:'We received your request and will contact you soon.',notF:'No ticket found with this number.',badDate:'Enter the date as DD / MM / YYYY',
 editE:'Edit elevator',saved:'Saved',poMade:'Purchase order created as draft',remindOk:'Reminder message prepared (demo, not sent)',addNew:'Type the new value',
-svcDet:'Details',ibT:'Install the Platinumlift app',ibS:'Reports, offers and tracking in one tap',ibGo:'Install',iosT:'Install on iPhone',ios1:'Tap the Share button at the bottom of Safari',ios2:'Choose “Add to Home Screen”',ios3:'Tap “Add” — the app appears on your home screen',instOk:'App installed ✔',instDesk:'From the browser menu (⋮) choose “Install app” or “Add to Home screen”.',iosSafari:'Open the site in Safari to install it on iPhone.',addPh:'Add a photo',aRep:'Report fault',aRepS:'Instant response',aMaint:'Maintenance',aMaintS:'Estimate & join',aNew:'New elevator',aNewS:'Free survey',aTrk:'Track ticket',aTrkS:'By ticket no.',tbHome:'Home',tbQuote:'Quote',rBld:'Building name or district',eRate:'Too many requests from your device, try again shortly.',ePhone:'Enter a valid Saudi mobile starting with 05.',eName:'Enter your name.',eNet:'Could not send — check your connection and try again.',sending:'Sending…',webT:'Reports from the website',webNone:'No website reports yet.',assignT:'Assign to technician',reopen:'Reopen',closeT:'Close ticket',callC:'Call client',ldWon:'Won',ldLost:'Lost',ldNone:'No website requests yet.',client2:'Client',techNow:'Technician',adminS:'Staff',lgvT:'Platinumlift team portal',lgvP:'One platform for management, technicians and field follow-up.',lgv1:'Daily visit schedule for every technician',lgv2:'GPS check-in on arrival',lgv3:'Before/after photos and technician notes',lgv4:'Instant notifications for managers and technicians',forgot:'Forgot your password? Ask management to reset it.',
+svcDet:'Details',tapSkip:'Tap to enter',fG:'Home',ibT:'Install the Platinumlift app',ibS:'Reports, offers and tracking in one tap',ibGo:'Install',iosT:'Install on iPhone',ios1:'Tap the Share button at the bottom of Safari',ios2:'Choose “Add to Home Screen”',ios3:'Tap “Add” — the app appears on your home screen',instOk:'App installed ✔',instDesk:'From the browser menu (⋮) choose “Install app” or “Add to Home screen”.',iosSafari:'Open the site in Safari to install it on iPhone.',addPh:'Add a photo',aRep:'Report fault',aRepS:'Instant response',aMaint:'Maintenance',aMaintS:'Estimate & join',aNew:'New elevator',aNewS:'Free survey',aTrk:'Track ticket',aTrkS:'By ticket no.',tbHome:'Home',tbQuote:'Quote',rBld:'Building name or district',eRate:'Too many requests from your device, try again shortly.',ePhone:'Enter a valid Saudi mobile starting with 05.',eName:'Enter your name.',eNet:'Could not send — check your connection and try again.',sending:'Sending…',webT:'Reports from the website',webNone:'No website reports yet.',assignT:'Assign to technician',reopen:'Reopen',closeT:'Close ticket',callC:'Call client',ldWon:'Won',ldLost:'Lost',ldNone:'No website requests yet.',client2:'Client',techNow:'Technician',adminS:'Staff',lgvT:'Platinumlift team portal',lgvP:'One platform for management, technicians and field follow-up.',lgv1:'Daily visit schedule for every technician',lgv2:'GPS check-in on arrival',lgv3:'Before/after photos and technician notes',lgv4:'Instant notifications for managers and technicians',forgot:'Forgot your password? Ask management to reset it.',
 users:'Users',cms:'Website content',uNew:'New user',uName:'Name (Arabic)',uNameEn:'Name (English)',uUser:'Username (English)',uRole:'Role',rTech:'Technician',rAdmin:'Manager',uTmp:'Temporary password',uActive:'Active',uMust:'Must change password',uOff:'Disabled',uReset:'Reset password',uDis:'Disable',uEn:'Enable',uMsg:'Ready message for the user',uErrUser:'English username only (min 3 chars, starts with a letter).',uErrEx:'Username already exists.',uErrPw:'Temporary password must be at least 4 characters.',uErrName:'Enter the name.',uSelf:"You can't disable your own account.",
 cHero:'Hero',cOffers:'Offers',cWorks:'Our work',cContact:'Contact',cSet:'Settings',cPub:'Save & publish',cPubOk:'Published to the website',cTitle:'Title',cSub:'Text',cAr:'Arabic',cEn:'English',cImg:'Image',cUp:'Upload image',cAddOffer:'New offer',cAddWork:'Add photos',cCap:'Caption',cBadge:'Badge (e.g. 15% off)',cActive:'Visible on site',cDel:'Delete',cWa:'WhatsApp number (with country code, e.g. 9665xxxxxxxx)',cDemo:'Show the «demo» banner',cNoItems:'No items yet.',cUnsaved:'You have unpublished changes',
 nOff:'Offers',nWhy:'Why us',nNew:'New elevator',nCalc:'Price estimate',nFaq:'FAQ',
@@ -1317,6 +1367,44 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!sheetEl.hidden)clo
  window.__flrShow=show}
 
 setInterval(()=>{if(ME&&document.visibilityState==='visible'&&(!tapp.hidden||!app.hidden))loadOps(true)},30000);
+
+/* ============ WOW layer ============ */
+{const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ /* intro doors */
+ const intro=document.getElementById('intro');let seen=false;try{seen=sessionStorage.getItem('pe_intro')==='1'}catch(e){}
+ const inStaff=/^\/(admin|login|tech)/.test(location.pathname);
+ if(!RM&&!seen&&!inStaff){intro.hidden=false;document.body.style.overflow='hidden';const F=document.getElementById('inF');let n=1;
+  const done=()=>{intro.classList.add('open');setTimeout(()=>{intro.classList.add('gone');document.body.style.overflow=''},1050);setTimeout(()=>intro.remove(),1500);try{sessionStorage.setItem('pe_intro','1')}catch(e){}};
+  const iv=setInterval(()=>{n++;if(n>4){clearInterval(iv);F.textContent='● P';setTimeout(done,350);return}F.textContent='▲ '+n},260);
+  intro.onclick=()=>{clearInterval(iv);done()}}else intro.remove();
+ /* cabin + parts doors */
+ const wrapDoors=()=>document.querySelectorAll('#cabL button,#prtL button').forEach((b,k)=>{const m=b.firstElementChild;if(!m||m.classList.contains('dw'))return;const w=document.createElement('span');w.className='dw';w.innerHTML='<span class="lamp">▲ '+(k%6+1)+'</span>';m.replaceWith(w);w.prepend(m);if(RM)w.classList.add('open');else dIO.observe(w)});
+ const dIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const el=e.target;setTimeout(()=>el.classList.add('open'),250);dIO.unobserve(el)}}),{threshold:.45});
+ /* reveal */
+ const rIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rIO.unobserve(e.target)}}),{threshold:.12});
+ const reveal=()=>{if(RM)return;document.querySelectorAll('#site .band .sh2,#site .rail>*,#site .why>*,#site .pk>div,#site .flow>div,#site .calc>*,#site .faq details').forEach((el,i)=>{if(el.classList.contains('rv'))return;el.classList.add('rv');el.style.transitionDelay=(i%5)*70+'ms';rIO.observe(el)})};
+ /* 3D tilt */
+ const fine=matchMedia('(pointer:fine)').matches;
+ const tilt=()=>document.querySelectorAll('.act,.offs button,.gal button,.pk>div,.svc button,.why button').forEach(el=>{if(el.classList.contains('tilt'))return;el.classList.add('tilt');
+  const mv=e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.setProperty('--ry',(x*10).toFixed(2)+'deg');el.style.setProperty('--rx',(-y*10).toFixed(2)+'deg')};
+  const lv=()=>{el.style.setProperty('--ry','0deg');el.style.setProperty('--rx','0deg')};
+  if(fine&&!RM){el.addEventListener('pointermove',mv);el.addEventListener('pointerleave',lv)}else{el.addEventListener('touchstart',e=>{const t0=e.touches[0];mv(t0)},{passive:true});el.addEventListener('touchend',lv)}});
+ /* count up */
+ const countUp=()=>document.querySelectorAll('#hsE,#hsT').forEach(el=>{const v=+el.textContent;if(!v||RM||el.dataset.cu)return;el.dataset.cu=1;let s0=null;const step=ts=>{s0=s0||ts;const p=Math.min(1,(ts-s0)/1400);el.textContent=Math.round(v*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)});
+ /* floors */
+ const FL=[['top','G','fG'],['svc','1','svcT'],['offers','2','offT'],['cabs','3','cabT'],['new','4','newT'],['pk','5','pkT'],['calc','6','calcT'],['why','7','whyT'],['parts','8','prtT'],['faq','9','faqT']];
+ const flI=document.getElementById('flI'),cop=document.getElementById('cop');let cur=0;
+ const curFloor=()=>{let k=0;FL.forEach((f,i)=>{if(i===0)return;const el=document.getElementById(f[0]);if(el&&el.getBoundingClientRect().top<innerHeight*.45)k=i});return k};
+ const updF=()=>{if(site.hidden){flI.classList.add('hid');return}const k=curFloor();flI.classList.toggle('hid',scrollY<innerHeight*.6);if(k!==cur){document.getElementById('flA').textContent=k>cur?'▲':'▼';cur=k}document.getElementById('flN').textContent=FL[k][1];document.getElementById('flS').textContent=t(FL[k][2])};
+ addEventListener('scroll',()=>requestAnimationFrame(updF),{passive:true});
+ flI.onclick=()=>{document.getElementById('copS').textContent=FL[cur][1];document.getElementById('copB').innerHTML=FL.map((f,i)=>`<button data-fl="${i}" class="${i===cur?'on':''}"><i>${f[1]}</i>${t(f[2])}</button>`).join('');cop.hidden=false};
+ cop.onclick=e=>{const b=e.target.closest('[data-fl]');if(!b){if(e.target===cop)cop.hidden=true;return}b.classList.add('on');document.getElementById('copS').textContent='▲ '+FL[+b.dataset.fl][1];
+  setTimeout(()=>{cop.hidden=true;const id=FL[+b.dataset.fl][0];if(id==='top')scrollTo({top:0,behavior:'smooth'});else document.getElementById(id).scrollIntoView({behavior:'smooth'})},350)};
+ const wow=()=>{wrapDoors();reveal();tilt();countUp()};
+ const _ds=drawSite;window.__wow=wow;
+ setTimeout(wow,60);{const mo=new MutationObserver(()=>{clearTimeout(window.__wt);window.__wt=setTimeout(wow,80)});['svcL','offL','cabL','prtL','whyL','pkL','wkL'].forEach(id=>{const el=document.getElementById(id);if(el)mo.observe(el,{childList:true})})}
+}
+
 /* live SLA clock */
 setInterval(()=>{tickets.filter(isOpen).forEach(x=>x.mins++);if(!app.hidden&&(view==='dash'||view==='tickets')&&mdl.hidden)drawAdmin()},60000);
 
