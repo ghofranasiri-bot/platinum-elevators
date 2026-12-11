@@ -176,12 +176,62 @@ footer b{color:#f2f3f4}
   </div>
 </header>
 
+<style>
+/* ===== platform layout ===== */
+.tint{background:var(--pn)}
+.band{padding:clamp(26px,3.4vw,48px) max(5vw,16px)}
+.sh2{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.sh2 h2{font-size:clamp(22px,2.6vw,30px);margin:0}
+.sh2 .arr{margin-inline-start:auto;display:flex;gap:6px}.sh2 .arr .ib{width:40px;height:40px;font-size:22px;line-height:1}[dir=rtl] .sh2 .arr .ib{transform:scaleX(-1)}
+@media(max-width:760px){.sh2 .arr{display:none}}
+.rail{display:grid!important;grid-auto-flow:column;grid-template-columns:none!important;grid-auto-columns:clamp(220px,28%,320px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:6px;overscroll-behavior-x:contain}
+.rail::-webkit-scrollbar{display:none}.rail>*{scroll-snap-align:start}
+@media(max-width:760px){.rail{grid-auto-columns:78%;margin-inline:calc(-1*max(5vw,16px));padding-inline:max(5vw,16px);scroll-padding-inline:max(5vw,16px)}}
+.svc.rail{grid-auto-columns:clamp(170px,19%,230px)}@media(max-width:760px){.svc.rail{grid-auto-columns:44%}}
+.svc button{padding:18px;gap:8px}.svc button p{display:none}.svc h3{font-size:16px}
+.offs button{min-height:200px}
+.acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:22px;max-width:560px}
+.act{all:unset;cursor:pointer;display:grid;grid-template-columns:44px minmax(0,1fr);grid-template-rows:auto auto;column-gap:12px;align-items:center;padding:14px;border-radius:16px;background:#ffffff0d;border:1px solid #ffffff1f;backdrop-filter:blur(10px);transition:transform .15s,background .15s,border-color .15s}
+.act:hover{transform:translateY(-3px);background:#ffffff17;border-color:#c89a3299}
+.act svg{grid-row:span 2;width:44px;height:44px;padding:10px;border-radius:12px;background:linear-gradient(135deg,#ecc97c,#a87b1e);color:#1a1206}
+.act.hot svg{background:linear-gradient(135deg,#ff8a8a,#c42b2b);color:#fff}
+.act b{font-size:16px;color:#fff}.act small{font-size:13px;color:#a7b0ba}
+.hero p{font-size:16px;margin:10px 0 0}
+.hero .row{display:none}
+.hstats{margin-top:18px}
+.emg{padding:10px max(5vw,16px);font-size:15px}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:18px;counter-reset:f}
+.flow>div{position:relative;background:var(--pn);border:1px solid var(--ln);border-radius:14px;padding:14px;display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px}
+.flow b.n{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--gold);color:#1a1206;font:700 15px Inter}
+@media(max-width:760px){.flow{grid-template-columns:1fr 1fr}.flow>div:last-child{grid-column:1/-1}}
+.why{grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))!important;gap:10px!important}
+.why button{grid-template-columns:44px minmax(0,1fr);padding:14px;align-items:center}
+.why button p{display:none}.why h3{font-size:15px;margin:0}.why i{width:44px;height:44px;font-size:20px}
+.pk ul{font-size:14px}
+#sheet{position:fixed;inset:0;z-index:70;background:#000a;display:grid;place-items:center;padding:16px}
+.shw{position:relative;width:min(640px,100%);max-height:92vh;overflow:auto;background:var(--pn);border-radius:22px;padding:8px;animation:up .25s ease}
+.shw .box{border:0;background:none;padding:18px}
+.shx{position:absolute;top:12px;inset-inline-end:12px;z-index:2}
+@keyframes up{from{transform:translateY(30px);opacity:0}}
+@media(max-width:760px){#sheet{place-items:end stretch;padding:0}.shw{width:100%;border-radius:22px 22px 0 0;max-height:90vh;padding-bottom:env(safe-area-inset-bottom)}.shw::before{content:'';display:block;width:44px;height:5px;border-radius:3px;background:var(--ln);margin:8px auto 0}}
+.tabbar{display:none}
+@media(max-width:760px){.hero .vis{display:none}.hero{padding-top:24px;padding-bottom:28px}.hstats b{font-size:22px}.hstats>div{padding:10px}}
+@media(max-width:760px){.tabbar{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;inset-inline:0;bottom:0;z-index:30;background:rgba(13,17,21,.94);backdrop-filter:blur(12px);border-top:1px solid #ffffff1a;padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+.tabbar button{all:unset;cursor:pointer;display:grid;justify-items:center;gap:3px;padding:6px 2px;color:#c9ced4;font-size:12px;border-radius:12px;min-height:44px}
+.tabbar svg{width:22px;height:22px}.tabbar .hot{color:#ff8a8a}#site footer{padding-bottom:96px}.wa{bottom:86px}}
+#site nav a{font-size:14px}
+</style>
 <section class="hero">
   <div>
     <span class="pill"><i></i><span id="live"></span></span>
     <h1 data-t="heroT"></h1>
     <p data-t="heroP"></p>
-    <div class="row"><a class="btn" href="#rep" data-t="nRep"></a><a class="btn gh" href="#quote" data-t="nQuote"></a></div>
+    <div class="acts">
+ <button class="act hot" data-sheet="rep"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01M10.3 3.9 2 18a2 2 0 0 0 1.7 3h16.6a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg><b data-t="aRep"></b><small data-t="aRepS"></small></button>
+ <button class="act" data-sheet="quote" data-svc="maint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg><b data-t="aMaint"></b><small data-t="aMaintS"></small></button>
+ <button class="act" data-sheet="quote" data-svc="install"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18H6zM12 3v18M9 8l1.5-2L12 8M12 16l1.5 2 1.5-2"/></svg><b data-t="aNew"></b><small data-t="aNewS"></small></button>
+ <button class="act" data-sheet="trk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"/></svg><b data-t="aTrk"></b><small data-t="aTrkS"></small></button>
+</div>
     <div class="hstats"><div><b id="hsE"></b><span data-t="hsE"></span></div><div><b>24/7</b><span data-t="hsS"></span></div><div><b id="hsT"></b><span data-t="hsT"></span></div></div>
   </div>
   <div class="vis">
@@ -216,50 +266,46 @@ footer b{color:#f2f3f4}
 </section>
 
 <div class="emg"><span data-t="emgT"></span><a class="btn sm" href="#rep" id="emgB" data-t="emgB"></a></div>
-<section class="band" id="offers"><h2 data-t="offT"></h2><p class="sub" data-t="offP"></p><div class="offs" id="offL"></div><p class="sample" id="offS" data-t="offSample"></p></section>
-<section class="band" id="why" style="background:var(--pn)"><h2 data-t="whyT"></h2><p class="sub" data-t="whyP"></p><div class="why" id="whyL"></div></section>
-<div class="brands"><span data-t="brT"></span><span>OTIS</span><span>KONE</span><span>Schindler</span><span>MITSUBISHI</span><span>HYUNDAI</span><span>FUJI</span><span>Thyssenkrupp</span></div>
+<section class="band" id="svc"><div class="sh2"><h2 data-t="svcT"></h2><span class="arr"><button class="ib" data-rail="svcL" data-dir="-1" aria-label="previous">‹</button><button class="ib" data-rail="svcL" data-dir="1" aria-label="next">›</button></span></div><div class="svc rail" id="svcL"></div></section>
+<section class="band tint" id="offers"><div class="sh2"><h2 data-t="offT"></h2><span class="arr"><button class="ib" data-rail="offL" data-dir="-1" aria-label="previous">‹</button><button class="ib" data-rail="offL" data-dir="1" aria-label="next">›</button></span></div><div class="offs rail" id="offL"></div><p class="sample" id="offS" data-t="offSample"></p></section>
+<section class="band" id="cabs" style="background:var(--pn)"><div class="sh2"><h2 data-t="cabT"></h2><span class="arr"><button class="ib" data-rail="cabL" data-dir="-1" aria-label="previous">‹</button><button class="ib" data-rail="cabL" data-dir="1" aria-label="next">›</button></span></div><div class="gal rail" id="cabL"></div><p class="sample" data-t="illus"></p></section>
+<section class="band" id="new"><div class="sh2"><h2 data-t="newT"></h2></div><div class="flow"><div><b class="n">1</b><span data-t="n1"></span></div><div><b class="n">2</b><span data-t="n2"></span></div><div><b class="n">3</b><span data-t="n3"></span></div><div><b class="n">4</b><span data-t="n4"></span></div><div><b class="n">5</b><span data-t="n5"></span></div></div><button class="btn" data-sheet="quote" data-svc="install" data-t="newCta"></button></section>
+<section class="band" id="pk" style="background:var(--pn)"><div class="sh2"><h2 data-t="pkT"></h2></div><div class="pk" id="pkL"></div><p class="sample" data-t="sample"></p></section>
 
-<section class="band" id="svc"><h2 data-t="svcT"></h2><p class="sub" data-t="svcP"></p><div class="svc" id="svcL"></div></section>
-<section class="band" id="new"><h2 data-t="newT"></h2><p class="sub" data-t="newP"></p><div class="proc"><div><b class="n">1</b><h3 data-t="n1"></h3><p data-t="n1p"></p></div><div><b class="n">2</b><h3 data-t="n2"></h3><p data-t="n2p"></p></div><div><b class="n">3</b><h3 data-t="n3"></h3><p data-t="n3p"></p></div><div><b class="n">4</b><h3 data-t="n4"></h3><p data-t="n4p"></p></div><div><b class="n">5</b><h3 data-t="n5"></h3><p data-t="n5p"></p></div></div><div style="margin-top:18px"><a class="btn" href="#quote" id="newCta" data-t="newCta"></a></div></section>
-<section class="band" id="cabs" style="background:var(--pn)"><h2 data-t="cabT"></h2><p class="sub" data-t="cabP"></p><div class="gal" id="cabL"></div><p class="sample" data-t="illus"></p></section>
-<section class="band" id="parts"><h2 data-t="prtT"></h2><p class="sub" data-t="prtP"></p><div class="gal prt" id="prtL"></div><p class="sample" data-t="illus"></p></section>
-
-<section class="band" id="calc" style="background:var(--pn)"><h2 data-t="calcT"></h2><p class="sub" data-t="calcP"></p>
+<section class="band" id="calc" style="background:var(--pn)"><div class="sh2"><h2 data-t="calcT"></h2></div>
 <div class="calc"><div class="box" style="background:var(--bg)">
 <label class="l" for="cN"><span data-t="calcN"></span>: <b class="num" id="cNv">3</b></label><input type="range" id="cN" min="1" max="50" value="3">
 <label class="l" data-t="calcPk"></label><div class="chips" id="cPk"></div>
 <label class="l" data-t="calcTerm"></label><div class="chips" id="cTm"></div>
 </div><div class="res"><span data-t="calcMo"></span><b id="cMo"></b><span data-t="calcYr"></span><b id="cYr" style="font-size:clamp(22px,3vw,30px)"></b><span id="cDs"></span><a class="btn" href="#quote" id="calcCta" data-t="calcCta" style="margin-top:8px"></a></div></div>
 <p class="sample" data-t="calcNote"></p></section>
+<section class="band tint" id="why"><div class="sh2"><h2 data-t="whyT"></h2></div><div class="why" id="whyL"></div></section>
+<section class="band" id="parts"><div class="sh2"><h2 data-t="prtT"></h2><span class="arr"><button class="ib" data-rail="prtL" data-dir="-1" aria-label="previous">‹</button><button class="ib" data-rail="prtL" data-dir="1" aria-label="next">›</button></span></div><div class="gal prt rail" id="prtL"></div><p class="sample" data-t="illus"></p></section>
+
 <section class="band" id="works" hidden><h2 data-t="worksT"></h2><div class="wks" id="wkL"></div></section>
-<section class="band" id="how"><h2 data-t="howT"></h2><p class="sub" data-t="howP"></p><div class="steps"><div><h3 data-t="s1"></h3><p data-t="s1p"></p></div><div><h3 data-t="s2"></h3><p data-t="s2p"></p></div><div><h3 data-t="s3"></h3><p data-t="s3p"></p></div></div></section>
+<div class="brands"><span data-t="brT"></span><span>OTIS</span><span>KONE</span><span>Schindler</span><span>MITSUBISHI</span><span>HYUNDAI</span><span>FUJI</span><span>Thyssenkrupp</span></div>
 
-<section class="band" id="pk" style="background:var(--pn)"><h2 data-t="pkT"></h2><p class="sub" data-t="pkP"></p><div class="pk" id="pkL"></div><p class="sample" data-t="sample"></p></section>
-
-<section class="band twocol">
-  <div class="box" id="rep">
+<section class="band" id="faq"><div class="sh2"><h2 data-t="faqT"></h2></div><div class="faq"><details><summary data-t="q1"></summary><p data-t="a1"></p></details><details><summary data-t="q2"></summary><p data-t="a2"></p></details><details><summary data-t="q3"></summary><p data-t="a3"></p></details><details><summary data-t="q4"></summary><p data-t="a4"></p></details><details><summary data-t="q5"></summary><p data-t="a5"></p></details><details><summary data-t="q6"></summary><p data-t="a6"></p></details></div></section>
+<div id="sheet" hidden><div class="shw" role="dialog" aria-modal="true"><button class="ib shx" id="shX" aria-label="close">✕</button>
+<div data-sh="rep"><div class="box" id="rep">
     <h3 data-t="nRep"></h3><p class="sample" style="margin:0" data-t="repP"></p>
     <form id="repF">
       <label class="l" for="rCode" data-t="rCode"></label><input class="f" id="rCode" placeholder="E-001"><label class="l" for="rBld" data-t="rBld"></label><input class="f" id="rBld"><input type="text" name="website" id="rHp" tabindex="-1" autocomplete="off" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);opacity:0;pointer-events:none;margin:0;padding:0;border:0" aria-hidden="true">
       <label class="l" data-t="rType"></label><div class="chips" id="rTypes"></div>
       <label class="l" for="rName" data-t="rName"></label><input class="f" id="rName" required>
       <label class="l" for="rPhone" data-t="rPhone"></label><input class="f" id="rPhone" inputmode="tel" placeholder="05XXXXXXXX" required>
-      <label class="l" for="rPhoto" data-t="rPhoto"></label><input class="f" id="rPhoto" type="file" accept="image/*" capture="environment">
+      <label class="l" data-t="rPhoto"></label><label class="btn gh" for="rPhoto" style="width:100%"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h3l2-3h6l2 3h3v11H4zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/></svg><span id="rPhN" data-t="addPh"></span></label><input id="rPhoto" type="file" accept="image/*" capture="environment" hidden>
       <div style="margin-top:16px"><button class="btn" type="submit" data-t="send"></button></div>
     </form>
     <div id="repOk"></div>
-  </div>
-  <div class="box" id="trk">
+  </div></div>
+<div data-sh="trk"><div class="box" id="trk">
     <h3 data-t="nTrk"></h3><p class="sample" style="margin:0" data-t="trkP"></p>
     <form id="trkF" style="display:flex;gap:8px;margin-top:12px"><input class="f" id="tNo" placeholder="T-1050"><button class="btn" type="submit" data-t="trk"></button></form>
     <div id="trkR"></div>
-  </div>
-</section>
-
-<section class="band" id="quote" style="background:var(--pn)">
-  <h2 data-t="nQuote"></h2><p class="sub" data-t="qP"></p>
-  <form id="qF" class="twocol" style="gap:0 18px">
+  </div></div>
+<div data-sh="quote"><div class="box" id="quote"><h3 data-t="nQuote"></h3><p class="sub" data-t="qP"></p>
+  <form id="qF" class="twocol" style="gap:0 14px">
     <div><label class="l" for="qName" data-t="qName"></label><input class="f" id="qName" required></div>
     <div><label class="l" for="qPhone" data-t="rPhone"></label><input class="f" id="qPhone" inputmode="tel" placeholder="05XXXXXXXX" required></div>
     <div><label class="l" data-t="qType"></label><div class="cb" data-list="bType" data-id="qType"></div></div>
@@ -268,10 +314,14 @@ footer b{color:#f2f3f4}
     <div><label class="l" for="qDate" data-t="qDate"></label><input class="f" id="qDate" placeholder="DD / MM / YYYY" inputmode="numeric"></div>
     <div style="grid-column:1/-1;margin-top:16px"><button class="btn" type="submit" data-t="send"></button> <span id="qOk"></span></div>
   </form>
-</section>
-
-<section class="band" id="faq"><h2 data-t="faqT"></h2><div class="faq"><details><summary data-t="q1"></summary><p data-t="a1"></p></details><details><summary data-t="q2"></summary><p data-t="a2"></p></details><details><summary data-t="q3"></summary><p data-t="a3"></p></details><details><summary data-t="q4"></summary><p data-t="a4"></p></details><details><summary data-t="q5"></summary><p data-t="a5"></p></details><details><summary data-t="q6"></summary><p data-t="a6"></p></details></div></section>
-<div class="stick"><a class="btn" href="#quote" data-t="stQ"></a><a class="btn rd" href="#rep" id="stE" data-t="stE"></a></div>
+</div></div>
+</div></div>
+<div class="tabbar" role="navigation">
+ <button data-tab="top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg><span data-t="tbHome"></span></button>
+ <button data-sheet="rep" class="hot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01M10.3 3.9 2 18a2 2 0 0 0 1.7 3h16.6a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg><span data-t="aRep"></span></button>
+ <button data-sheet="quote" data-svc="maint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v12H8l-4 4z"/></svg><span data-t="tbQuote"></span></button>
+ <button data-sheet="trk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"/></svg><span data-t="aTrk"></span></button>
+</div>
 <a class="wa" id="waB" hidden target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.8-1.1-4.6-4-4.8-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.5.5c-.2.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l2 .9c.3.2.5.2.6.4 0 .1 0 .7-.2 1.2z"/></svg></a>
 <footer><div><img src="img/logo.png" alt="Platinumlift" width="160" height="49" style="display:block;margin-bottom:6px"><b data-t="brand"></b><br><span data-t="fAddr"></span></div><div><span data-t="fPh"></span> <span id="fPhone" class="num">0555 000 111</span> · <span id="fEmail">info@platinumlift.net</span><br><span class="sample" style="color:#8b939c" data-t="sample"></span></div><div>© 2026 <span data-t="brand"></span> — by NEXORA. <span data-t="rights"></span><br><a href="/admin" style="color:#cfd5dc" data-t="admin"></a></div></footer>
 </div>
@@ -462,9 +512,9 @@ tbody tr{cursor:pointer}tbody tr:hover{background:var(--bg)}
 {
 /* ---------- i18n ---------- */
 const D={ar:{brand:'المصاعد البلاتينية',nSvc:'الخدمات',nPk:'الباقات',nRep:'بلاغ عطل',nTrk:'تتبّع بلاغ',nQuote:'طلب عرض سعر',admin:'دخول الإدارة',
-heroT:'مصاعدك شغّالة، وفريقنا جاهز على مدار الساعة',heroP:'صيانة دورية وإصلاح أعطال وتركيب وتحديث للمصاعد في جدة، مع تقرير موقّع بعد كل زيارة ومتابعة لشهادات السلامة.',
+heroT:'مصاعدك بأمان، ونحن معك 24/7',heroP:'صيانة، إصلاح، وتركيب مصاعد في جدة — بتقرير مصوّر لكل زيارة.',
 hsE:'مصعد تحت الصيانة',hsS:'استجابة للطوارئ',hsT:'فني معتمد',emgT:'في حال وجود شخص محتجز: اتصل بالدفاع المدني 998، ثم ارفع بلاغ طارئ وسيتحرك أقرب فني فوراً.',emgB:'بلاغ طارئ',
-svcT:'خدماتنا',svcP:'اضغط على أي خدمة لعرض تفاصيلها.',pkT:'باقات عقود الصيانة',pkP:'السعر شهرياً لكل مصعد، شامل زيارة دورية وتقرير بعد كل زيارة.',sample:'بيانات وأسعار تجريبية للعرض',
+svcT:'خدماتنا',svcP:'اضغط على أي خدمة لعرض تفاصيلها.',pkT:'باقات الصيانة',pkP:'السعر شهرياً لكل مصعد، شامل زيارة دورية وتقرير بعد كل زيارة.',sample:'بيانات وأسعار تجريبية للعرض',
 repP:'رمز المصعد مكتوب على ملصق QR داخل الكابينة، أو امسح الملصق مباشرة.',rCode:'رمز المصعد',rType:'نوع العطل',rName:'الاسم',rPhone:'رقم الجوال',rPhoto:'صورة (اختياري)',send:'إرسال',
 trkP:'جرّب مثلاً رقم بلاغ مفتوح من النظام: ',trk:'تتبّع',qP:'عبّئ البيانات ويتواصل معك فريق المبيعات خلال يوم عمل.',qName:'الاسم أو الجهة',qType:'نوع المبنى',qSvc:'الخدمة المطلوبة',qN:'عدد المصاعد',qDate:'موعد الزيارة المفضّل',
 fAddr:'جدة، المملكة العربية السعودية',fPh:'الهاتف:',rights:'جميع الحقوق محفوظة.',
@@ -489,15 +539,15 @@ min_:'د',hr_:'س',late:'متجاوز',
 ntT:'التنبيهات',instT:'تثبيت التطبيق',instP:'على الآيفون: افتح الموقع في Safari ← زر المشاركة ← «إضافة إلى الشاشة الرئيسية». على أندرويد والكمبيوتر: قائمة المتصفح ← «تثبيت التطبيق».',
 okRep:'تم استلام بلاغك. رقم البلاغ: ',okQ:'وصلنا طلبك، وسنتواصل معك قريباً.',notF:'ما لقينا بلاغ بهذا الرقم.',badDate:'اكتب التاريخ بصيغة DD / MM / YYYY',
 editE:'تعديل بيانات المصعد',saved:'تم الحفظ',poMade:'تم إنشاء طلب شراء كمسودة',remindOk:'جُهّزت رسالة التذكير (تجريبي، لم تُرسل)',addNew:'اكتب القيمة الجديدة',
-svcDet:'التفاصيل',rBld:'اسم المبنى أو الحي',eRate:'وصلنا عدد كبير من الطلبات من جهازك، حاول بعد شوي.',ePhone:'اكتب رقم جوال سعودي صحيح يبدأ بـ 05.',eName:'اكتب اسمك.',eNet:'تعذّر الإرسال، تأكد من الاتصال وحاول مرة ثانية.',sending:'جاري الإرسال…',webT:'بلاغات واردة من الموقع',webNone:'ما وصلت بلاغات من الموقع للحين.',assignT:'إسناد لفني',reopen:'إعادة فتح',closeT:'إغلاق البلاغ',callC:'اتصال بالعميل',ldWon:'تم التعاقد',ldLost:'لم يتم',ldNone:'ما وصلت طلبات من الموقع للحين.',client2:'العميل',techNow:'الفني',adminS:'الإدارة',lgvT:'بوابة فريق Platinumlift',lgvP:'منصة واحدة للإدارة والفنيين والمتابعة الميدانية.',lgv1:'جدول زيارات يومي لكل فني',lgv2:'تسجيل الوصول بالموقع الجغرافي',lgv3:'صور قبل وبعد وملاحظات الفني',lgv4:'إشعارات فورية للإدارة والفنيين',forgot:'نسيت كلمة المرور؟ تواصل مع الإدارة لإعادة تعيينها.',
+svcDet:'التفاصيل',addPh:'إضافة صورة',aRep:'بلاغ عطل',aRepS:'استجابة فورية',aMaint:'عقد صيانة',aMaintS:'احسب وانضم',aNew:'مصعد جديد',aNewS:'معاينة مجانية',aTrk:'تتبّع بلاغ',aTrkS:'برقم البلاغ',tbHome:'الرئيسية',tbQuote:'عرض سعر',rBld:'اسم المبنى أو الحي',eRate:'وصلنا عدد كبير من الطلبات من جهازك، حاول بعد شوي.',ePhone:'اكتب رقم جوال سعودي صحيح يبدأ بـ 05.',eName:'اكتب اسمك.',eNet:'تعذّر الإرسال، تأكد من الاتصال وحاول مرة ثانية.',sending:'جاري الإرسال…',webT:'بلاغات واردة من الموقع',webNone:'ما وصلت بلاغات من الموقع للحين.',assignT:'إسناد لفني',reopen:'إعادة فتح',closeT:'إغلاق البلاغ',callC:'اتصال بالعميل',ldWon:'تم التعاقد',ldLost:'لم يتم',ldNone:'ما وصلت طلبات من الموقع للحين.',client2:'العميل',techNow:'الفني',adminS:'الإدارة',lgvT:'بوابة فريق Platinumlift',lgvP:'منصة واحدة للإدارة والفنيين والمتابعة الميدانية.',lgv1:'جدول زيارات يومي لكل فني',lgv2:'تسجيل الوصول بالموقع الجغرافي',lgv3:'صور قبل وبعد وملاحظات الفني',lgv4:'إشعارات فورية للإدارة والفنيين',forgot:'نسيت كلمة المرور؟ تواصل مع الإدارة لإعادة تعيينها.',
 users:'المستخدمون',cms:'محتوى الموقع',uNew:'مستخدم جديد',uName:'الاسم (عربي)',uNameEn:'الاسم (إنجليزي)',uUser:'اسم المستخدم (إنجليزي)',uRole:'الصلاحية',rTech:'فني',rAdmin:'مدير',uTmp:'كلمة المرور المؤقتة',uActive:'نشط',uMust:'بانتظار تغيير كلمة المرور',uOff:'موقوف',uReset:'إعادة تعيين كلمة المرور',uDis:'إيقاف',uEn:'تفعيل',uMsg:'رسالة جاهزة للمستخدم',uErrUser:'اسم المستخدم بالإنجليزي فقط (3 أحرف على الأقل، يبدأ بحرف).',uErrEx:'اسم المستخدم موجود.',uErrPw:'كلمة المرور المؤقتة 4 خانات على الأقل.',uErrName:'اكتب الاسم.',uSelf:'ما تقدر توقف حسابك.',
 cHero:'الواجهة',cOffers:'العروض',cWorks:'معرض الأعمال',cContact:'التواصل',cSet:'الإعدادات',cPub:'حفظ ونشر',cPubOk:'تم النشر على الموقع',cTitle:'العنوان',cSub:'النص',cAr:'عربي',cEn:'إنجليزي',cImg:'صورة',cUp:'رفع صورة',cAddOffer:'عرض جديد',cAddWork:'إضافة صور',cCap:'وصف الصورة',cBadge:'شارة (مثل: خصم 15%)',cActive:'ظاهر في الموقع',cDel:'حذف',cWa:'رقم واتساب (مع رمز الدولة، مثل 9665xxxxxxxx)',cDemo:'إظهار شريط «نسخة تجريبية»',cNoItems:'ما فيه عناصر للحين.',cUnsaved:'عندك تعديلات غير منشورة',
 nOff:'العروض',nWhy:'لماذا نحن',nNew:'مصعد جديد',nCalc:'احسب التكلفة',nFaq:'الأسئلة الشائعة',
-offT:'عروض حصرية',offP:'عروض لفترة محدودة على الصيانة والتركيب والتحديث.',offSample:'أمثلة عروض — تعدّلها الإدارة من «محتوى الموقع».',
-whyT:'ليش تختار Platinumlift؟',whyP:'خدمة مبنية على الشفافية: كل زيارة موثقة بالصور والموقع والوقت، وتشوفها بنفسك.',
+offT:'العروض',offP:'عروض لفترة محدودة على الصيانة والتركيب والتحديث.',offSample:'أمثلة عروض — تعدّلها الإدارة من «محتوى الموقع».',
+whyT:'ليش Platinumlift؟',whyP:'خدمة مبنية على الشفافية: كل زيارة موثقة بالصور والموقع والوقت، وتشوفها بنفسك.',
 w1:'طوارئ 24/7',w1p:'فريق جاهز على مدار الساعة ومهلة استجابة مكتوبة في العقد.',w2:'فنيون معتمدون',w2p:'وصول الفني يُسجَّل بالموقع الجغرافي، وتعرف مين جاك ومتى.',w3:'تقرير مصوّر',w3p:'صور قبل وبعد مع ملاحظات الفني بعد كل زيارة.',w4:'قطع أصلية',w4p:'مخزون جاهز لأشهر الماركات يقلّل مدة توقف المصعد.',w5:'تتبّع لحظي',w5p:'ارفع البلاغ بمسح الـQR وتابع حالته خطوة بخطوة.',w6:'شهادات السلامة',w6p:'نذكّرك قبل انتهاء الشهادة ونجهّز المصعد للفحص الدوري.',
 brT:'نصون جميع الماركات',
-newT:'مصعد جديد لمبناك — من الفكرة إلى التشغيل',newP:'نتولى كل شي: المعاينة، التصميم، التوريد، التركيب، الاختبار، والتسليم مع الضمان.',
+newT:'مصعد جديد لمبناك',newP:'نتولى كل شي: المعاينة، التصميم، التوريد، التركيب، الاختبار، والتسليم مع الضمان.',
 n1:'معاينة مجانية',n1p:'نزور المبنى ونقيس البئر ونفهم احتياجك.',n2:'تصميم وعرض سعر',n2p:'نقترح المصعد والتشطيب المناسب بعرض واضح.',n3:'توريد وتصنيع',n3p:'من ماركات عالمية موثوقة حسب اختيارك.',n4:'تركيب واختبار',n4p:'فريق متخصص واختبارات سلامة كاملة.',n5:'تسليم وضمان',n5p:'تسليم مع الشهادة وعقد صيانة يبدأ من أول يوم.',newCta:'احجز معاينة مجانية',
 calcT:'احسب تكلفة الصيانة',calcP:'تقدير فوري حسب عدد المصاعد ونوع الباقة.',calcN:'عدد المصاعد',calcPk:'الباقة',calcTerm:'مدة العقد',tMonthly:'شهري',tYearly:'سنوي (خصم 10%)',calcMo:'التكلفة الشهرية التقديرية',calcYr:'التكلفة السنوية التقديرية',calcDisc:'خصم الكمية',calcNote:'تقدير مبدئي بأسعار تجريبية، والعرض الرسمي بعد المعاينة. الأسعار قبل ضريبة القيمة المضافة.',calcCta:'احصل على عرض رسمي',
 worksT:'من أعمالنا',faqT:'الأسئلة الشائعة',
@@ -508,7 +558,7 @@ pr_requested:'بانتظار الموافقة',pr_approved:'تمت المواف�
 prApprove:'موافقة',prOrder:'إرسال للمورد',prRecv:'تم الاستلام',prReject:'رفض',supMsg:'رسالة جاهزة للمورد',copy:'نسخ',copied:'تم النسخ',
 bOn:'في الموقع/يعمل',evcheckin:'وصل',evstart:'بدأ العمل',evnote:'ملاحظة',evfinish:'أنهى الزيارة',photos:'الصور',timeL:'الوقت',addr:'العنوان',kind:'نوع الزيارة',elevs:'المصاعد',qtyL:'الكمية',noteL:'ملاحظة',site2:'المبنى',newArr:'تحديث جديد من الميدان',acctNo:'بدون حساب بعد',map:'الخريطة',chT:'غيّر كلمة المرور',chP:'يا هلا {n}، كلمة المرور الحالية مؤقتة. اختر كلمة مرور جديدة من 6 خانات على الأقل.',chN:'كلمة المرور الجديدة',chN2:'تأكيد كلمة المرور',chS:'حفظ والدخول',chMis:'كلمتا المرور غير متطابقتين.',chShort:'كلمة المرور لازم تكون 6 خانات على الأقل.',chSame:'اختر كلمة مرور مختلفة عن المؤقتة.',chErr:'تعذّر الحفظ، حاول مرة ثانية.',collect:'التحصيل',zatcaT:'الفوترة الإلكترونية',vatZ:'الضريبة والزكاة',ag0:'حتى 30 يوم',ag1:'31–60 يوم',ag2:'61–90 يوم',ag3:'أكثر من 90 يوم',agT:'أعمار الديون',outst:'المستحق',oldest:'أقدم فاتورة',zOnb:'خطوات الربط مع زاتكا (فاتورة)',zs1:'رقم التسجيل الضريبي والسجل التجاري',zs2:'تجهيز نظام الفوترة وتوليد CSR',zs3:'رمز OTP من بوابة فاتورة',zs4:'اجتياز فحوصات التوافق',zs5:'شهادة الإنتاج (CSID) وبدء الإرسال',zDone:'جاهز',zWait:'بانتظار الشركة',zNote:'الخطوات 3–5 تحتاج دخول الشركة لبوابة فاتورة؛ حالة الفواتير المعروضة تجريبية حتى يكتمل الربط.',zInfo:'بيانات الفوترة',zVat:'الرقم الضريبي',sampleS:'تجريبي',zPhase:'المرحلة',zPh2:'الثانية — الربط والتكامل',zType:'نوع الفواتير',zStd:'فواتير ضريبية للشركات (اعتماد مسبق)',zCnt:'عدد الفواتير',zLog:'سجل الفواتير المرسلة',zCl:'معتمدة (تجريبي)',vRet:'إقرار ضريبة القيمة المضافة',vS:'المبيعات الخاضعة 15%',vP:'المشتريات الخاضعة 15%',vDue:'آخر موعد للتقديم والسداد',vFiled:'مُقدَّم (تجريبي)',vNote:'إقرار ربع سنوي (مبيعات أقل من 40 مليون ريال). آخر موعد: نهاية الشهر التالي للربع.',zkT:'الإقرار الزكوي',zkEnd:'نهاية السنة المالية',zkDue:'آخر موعد (120 يوم)',zkEst:'تقدير مبدئي 2.5%',zkNote:'تقدير مبسّط على صافي ربح الفترة المعروضة فقط؛ الوعاء الزكوي الفعلي يحدده المحاسب من القوائم المالية.',nCab:'الكبائن',nPrt:'قطع الغيار',cabT:'تصاميم الكبائن',cabP:'اختر تشطيب الكابينة المناسب لمبناك، واضغط على أي تصميم لعرض مواصفاته.',prtT:'قطع غيار أصلية',prtP:'مخزون جاهز لأشهر الماركات. اضغط على القطعة لعرض تفاصيلها وطلبها.',illus:'بعض الصور من Unsplash (رخصة استخدام مجانية) وبعضها رسوم توضيحية — للعرض فقط، وتُستبدل بصور مشاريع الشركة الفعلية.',cap:'الحمولة',fin:'التشطيب',fit:'مناسبة لـ',compat:'متوافقة مع',warr:'الضمان',reqPart:'اطلب القطعة',reqCab:'اطلب عرض سعر لهذا التصميم',inStock:'متوفرة',onOrder:'حسب الطلب',persons:'أشخاص',demo:'نسخة تجريبية — بعض الأرقام والبيانات المعروضة للعرض فقط',nHow:'كيف نعمل',howT:'من البلاغ إلى التقرير الموقّع',howP:'كل خطوة مسجّلة ويشوفها العميل لحظة بلحظة.',s1:'امسح ملصق QR',s1p:'كل مصعد عليه ملصق برمزه؛ الساكن يرفع البلاغ بصورة في ثوانٍ بدون تطبيق.',s2:'يتحرك أقرب فني',s2p:'البلاغ يُسند تلقائياً، وعدّاد المهلة يبدأ، وتتابع حالة الفني مباشرة.',s3:'تقرير موقّع',s3p:'بعد الإصلاح يوقّع العميل، ويُغلق البلاغ ويُحفظ في سجل المصعد.',avgR:'بلاغات قيد المعالجة:',live:'مباشر: {a} مصعد يعمل الآن من أصل {b}',dDoor:'الأبواب مفتوحة',dUp:'صاعد',dDown:'نازل',kTrend:'آخر 6 أشهر',pStat:'حالة المصاعد',reqThis:'اطلب هذه الخدمة',ofOpen:'من أصل',notes:'ملاحظات'},
 en:{brand:'Platinumlift',nSvc:'Services',nPk:'Packages',nRep:'Report a fault',nTrk:'Track a ticket',nQuote:'Request a quote',admin:'Admin login',
-heroT:'Your elevators running, our team ready around the clock',heroP:'Preventive maintenance, breakdown repair, installation and modernisation in Jeddah, with a signed report after every visit and safety-certificate tracking.',
+heroT:'Your elevators, safe and running 24/7',heroP:'Maintenance, repair and installation in Jeddah — with a photo report after every visit.',
 hsE:'elevators under maintenance',hsS:'emergency response',hsT:'certified technicians',emgT:'If someone is trapped: call Civil Defense 998, then file an emergency report and the nearest technician moves immediately.',emgB:'Emergency report',
 svcT:'Our services',svcP:'Tap any service to see its details.',pkT:'Maintenance contract packages',pkP:'Monthly price per elevator, including a periodic visit and a report after each one.',sample:'Sample data and prices for demo',
 repP:'The elevator code is on the QR sticker inside the cabin, or scan the sticker directly.',rCode:'Elevator code',rType:'Fault type',rName:'Name',rPhone:'Mobile number',rPhoto:'Photo (optional)',send:'Send',
@@ -535,7 +585,7 @@ min_:'m',hr_:'h',late:'Overdue',
 ntT:'Notifications',instT:'Install the app',instP:'On iPhone: open the site in Safari → Share → “Add to Home Screen”. On Android and desktop: browser menu → “Install app”.',
 okRep:'Your report was received. Ticket number: ',okQ:'We received your request and will contact you soon.',notF:'No ticket found with this number.',badDate:'Enter the date as DD / MM / YYYY',
 editE:'Edit elevator',saved:'Saved',poMade:'Purchase order created as draft',remindOk:'Reminder message prepared (demo, not sent)',addNew:'Type the new value',
-svcDet:'Details',rBld:'Building name or district',eRate:'Too many requests from your device, try again shortly.',ePhone:'Enter a valid Saudi mobile starting with 05.',eName:'Enter your name.',eNet:'Could not send — check your connection and try again.',sending:'Sending…',webT:'Reports from the website',webNone:'No website reports yet.',assignT:'Assign to technician',reopen:'Reopen',closeT:'Close ticket',callC:'Call client',ldWon:'Won',ldLost:'Lost',ldNone:'No website requests yet.',client2:'Client',techNow:'Technician',adminS:'Staff',lgvT:'Platinumlift team portal',lgvP:'One platform for management, technicians and field follow-up.',lgv1:'Daily visit schedule for every technician',lgv2:'GPS check-in on arrival',lgv3:'Before/after photos and technician notes',lgv4:'Instant notifications for managers and technicians',forgot:'Forgot your password? Ask management to reset it.',
+svcDet:'Details',addPh:'Add a photo',aRep:'Report fault',aRepS:'Instant response',aMaint:'Maintenance',aMaintS:'Estimate & join',aNew:'New elevator',aNewS:'Free survey',aTrk:'Track ticket',aTrkS:'By ticket no.',tbHome:'Home',tbQuote:'Quote',rBld:'Building name or district',eRate:'Too many requests from your device, try again shortly.',ePhone:'Enter a valid Saudi mobile starting with 05.',eName:'Enter your name.',eNet:'Could not send — check your connection and try again.',sending:'Sending…',webT:'Reports from the website',webNone:'No website reports yet.',assignT:'Assign to technician',reopen:'Reopen',closeT:'Close ticket',callC:'Call client',ldWon:'Won',ldLost:'Lost',ldNone:'No website requests yet.',client2:'Client',techNow:'Technician',adminS:'Staff',lgvT:'Platinumlift team portal',lgvP:'One platform for management, technicians and field follow-up.',lgv1:'Daily visit schedule for every technician',lgv2:'GPS check-in on arrival',lgv3:'Before/after photos and technician notes',lgv4:'Instant notifications for managers and technicians',forgot:'Forgot your password? Ask management to reset it.',
 users:'Users',cms:'Website content',uNew:'New user',uName:'Name (Arabic)',uNameEn:'Name (English)',uUser:'Username (English)',uRole:'Role',rTech:'Technician',rAdmin:'Manager',uTmp:'Temporary password',uActive:'Active',uMust:'Must change password',uOff:'Disabled',uReset:'Reset password',uDis:'Disable',uEn:'Enable',uMsg:'Ready message for the user',uErrUser:'English username only (min 3 chars, starts with a letter).',uErrEx:'Username already exists.',uErrPw:'Temporary password must be at least 4 characters.',uErrName:'Enter the name.',uSelf:"You can't disable your own account.",
 cHero:'Hero',cOffers:'Offers',cWorks:'Our work',cContact:'Contact',cSet:'Settings',cPub:'Save & publish',cPubOk:'Published to the website',cTitle:'Title',cSub:'Text',cAr:'Arabic',cEn:'English',cImg:'Image',cUp:'Upload image',cAddOffer:'New offer',cAddWork:'Add photos',cCap:'Caption',cBadge:'Badge (e.g. 15% off)',cActive:'Visible on site',cDel:'Delete',cWa:'WhatsApp number (with country code, e.g. 9665xxxxxxxx)',cDemo:'Show the «demo» banner',cNoItems:'No items yet.',cUnsaved:'You have unpublished changes',
 nOff:'Offers',nWhy:'Why us',nNew:'New elevator',nCalc:'Price estimate',nFaq:'FAQ',
@@ -543,7 +593,7 @@ offT:'Exclusive offers',offP:'Limited-time offers on maintenance, installation a
 whyT:'Why choose Platinumlift?',whyP:'Service built on transparency: every visit is documented with photos, location and time — and you can see it.',
 w1:'24/7 emergencies',w1p:'A team on call round the clock with a contractual response time.',w2:'Certified technicians',w2p:'Technician arrival is logged by GPS, so you know who came and when.',w3:'Photo reports',w3p:'Before/after photos with the technician\'s notes after every visit.',w4:'Genuine parts',w4p:'Ready stock for leading brands to cut downtime.',w5:'Live tracking',w5p:'Report by scanning the QR and follow every step.',w6:'Safety certificates',w6p:'We remind you before expiry and prepare the elevator for inspection.',
 brT:'We service all brands',
-newT:'A new elevator for your building — from idea to operation',newP:'We handle everything: survey, design, supply, installation, testing and handover with warranty.',
+newT:'A new elevator for your building',newP:'We handle everything: survey, design, supply, installation, testing and handover with warranty.',
 n1:'Free survey',n1p:'We visit, measure the shaft and understand your needs.',n2:'Design & quote',n2p:'We propose the right lift and finish with a clear quote.',n3:'Supply & manufacture',n3p:'From trusted global brands of your choice.',n4:'Install & test',n4p:'Specialist crew and full safety testing.',n5:'Handover & warranty',n5p:'Handover with certificate and maintenance from day one.',newCta:'Book a free survey',
 calcT:'Estimate your maintenance cost',calcP:'Instant estimate by number of elevators and package.',calcN:'Number of elevators',calcPk:'Package',calcTerm:'Contract term',tMonthly:'Monthly',tYearly:'Yearly (10% off)',calcMo:'Estimated monthly cost',calcYr:'Estimated yearly cost',calcDisc:'Volume discount',calcNote:'Preliminary estimate with sample prices; the official quote follows the survey. Prices exclude VAT.',calcCta:'Get an official quote',
 worksT:'Our work',faqT:'Frequently asked questions',
@@ -1164,6 +1214,23 @@ const ldModal2=id=>{const l=OPS.leads.find(x=>x.id===id);if(!l)return;
  <div class="ft">${[['contact',t('contact')],['won',t('ldWon')],['lost',t('ldLost')]].map(x=>`<button class="btn ${x[0]==='lost'?'gh':''}" data-ls="${x[0]}">${x[1]}</button>`).join('')}<a class="btn gh" href="tel:${esc(l.phone)}">${t('callC')}</a></div>`);
  mdlB.querySelectorAll('[data-ls]').forEach(b=>b.onclick=async()=>{try{await api({a:'leadSet',id,st:b.dataset.ls,note:document.getElementById('ldN').value});await loadOps(true);hide();toast(t('saved'));drawAdmin()}catch(e){toast(t('chErr'))}})};
 document.addEventListener('click',e=>{if(app.hidden)return;const w=e.target.closest('[data-wt]');if(w){wtModal(w.dataset.wt);return}const l=e.target.closest('[data-ld2]');if(l){ldModal2(l.dataset.ld2)}},true);
+
+
+/* ---- platform: sheets, rails, tab bar ---- */
+document.getElementById('rPhoto').addEventListener('change',e=>{const f=e.target.files[0];document.getElementById('rPhN').textContent=f?'✓ '+f.name.slice(0,28):t('addPh')});
+const sheetEl=document.getElementById('sheet');
+const openSheet=(k,svc)=>{sheetEl.querySelectorAll('[data-sh]').forEach(d=>d.hidden=d.dataset.sh!==k);sheetEl.hidden=false;document.body.style.overflow='hidden';
+ if(svc){const b=document.getElementById('qSvc'),it=L.svcs.find(i=>i.v===svc);if(b&&it){b.dataset.v=svc;b.firstChild.textContent=N(it)}}
+ if(k==='trk')setTimeout(()=>document.getElementById('tNo').focus(),200)};
+const closeSheet=()=>{sheetEl.hidden=true;document.body.style.overflow=''};
+document.addEventListener('click',e=>{
+ const a=e.target.closest('[data-sheet]');if(a){e.preventDefault();if(a.dataset.sheet==='rep'&&!a.closest('#sheet')&&a.classList.contains('hot')){}openSheet(a.dataset.sheet,a.dataset.svc);return}
+ const l=e.target.closest('a[href="#rep"],a[href="#quote"],a[href="#trk"]');if(l){e.preventDefault();openSheet(l.getAttribute('href').slice(1),l.id==='calcCta'?'maint':null);return}
+ if(e.target.closest('#shX')||e.target===sheetEl){closeSheet();return}
+ const r=e.target.closest('[data-rail]');if(r){const el=document.getElementById(r.dataset.rail);el.scrollBy({left:(document.dir==='rtl'?-1:1)*(+r.dataset.dir)*el.clientWidth*0.8,behavior:'smooth'});return}
+ if(e.target.closest('[data-tab=top]'))window.scrollTo({top:0,behavior:'smooth'});
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!sheetEl.hidden)closeSheet()});
 
 /* hero elevator animation */
 {const cab=document.getElementById('cab'),dl=document.getElementById('dl'),dr=document.getElementById('dr'),cbl=document.getElementById('cbl'),cw=document.getElementById('cw'),cwl=document.getElementById('cwl'),flr=document.getElementById('flr'),dst=document.getElementById('dst');
