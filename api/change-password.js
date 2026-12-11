@@ -15,5 +15,5 @@ module.exports = async (req, res) => {
   try { await saveUsers(users); } catch (e) { return res.status(500).json({ ok: false, e: 'save' }); }
   const days = r ? 30 : 1;
   res.setHeader('Set-Cookie', cookie(make(s.user.u, days * 1440), r ? days * 86400 : null));
-  return res.status(200).json({ ok: true, u: s.user.u, n: s.user.n });
+  return res.status(200).json({ ok: true, u: s.user.u, n: s.user.n, r: s.user.r || 'admin' });
 };

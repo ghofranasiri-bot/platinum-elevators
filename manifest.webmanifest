@@ -1,0 +1,15 @@
+{
+  "name": "Platinumlift — المصاعد البلاتينية",
+  "short_name": "Platinumlift",
+  "start_url": "/admin",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0d1115",
+  "theme_color": "#0d1115",
+  "dir": "rtl",
+  "lang": "ar",
+  "icons": [
+    { "src": "/img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/img/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}

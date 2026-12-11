@@ -56,4 +56,4 @@ async function check(u, pw) {
 }
 const cookie = (v, maxAge) => `pe_s=${v}; Path=/; HttpOnly; Secure; SameSite=Strict${maxAge != null ? '; Max-Age=' + maxAge : ''}`;
 const sameOrigin = (req) => { const o = req.headers.origin; try { return !o || new URL(o).host === req.headers.host; } catch { return false; } };
-module.exports = { make, read, check, cookie, hash, saveUsers, sameOrigin };
+module.exports = { make, read, check, cookie, hash, saveUsers, sameOrigin, loadUsers };
