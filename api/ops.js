@@ -21,7 +21,7 @@ module.exports = async (req, res) => {
     const jobs = admin ? st.jobs.filter(j => j.date >= day(-7)) : st.jobs.filter(j => j.tech === me && j.date >= d);
     const parts = admin ? st.parts.slice(-200) : st.parts.filter(p => p.by === me).slice(-50);
     const techs = Object.keys(TECH_NAMES).concat(users.filter(x => x.r === 'tech' && !x.off).map(x => x.u)).filter((v, i, a) => a.indexOf(v) === i).map(u => ({ u, n: nm(users, u), acct: users.some(x => x.u === u) }));
-    return res.json({ ok: true, me, role, day: d, jobs, parts, catalog: PARTS, sups: SUPS, techs, push: !!(st.subs[me] || []).length });
+    return res.json({ ok: true, me, role, day: d, jobs, parts, catalog: PARTS, sups: SUPS, techs, push: !!(st.subs[me] || []).length, tickets: admin ? (st.tickets || []).slice(-200) : [], leads: admin ? (st.leads || []).slice(-200) : [] });
   }
   if (req.method !== 'POST' || !sameOrigin(req)) return res.status(405).json({ ok: false });
   const b = req.body || {};
@@ -93,6 +93,32 @@ module.exports = async (req, res) => {
       await pushTo(st, [j.tech], { title: 'زيارة جديدة', body: `${j.c.ar} — ${d === day() ? 'اليوم' : d} ${j.time}`, url: '/admin' });
       await saveState(st);
       return res.json({ ok: true, job: j });
+    }
+    case 'tkAssign': {
+      if (!admin) return res.status(403).json({ ok: false });
+      const tk = (st.tickets || []).find(t => t.id === b.id);
+      if (!tk || !b.tech) return res.status(400).json({ ok: false });
+      const TY = { trap: 'شخص محتجز', stop: 'المصعد متوقف', door: 'عطل في الباب', noise: 'صوت أو اهتزاز', btn: 'أزرار أو شاشة' };
+      const label = (tk.bld || tk.code || tk.id) + ' — ' + (TY[tk.type] || '');
+      const j = { id: 'J' + day().replace(/-/g, '') + '-T' + tk.id.slice(2), date: day(), c: { ar: label, en: label }, addr: { ar: tk.bld || '', en: tk.bld || '' }, q: tk.bld || '', kind: 'fault', tech: String(b.tech), time: String(b.time || '').slice(0, 5) || new Date(Date.now() + 3 * 3600e3).toISOString().slice(11, 16), elev: tk.code ? [tk.code] : [], status: 'pending', ev: [], photos: tk.photo ? [{ k: 'before', p: tk.photo, at: tk.at, by: 'client' }] : [], tk: tk.id, client: { name: tk.name, phone: tk.phone } };
+      if (tk.job) st.jobs = st.jobs.filter(x => x.id !== tk.job);
+      st.jobs.push(j); tk.job = j.id; tk.techN = nm(users, j.tech);
+      await pushTo(st, [j.tech], { title: tk.type === 'trap' ? '🚨 بلاغ طارئ' : 'بلاغ عطل مُسند لك', body: `${label} · ${j.time}`, url: '/admin' });
+      await saveState(st);
+      return res.json({ ok: true, job: j });
+    }
+    case 'tkClose': {
+      if (!admin) return res.status(403).json({ ok: false });
+      const tk = (st.tickets || []).find(t => t.id === b.id);
+      if (!tk) return res.status(400).json({ ok: false });
+      tk.closed = !tk.closed; await saveState(st); return res.json({ ok: true });
+    }
+    case 'leadSet': {
+      if (!admin) return res.status(403).json({ ok: false });
+      const ld = (st.leads || []).find(l => l.id === b.id);
+      if (!ld) return res.status(400).json({ ok: false });
+      ld.st = ['new', 'contact', 'won', 'lost'].includes(b.st) ? b.st : ld.st; ld.note = String(b.note ?? ld.note ?? '').slice(0, 500);
+      await saveState(st); return res.json({ ok: true });
     }
     case 'jobDel': {
       if (!admin || !job) return res.status(403).json({ ok: false });
