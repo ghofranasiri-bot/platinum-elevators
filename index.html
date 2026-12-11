@@ -13,7 +13,7 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-html,body{height:100%}
+html,body{height:100%}html{overflow-x:clip}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'IBM Plex Sans Arabic','Inter',system-ui,sans-serif;overflow-x:clip}
 [dir=ltr] body{font-family:'Inter','IBM Plex Sans Arabic',system-ui,sans-serif}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -241,7 +241,7 @@ footer b{color:#f2f3f4}
   <div class="box" id="rep">
     <h3 data-t="nRep"></h3><p class="sample" style="margin:0" data-t="repP"></p>
     <form id="repF">
-      <label class="l" for="rCode" data-t="rCode"></label><input class="f" id="rCode" placeholder="E-001"><label class="l" for="rBld" data-t="rBld"></label><input class="f" id="rBld"><input type="text" name="website" id="rHp" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" aria-hidden="true">
+      <label class="l" for="rCode" data-t="rCode"></label><input class="f" id="rCode" placeholder="E-001"><label class="l" for="rBld" data-t="rBld"></label><input class="f" id="rBld"><input type="text" name="website" id="rHp" tabindex="-1" autocomplete="off" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);opacity:0;pointer-events:none;margin:0;padding:0;border:0" aria-hidden="true">
       <label class="l" data-t="rType"></label><div class="chips" id="rTypes"></div>
       <label class="l" for="rName" data-t="rName"></label><input class="f" id="rName" required>
       <label class="l" for="rPhone" data-t="rPhone"></label><input class="f" id="rPhone" inputmode="tel" placeholder="05XXXXXXXX" required>
