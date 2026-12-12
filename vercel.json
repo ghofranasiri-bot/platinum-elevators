@@ -60,6 +60,18 @@
     {
       "source": "/tech",
       "destination": "/"
+    },
+    {
+      "source": "/q/:k",
+      "destination": "/"
+    },
+    {
+      "source": "/p/:k",
+      "destination": "/"
+    },
+    {
+      "source": "/r/:k",
+      "destination": "/"
     }
   ],
   "crons": [

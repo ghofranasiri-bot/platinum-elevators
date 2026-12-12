@@ -1,6 +1,6 @@
 const { read, loadUsers, sameOrigin } = require('./_auth');
 const { put } = require('@vercel/blob');
-const { day, loadState, saveState, ensureToday, pushTo, PARTS, SUPS, TECH_NAMES } = require('./_ops');
+const { day, loadState, saveState, ensureToday, pushTo, PARTS, SUPS, TECH_NAMES, loadBiz, saveBiz, tok } = require('./_ops');
 const now = () => new Date().toISOString();
 const nm = (users, u) => { const x = users.find(y => y.u === u); return x ? x.n : (TECH_NAMES[u] || { ar: u, en: u }); };
 module.exports = async (req, res) => {
@@ -16,12 +16,14 @@ module.exports = async (req, res) => {
   if (req.method === 'GET') {
     const a = req.query.a;
     if (a === 'vapid') return res.json({ ok: true, key: process.env.VAPID_PUBLIC || '' });
+    if (a === 'biz') { if (!admin) return res.status(403).json({ ok: false }); const bz = await loadBiz(); return res.json({ ok: true, ver: bz.ver || 0, doc: bz.doc || null }); }
     if (dirty) await saveState(st);
     const d = day();
     const jobs = admin ? st.jobs.filter(j => j.date >= day(-7)) : st.jobs.filter(j => j.tech === me && j.date >= d);
     const parts = admin ? st.parts.slice(-200) : st.parts.filter(p => p.by === me).slice(-50);
     const techs = Object.keys(TECH_NAMES).concat(users.filter(x => x.r === 'tech' && !x.off).map(x => x.u)).filter((v, i, a) => a.indexOf(v) === i).map(u => ({ u, n: nm(users, u), acct: users.some(x => x.u === u) }));
-    return res.json({ ok: true, me, role, day: d, jobs, parts, catalog: PARTS, sups: SUPS, techs, push: !!(st.subs[me] || []).length, tickets: admin ? (st.tickets || []).slice(-200) : [], leads: admin ? (st.leads || []).slice(-200) : [] });
+    const bz = admin ? await loadBiz() : null;
+    return res.json({ ok: true, me, role, day: d, jobs, parts, catalog: PARTS, sups: SUPS, techs, push: !!(st.subs[me] || []).length, tickets: admin ? (st.tickets || []).slice(-200) : [], leads: admin ? (st.leads || []).slice(-200) : [], ratings: admin ? (st.ratings || []).slice(-500) : [], bizVer: bz ? bz.ver || 0 : 0 });
   }
   if (req.method !== 'POST' || !sameOrigin(req)) return res.status(405).json({ ok: false });
   const b = req.body || {};
@@ -30,6 +32,16 @@ module.exports = async (req, res) => {
   const who = nm(users, me);
   const bld = j => j.c.ar;
   switch (b.a) {
+    case 'bizSave': {
+      if (!admin) return res.status(403).json({ ok: false });
+      const txt = JSON.stringify(b.doc || null);
+      if (!b.doc || txt.length > 2e6) return res.status(413).json({ ok: false });
+      const bz = await loadBiz();
+      if ((bz.ver || 0) !== (+b.ver || 0)) return res.status(409).json({ ok: false, e: 'ver', ver: bz.ver || 0, doc: bz.doc });
+      bz.doc = b.doc; bz.by = me;
+      const ver = await saveBiz(bz);
+      return res.json({ ok: true, ver });
+    }
     case 'sub': {
       if (!b.sub || !b.sub.endpoint) return res.status(400).json({ ok: false });
       st.subs[me] = (st.subs[me] || []).filter(x => x.endpoint !== b.sub.endpoint).concat([b.sub]).slice(-5);
@@ -43,7 +55,7 @@ module.exports = async (req, res) => {
       if (b.a === 'checkin') { ev.lat = +b.lat || null; ev.lng = +b.lng || null; ev.acc = +b.acc || null; job.status = 'arrived'; }
       if (b.a === 'start') job.status = 'working';
       if (b.text) ev.text = String(b.text).slice(0, 2000);
-      if (b.a === 'finish') job.status = 'done';
+      if (b.a === 'finish') { job.status = 'done'; job.rt = job.rt || tok(16); if (b.sn) ev.sn = String(b.sn).slice(0, 80); }
       job.ev.push(ev);
       await saveState(st);
       const msg = { checkin: `وصل ${who.ar} إلى ${bld(job)}`, start: `${who.ar} بدأ العمل في ${bld(job)}`, note: `ملاحظة من ${who.ar} — ${bld(job)}`, finish: `${who.ar} أنهى زيارة ${bld(job)}` }[b.a];
@@ -53,7 +65,7 @@ module.exports = async (req, res) => {
     }
     case 'photo': {
       if (!mine) return res.status(403).json({ ok: false });
-      const kind = b.kind === 'after' ? 'after' : 'before';
+      const kind = ['after', 'sign'].includes(b.kind) ? b.kind : 'before';
       const m = String(b.data || '').match(/^data:image\/jpeg;base64,(.+)$/);
       if (!m) return res.status(400).json({ ok: false });
       const buf = Buffer.from(m[1], 'base64');

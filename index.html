@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Platinumlift · المصاعد البلاتينية</title>
 <meta name="claude:search" content="Interactive prototype of an elevator maintenance company platform: a public customer website with services, maintenance packages, breakdown reporting, ticket tracking and quote requests, plus an admin login opening an operations system for tickets, elevators, preventive visits, contracts, safety certificates, invoices, spare parts and accounting. Graphite and platinum look, Arabic and English, light and dark.">
-<link rel="icon" href="img/icon-64.png"><link rel="apple-touch-icon" href="img/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#0d1115">
+<link rel="icon" href="/img/icon-64.png"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#0d1115">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -71,7 +71,7 @@ label.l{display:block;font-size:14px;color:var(--mu);margin:12px 0 4px}
 #site nav a{color:var(--pt);text-decoration:none;opacity:.85;white-space:nowrap}#adB{white-space:nowrap}
 #site nav a:hover{opacity:1}
 @media(max-width:1180px){#site nav{display:none}#site header .tools{margin-inline-start:auto}}
-.hero{position:relative;overflow:hidden;color:#f2f3f4;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:32px;align-items:center;padding:clamp(32px,5vw,80px) max(5vw,16px);background:radial-gradient(900px 520px at 78% 18%,#5a421455 0%,transparent 62%),linear-gradient(rgba(10,10,12,.80),rgba(10,10,12,.90)),url(img/hero.jpg) center/cover,#0d1115}
+.hero{position:relative;overflow:hidden;color:#f2f3f4;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:32px;align-items:center;padding:clamp(32px,5vw,80px) max(5vw,16px);background:radial-gradient(900px 520px at 78% 18%,#5a421455 0%,transparent 62%),linear-gradient(rgba(10,10,12,.80),rgba(10,10,12,.90)),url(/img/hero.jpg) center/cover,#0d1115}
 .hero::before{content:'';position:absolute;inset:0;background:linear-gradient(#ffffff08 1px,transparent 1px) 0 0/100% 56px,linear-gradient(90deg,#ffffff08 1px,transparent 1px) 0 0/56px 100%;mask-image:radial-gradient(ellipse at 60% 40%,#000 30%,transparent 75%);pointer-events:none}
 .hero>*{position:relative}
 .pill{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:#ffffff0f;border:1px solid #ffffff1f;font-size:14px;color:#c9d1da;margin-bottom:18px}
@@ -175,7 +175,7 @@ footer{background:var(--gr);color:#aeb5bd;padding:28px max(5vw,16px);display:fle
 footer b{color:#f2f3f4}
 </style>
 <header>
-  <a class="logo" href="/" aria-label="Platinumlift"><img src="img/logo.png" alt="Platinumlift" width="146" height="45"></a>
+  <a class="logo" href="/" aria-label="Platinumlift"><img src="/img/logo.png" alt="Platinumlift" width="146" height="45"></a>
   <nav>
     <a href="#offers" data-t="nOff"></a><a href="#svc" data-t="nSvc"></a><a href="#new" data-t="nNew"></a><a href="#cabs" data-t="nCab"></a><a href="#calc" data-t="nCalc"></a><a href="#rep" data-t="nRep"></a><a href="#quote" data-t="nQuote"></a>
   </nav>
@@ -345,10 +345,10 @@ footer b{color:#f2f3f4}
 @media(max-width:760px){#flI{top:auto;bottom:calc(80px + env(safe-area-inset-bottom));inset-inline-start:12px}}
 @media (prefers-reduced-motion:reduce){#intro{display:none}.rv{opacity:1;transform:none}.dw::before,.dw::after{display:none}.tilt{transform:none}}
 </style>
-<div id="intro" hidden aria-hidden="true"><div class="dr l"><img class="lg" src="img/logo.png" alt=""></div><div class="dr r"><img class="lg" src="img/logo.png" alt=""></div><div class="fl" id="inF">▲ 1</div><div class="tap" data-t="tapSkip"></div></div>
+<div id="intro" hidden aria-hidden="true"><div class="dr l"><img class="lg" src="/img/logo.png" alt=""></div><div class="dr r"><img class="lg" src="/img/logo.png" alt=""></div><div class="fl" id="inF">▲ 1</div><div class="tap" data-t="tapSkip"></div></div>
 <div id="flI" class="hid" role="button" aria-label="floors"><i id="flA">▲</i><b id="flN">G</b><span id="flS"></span></div>
 <div id="cop" hidden><div class="pn"><div class="sc" id="copS">G</div><div class="bt" id="copB"></div></div></div>
-<div id="ibn" hidden><img src="img/icon-192.png" alt=""><div><b data-t="ibT"></b><small data-t="ibS"></small></div><button class="btn sm" id="ibGo" data-t="ibGo"></button><button class="x" id="ibX" aria-label="close">✕</button></div>
+<div id="ibn" hidden><img src="/img/icon-192.png" alt=""><div><b data-t="ibT"></b><small data-t="ibS"></small></div><button class="btn sm" id="ibGo" data-t="ibGo"></button><button class="x" id="ibX" aria-label="close">✕</button></div>
 <div id="sheet" hidden><div class="shw" role="dialog" aria-modal="true"><button class="ib shx" id="shX" aria-label="close">✕</button>
 <div data-sh="rep"><div class="box" id="rep">
     <h3 data-t="nRep"></h3><p class="sample" style="margin:0" data-t="repP"></p>
@@ -386,7 +386,7 @@ footer b{color:#f2f3f4}
  <button data-sheet="trk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"/></svg><span data-t="aTrk"></span></button>
 </div>
 <a class="wa" id="waB" hidden target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.8-1.1-4.6-4-4.8-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.5.5c-.2.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l2 .9c.3.2.5.2.6.4 0 .1 0 .7-.2 1.2z"/></svg></a>
-<footer><div><img src="img/logo.png" alt="Platinumlift" width="160" height="49" style="display:block;margin-bottom:6px"><b data-t="brand"></b><br><span data-t="fAddr"></span></div><div><span data-t="fPh"></span> <span id="fPhone" class="num">0555 000 111</span> · <span id="fEmail">info@platinumlift.net</span><br><span class="sample" style="color:#8b939c" data-t="sample"></span></div><div>© 2026 <span data-t="brand"></span> — by NEXORA. <span data-t="rights"></span><br><a href="/admin" style="color:#cfd5dc" data-t="admin"></a></div></footer>
+<footer><div><img src="/img/logo.png" alt="Platinumlift" width="160" height="49" style="display:block;margin-bottom:6px"><b data-t="brand"></b><br><span data-t="fAddr"></span></div><div><span data-t="fPh"></span> <span id="fPhone" class="num">0555 000 111</span> · <span id="fEmail">info@platinumlift.net</span><br><span class="sample" style="color:#8b939c" data-t="sample"></span></div><div>© 2026 <span data-t="brand"></span> — by NEXORA. <span data-t="rights"></span><br><a href="/admin" style="color:#cfd5dc" data-t="admin"></a></div></footer>
 </div>
 
 <!-- ============ LOGIN ============ -->
@@ -394,7 +394,7 @@ footer b{color:#f2f3f4}
 <style>
 #login{position:fixed;inset:0;z-index:60;background:radial-gradient(ellipse at 30% 20%,#2a2416,#0b0d10 70%);display:grid;place-items:center;padding:16px;overflow:auto}
 .lgw{width:min(960px,100%);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);border-radius:26px;overflow:hidden;background:var(--pn);box-shadow:0 40px 100px #000a}
-.lgv{position:relative;color:#f2f3f4;padding:40px;display:flex;flex-direction:column;justify-content:space-between;gap:30px;min-height:560px;background:linear-gradient(165deg,rgba(11,13,16,.55),rgba(11,13,16,.85) 60%,rgba(120,88,24,.75)),url(img/hero.jpg) center/cover}
+.lgv{position:relative;color:#f2f3f4;padding:40px;display:flex;flex-direction:column;justify-content:space-between;gap:30px;min-height:560px;background:linear-gradient(165deg,rgba(11,13,16,.55),rgba(11,13,16,.85) 60%,rgba(120,88,24,.75)),url(/img/hero.jpg) center/cover}
 .lgv h2{font-size:clamp(28px,3vw,38px);line-height:1.15;margin:0 0 10px}.lgv p{color:#cfd5dc;margin:0}
 .lgv ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}.lgv li{display:flex;gap:10px;align-items:center;font-size:15px;color:#e8e2d2}
 .lgv li i{width:30px;height:30px;border-radius:9px;background:#c89a3233;border:1px solid #c89a3266;display:grid;place-items:center;font-style:normal}
@@ -409,13 +409,13 @@ footer b{color:#f2f3f4}
 @media(max-width:760px){.lgw{grid-template-columns:1fr}.lgv{display:none}.mlogo{display:block}.lgf{padding:24px}}
 </style>
 <div class="lgw">
- <div class="lgv"><img src="img/logo.png" alt="Platinumlift" width="230" height="70" style="height:auto;max-width:230px">
+ <div class="lgv"><img src="/img/logo.png" alt="Platinumlift" width="230" height="70" style="height:auto;max-width:230px">
   <div><h2 data-t="lgvT"></h2><p data-t="lgvP"></p></div>
   <ul><li><i>📅</i><span data-t="lgv1"></span></li><li><i>📍</i><span data-t="lgv2"></span></li><li><i>📷</i><span data-t="lgv3"></span></li><li><i>🔔</i><span data-t="lgv4"></span></li></ul>
  </div>
  <div class="lgf">
 <form id="lgF">
-  <div class="mlogo"><div style="background:#14171b;border-radius:14px;padding:14px;display:grid;place-items:center"><img src="img/logo.png" alt="Platinumlift" width="220" height="67"></div></div>
+  <div class="mlogo"><div style="background:#14171b;border-radius:14px;padding:14px;display:grid;place-items:center"><img src="/img/logo.png" alt="Platinumlift" width="220" height="67"></div></div>
   <h2 class="ft2" data-t="lgT"></h2><p class="sample" style="margin:0" data-t="lgP"></p>
   <label class="l" for="lgU" data-t="user"></label><input class="f" id="lgU" autocomplete="username" required>
   <label class="l" for="lgPw" data-t="pass"></label><div class="pw"><input class="f" id="lgPw" type="password" autocomplete="current-password" required><button type="button" class="eye" data-eye="lgPw" aria-label="show password"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div><p id="caps" class="sample" hidden>⇪ Caps Lock</p>
@@ -425,7 +425,7 @@ footer b{color:#f2f3f4}
   <button class="btn gh" style="width:100%;margin-top:8px" type="button" id="lgX" data-t="back"></button>
 </form>
 <form id="chF" hidden novalidate>
-  <div class="mlogo"><div style="background:#14171b;border-radius:14px;padding:14px;display:grid;place-items:center"><img src="img/logo.png" alt="Platinumlift" width="220" height="67"></div></div>
+  <div class="mlogo"><div style="background:#14171b;border-radius:14px;padding:14px;display:grid;place-items:center"><img src="/img/logo.png" alt="Platinumlift" width="220" height="67"></div></div>
   <h2 class="ft2" data-t="chT"></h2><p class="sample" style="margin:0" id="chP"></p>
   <label class="l" for="chN" data-t="chN"></label><input class="f" id="chN" type="password" autocomplete="new-password" minlength="6" required>
   <label class="l" for="chN2" data-t="chN2"></label><input class="f" id="chN2" type="password" autocomplete="new-password" minlength="6" required>
@@ -503,7 +503,7 @@ tbody tr{cursor:pointer}tbody tr:hover{background:var(--bg)}
 .ed svg{width:16px;height:16px}
 </style>
 <aside id="side">
-  <div class="co"><img src="img/logo.png" alt="Platinumlift" width="200" height="61" style="display:block;margin-bottom:6px"><b data-t="brand" style="font-size:16px"></b><small>by NEXORA</small></div>
+  <div class="co"><img src="/img/logo.png" alt="Platinumlift" width="200" height="61" style="display:block;margin-bottom:6px"><b data-t="brand" style="font-size:16px"></b><small>by NEXORA</small></div>
   <div id="navL" style="display:grid;gap:2px"></div>
   <button id="loB" style="margin-top:auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 4H5v16h4M14 8l4 4-4 4M18 12H8"/></svg><span data-t="logout"></span></button>
   <button id="outB"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h11"/></svg><span data-t="site"></span></button>
@@ -546,7 +546,7 @@ tbody tr{cursor:pointer}tbody tr:hover{background:var(--bg)}
 .upl{display:flex;gap:8px}.upl label{flex:1}
 .upl input{display:none}
 </style>
-<div id="thead"><img src="img/logo.png" alt="Platinumlift"><button class="ib" id="tPush" aria-label="notifications"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 16V11a6 6 0 0 0-12 0v5l-2 2h16zM10 21h4"/></svg></button><button class="ib" id="tLang" aria-label="language"><b style="font-size:14px" id="tLangL">EN</b></button><button class="ib" id="tTheme" aria-label="theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button><button class="ib" id="tOut" aria-label="logout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 4H5v16h4M14 8l4 4-4 4M18 12H8"/></svg></button></div>
+<div id="thead"><img src="/img/logo.png" alt="Platinumlift"><button class="ib" id="tPush" aria-label="notifications"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 16V11a6 6 0 0 0-12 0v5l-2 2h16zM10 21h4"/></svg></button><button class="ib" id="tLang" aria-label="language"><b style="font-size:14px" id="tLangL">EN</b></button><button class="ib" id="tTheme" aria-label="theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button><button class="ib" id="tOut" aria-label="logout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 4H5v16h4M14 8l4 4-4 4M18 12H8"/></svg></button></div>
 <div id="tmain"></div>
 </div>
 
@@ -718,7 +718,7 @@ const leads=[{src:'q',name:'إدارة برج السلام',ph:'0555 000 201',tx
 
 /* derive */
 const E=id=>elevators.find(e=>e.id===id);
-const C=id=>clients[id];
+const C=id=>clients.find(c=>c.id===id)||{ar:'—',en:'—',ct:'basic',n:0,start:today,end:today};
 const isOpen=x=>x.st!=='closed';
 const syncStatus=()=>{elevators.forEach(e=>e.st='ok');visits.forEach(v=>{if(dd(v.d)===0)E(v.e).st='maint'});tickets.filter(x=>isOpen(x)&&(x.ty==='trap'||x.ty==='stop')).forEach(x=>{const e=E(x.e);if(e)e.st='down'})};
 syncStatus();
@@ -855,9 +855,9 @@ document.getElementById('trkF').onsubmit=async e=>{e.preventDefault();const id=t
  const x=tickets.find(k=>k.id===id);r0.innerHTML=x?`${kv([[t('elevator'),x.e+' · '+esc(N(C(E(x.e).c)))],[t('type'),fType(x.ty)],[t('tech'),x.tech!=null?esc(N(techs[x.tech])):'—']])}${timeline(x)}`:`<p class="bd r" style="margin-top:12px">${t('notF')}</p>`};
 document.getElementById('qF').onsubmit=async e=>{e.preventDefault();const dv=document.getElementById('qDate').value,out=document.getElementById('qOk');if(dv&&!parseD(dv)){toast(t('badDate'));return}
  const ty=L.bType.find(i=>i.v===document.getElementById('qType').dataset.v),sv=L.svcs.find(i=>i.v===document.getElementById('qSvc').dataset.v);out.innerHTML=`<span class="sample">${t('sending')}</span>`;
- try{const r=await fetch('/api/public',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({a:'quote',name:document.getElementById('qName').value,phone:document.getElementById('qPhone').value,btype:ty?ty.ar:'',svc:sv?sv.ar:'',n:document.getElementById('qN').value,date:dv})});
+ try{const r=await fetch('/api/public',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({a:'quote',name:document.getElementById('qName').value,phone:document.getElementById('qPhone').value,btype:ty?ty.ar:'',svc:sv?sv.ar:'',n:document.getElementById('qN').value,date:dv,det:QDET})});
   const d=await r.json().catch(()=>({}));if(!r.ok||!d.ok){out.innerHTML=`<span class="bd r" style="white-space:normal">${t({rate:'eRate',phone:'ePhone',name:'eName'}[d.e]||'eNet')}</span>`;return}
-  out.innerHTML=`<span class="bd g">${t('okQ')}</span>`;e.target.reset();fillCombos(e.target)}catch(x){out.innerHTML=`<span class="bd r">${t('eNet')}</span>`}};
+  out.innerHTML=`<span class="bd g">${t('okQ')}</span>`;e.target.reset();fillCombos(e.target);QDET='';document.getElementById('qDet').hidden=true}catch(x){out.innerHTML=`<span class="bd r">${t('eNet')}</span>`}};
 
 /* ---------- ADMIN ---------- */
 const IC={dash:'M3 13h8V3H3zM13 21h8V11h-8zM3 21h8v-6H3zM13 9h8V3h-8z',tickets:'M12 9v4M12 17h.01M10.3 3.9 2 18a2 2 0 0 0 1.7 3h16.6a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z',elev:'M5 3h14v18H5zM12 3v18M8.5 9l1.5-2 1.5 2M12.5 15l1.5 2 1.5-2',maint:'M4 5h16v16H4zM4 10h16M9 3v4M15 3v4M8 15l2 2 4-4',contracts:'M7 3h8l4 4v14H7zM15 3v4h4M10 12h6M10 16h6',finance:'M4 4h16v16H4zM4 9h16M9 14h2M13 14h3',stock:'M3 7l9-4 9 4-9 4zM3 7v10l9 4 9-4V7M12 11v10',techs:'M16 11a4 4 0 1 0-8 0M3 21a9 9 0 0 1 18 0M12 3v4',leads:'M4 4h16v12H8l-4 4z',users:'M16 11a4 4 0 1 0-8 0M3 21a9 9 0 0 1 18 0M19 8v6M16 11h6',cms:'M4 5h16v14H4zM4 15l4-4 4 4 3-3 5 5M15 9h.01'};
@@ -895,7 +895,7 @@ dash(){const op=tickets.filter(isOpen),emg=op.filter(x=>x.pr==='emg'),down=eleva
  <button data-go="finance" data-k="inv:unpaid" class="a"><span>${t('kRec')}</span><b style="font-size:24px">${sar(unpaidSum())}</b></button>
  </div>
  <div class="gd"><div class="pnl"><h3>${t('pOpen')}</h3>${op.sort((a,b)=>SLA[a.pr]-a.mins-(SLA[b.pr]-b.mins)).map(x=>`<button class="it" data-tk="${x.id}"><span><b>${x.id}</b> · ${fType(x.ty)} · ${esc(N(C(E(x.e).c)))}</span><span>${prB(x.pr)}</span><small>${stB(x.st)} ${x.tech!=null?esc(N(techs[x.tech])):''}</small><small>${slaTxt(x)}</small>${slaBar(x)}</button>`).join('')||t('none')}</div>
- <div style="display:grid;gap:14px"><div class="pnl"><h3>${t('pStat')}</h3>${(()=>{const a=elevators.filter(e=>e.st==='ok').length,b=elevators.filter(e=>e.st==='maint').length,c=elevators.filter(e=>e.st==='down').length,T=elevators.length,p1=a/T*100,p2=(a+b)/T*100;return `<div class="dn"><div class="c" style="background:conic-gradient(var(--ok) 0 ${p1}%,var(--amb) ${p1}% ${p2}%,var(--red) ${p2}% 100%)"><div><span><b>${Math.round(p1)}%</b><br><small class="sample">${t('working')}</small></span></div></div><ul><li data-k2="ok"><i style="background:var(--ok)"></i>${t('working')} · <b class="num">${a}</b></li><li><i style="background:var(--amb)"></i>${t('inmaint')} · <b class="num">${b}</b></li><li><i style="background:var(--red)"></i>${t('down')} · <b class="num">${c}</b></li></ul></div>`})()}</div><div class="pnl"><h3>${t('pType')}</h3><div class="bars">${types.map(x=>`<div><span>${esc(x[0])}</span><i style="width:${x[1]/mx*100}%"></i><em>${x[1]}</em></div>`).join('')}</div></div>
+ <div style="display:grid;gap:14px"><div class="pnl"><h3>${t('pStat')}</h3>${(()=>{const a=elevators.filter(e=>e.st==='ok').length,b=elevators.filter(e=>e.st==='maint').length,c=elevators.filter(e=>e.st==='down').length,T=elevators.length||1,p1=a/T*100,p2=(a+b)/T*100;return `<div class="dn"><div class="c" style="background:conic-gradient(var(--ok) 0 ${p1}%,var(--amb) ${p1}% ${p2}%,var(--red) ${p2}% 100%)"><div><span><b>${Math.round(p1)}%</b><br><small class="sample">${t('working')}</small></span></div></div><ul><li data-k2="ok"><i style="background:var(--ok)"></i>${t('working')} · <b class="num">${a}</b></li><li><i style="background:var(--amb)"></i>${t('inmaint')} · <b class="num">${b}</b></li><li><i style="background:var(--red)"></i>${t('down')} · <b class="num">${c}</b></li></ul></div>`})()}</div><div class="pnl"><h3>${t('pType')}</h3><div class="bars">${types.map(x=>`<div><span>${esc(x[0])}</span><i style="width:${x[1]/mx*100}%"></i><em>${x[1]}</em></div>`).join('')}</div></div>
  <div class="pnl"><h3>${t('pRev')}</h3><div class="cols">${ms.map((m,i)=>`<div title="${sar(rv[i])}"><span class="num">${n0(rv[i]/1000)}k</span><i style="height:${rv[i]/rmx*120}px"></i>${MN[lang][m.getMonth()]}</div>`).join('')}</div></div>
  <div class="pnl"><h3>${t('pToday')}</h3>${tv.map(v=>`<button class="it" data-el="${v.e}"><span><b>${v.e}</b> · ${esc(N(C(E(v.e).c)))}</span>${vB(v.st)}<small>${esc(N(techs[v.tech]))}</small></button>`).join('')||`<span class="sample">${t('none')}</span>`}</div></div></div>`},
 
@@ -935,7 +935,7 @@ finance(){const head=tabs('ftab',[['i',t('invoices')],['c',t('collect')],['z',t(
   <div class="pnl"><h3>${t('zkT')} ${y}</h3>${kv([[t('zkEnd'),fmt(new Date(y,11,31))],[t('zkDue'),`<span class="num">${fmt(zd)}</span>`],[t('aGp'),sar(rev-exp)],[t('zkEst'),`<b>${sar(Math.max(0,rev-exp)*0.025)}</b>`]])}<p class="sample">${t('zkNote')}</p></div></div>`}
  const rev=invoices.reduce((s,i)=>s+i.a,0),exp=purchases.reduce((s,p)=>s+p.sub,0),vo=rev*.15,vi=exp*.15;
  const rc=clients.map(c=>[N(c),invoices.filter(i=>i.c===c.id&&i.st==='unpaid').reduce((s,i)=>s+i.a*1.15,0)]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]),mx=Math.max(...rc.map(x=>x[1]),1);
- return head+`<div class="kp"><button data-k="ftab:i,inv:all" class="g"><span>${t('aRev')}</span><b style="font-size:24px">${sar(rev)}</b></button><button data-go="stock" data-k="stab:o"><span>${t('aExp')}</span><b style="font-size:24px">${sar(exp)}</b></button><button data-k="ftab:v"><span>${t('aGp')}</span><b style="font-size:24px">${sar(rev-exp)}</b><small>${Math.round((rev-exp)/rev*100)}%</small></button><button class="a" data-k="ftab:v"><span>${t('aVat')}</span><b style="font-size:24px">${sar(vo-vi)}</b></button></div>
+ return head+`<div class="kp"><button data-k="ftab:i,inv:all" class="g"><span>${t('aRev')}</span><b style="font-size:24px">${sar(rev)}</b></button><button data-go="stock" data-k="stab:o"><span>${t('aExp')}</span><b style="font-size:24px">${sar(exp)}</b></button><button data-k="ftab:v"><span>${t('aGp')}</span><b style="font-size:24px">${sar(rev-exp)}</b><small>${Math.round((rev-exp)/(rev||1)*100)}%</small></button><button class="a" data-k="ftab:v"><span>${t('aVat')}</span><b style="font-size:24px">${sar(vo-vi)}</b></button></div>
  <div class="gd"><div class="pnl"><h3>${t('aRecv')}</h3><div class="bars">${rc.map(x=>`<div style="grid-template-columns:11em minmax(0,1fr) 7em"><span>${esc(x[0])}</span><i style="width:${x[1]/mx*100}%;background:var(--amb)"></i><em>${n0(x[1])}</em></div>`).join('')}</div></div>
  <div class="pnl"><h3>${t('aVat')}</h3>${kv([[t('vOut'),sar(vo)],[t('vIn'),sar(vi)],[`<b>${t('aVat')}</b>`,`<b>${sar(vo-vi)}</b>`]])}<p class="sample">${t('sample')}</p></div></div>`},
 
@@ -1030,7 +1030,7 @@ const edModal=id=>{const e=E(id);techCombo();
 const CK={ar:['فحص الفرامل','فحص حبال الجر','حساسات الأبواب','زر الطوارئ والاتصال','إضاءة الكابينة','تزييت المجاري','دقة الوقوف عند الأدوار','غرفة المكائن'],en:['Brakes','Hoist ropes','Door sensors','Alarm & intercom','Cabin lighting','Rail lubrication','Floor levelling','Machine room']};
 const vsModal=i=>{const v=visits[i],e=E(v.e);show(`<h3>${v.e} · ${esc(N(C(e.c)))}</h3>${vB(v.st)}${kv([[t('date'),fmt(v.d)],[t('tech'),esc(N(techs[v.tech]))]])}<h3 style="font-size:17px">${t('checklist')}</h3><div class="chk">${CK[lang].map((c,k)=>`<label><input type="checkbox" id="ck${k}" ${v.st==='done'?'checked':''}>${c}</label>`).join('')}</div>${v.st!=='done'?`<div class="ft"><button class="btn" id="vS">${t('sign')}</button></div>`:''}`);
  const b=document.getElementById('vS');if(b)b.onclick=()=>{v.st='done';hide();toast(t('saved'));syncStatus();drawAdmin()}};
-const clModal=id=>{const c=C(id);show(`<h3>${esc(N(c))}</h3>${dayB(c.end)}${kv([[t('ctype'),t('c_'+c.ct)],[t('elev'),c.n],[t('monthly'),sar(FEE[c.ct]*c.n)+' + '+t('vat')],[t('start'),fmt(c.start)],[t('end'),fmt(c.end)],[t('type'),N(L.bType.find(b=>b.v===c.bt))]])}<h3 style="font-size:17px">${t('elev')}</h3>${elevators.filter(e=>e.c===id).map(e=>`<button class="it" data-el="${e.id}"><span><b>${e.id}</b> · ${esc(e.brand)}</span>${eB(e.st)}</button>`).join('')}`)};
+const clModalOld=id=>{const c=C(id);show(`<h3>${esc(N(c))}</h3>${dayB(c.end)}${kv([[t('ctype'),t('c_'+c.ct)],[t('elev'),c.n],[t('monthly'),sar(FEE[c.ct]*c.n)+' + '+t('vat')],[t('start'),fmt(c.start)],[t('end'),fmt(c.end)],[t('type'),N(L.bType.find(b=>b.v===c.bt))]])}<h3 style="font-size:17px">${t('elev')}</h3>${elevators.filter(e=>e.c===id).map(e=>`<button class="it" data-el="${e.id}"><span><b>${e.id}</b> · ${esc(e.brand)}</span>${eB(e.st)}</button>`).join('')}`)};
 const ivModal=no=>{const i=invoices.find(x=>x.no===no),c=C(i.c);show(`<h3>${t('inv')} ${i.no}</h3><p class="sample" style="margin:0">${lang==='ar'?'فاتورة ضريبية':'Tax invoice'} · ${t('brand')}</p>${kv([[t('client'),esc(N(c))],[t('month'),MN[lang][i.m.getMonth()]+' '+i.m.getFullYear()],[t('amount'),sar(i.a)],[t('vat'),sar(i.a*.15)],[`<b>${t('total')}</b>`,`<b>${sar(i.a*1.15)}</b>`],[t('zatca'),`<span class="bd b">${t('zCl')}</span>`],['UUID',`<span class="num" style="font-size:13px">${uuid(i.no)}</span>`]])}<p class="sample" style="margin:0">TLV (QR):</p><code style="display:block;font-size:12px;background:var(--bg);padding:8px;border-radius:8px">${tlv([t('brand'),'300000000000003',`${i.m.getFullYear()}-${String(i.m.getMonth()+1).padStart(2,'0')}-01T09:00:00Z`,(i.a*1.15).toFixed(2),(i.a*.15).toFixed(2)])}</code><div style="display:flex;gap:14px;align-items:center">${qrSvg(i.no)}<span class="sample">${lang==='ar'?'رمز الفاتورة الإلكترونية (رسم توضيحي)':'E-invoice QR (illustration)'}</span></div>${i.st==='unpaid'?`<div class="ft"><button class="btn" id="iP">${t('pay')}</button></div>`:''}`);
  const b=document.getElementById('iP');if(b)b.onclick=()=>{i.st='paid';hide();toast(t('saved'));drawAdmin()}};
 const ptModal=k=>{const p=parts[k];show(`<h3>${esc(N(p))}</h3>${kv([['SKU',p.sku],[t('qty'),p.q],[t('min'),p.mn],[t('cost'),sar(p.cost)],[t('price'),sar(p.pr)]])}`)};
@@ -1041,7 +1041,7 @@ const ldModal=i=>{const l=leads[i];show(`<h3>${esc(l.name)}</h3><span class="bd 
  const b=document.getElementById('lC');if(b)b.onclick=()=>{l.st='contact';hide();drawAdmin()}};
 const newTk=()=>{L.elevs=elevators.map(e=>({v:e.id,ar:e.id+' · '+C(e.c).ar,en:e.id+' · '+C(e.c).en}));techCombo();
  show(`<h3>${t('newT')}</h3><label class="l">${t('elevator')}</label><div class="cb" data-list="elevs" data-id="nE"><button type="button" class="cbb"></button></div><label class="l">${t('type')}</label><div class="cb" data-list="fType" data-id="nY"><button type="button" class="cbb" data-v="stop"></button></div><label class="l">${t('tech')}</label><div class="cb" data-list="techs" data-id="nT"><button type="button" class="cbb"></button></div><label class="l" for="nN">${t('notes')}</label><textarea class="f" id="nN" rows="2"></textarea><div class="ft"><button class="btn" id="nS">${t('save')}</button></div>`);
- document.getElementById('nS').onclick=()=>{const x=mk(document.getElementById('nE').dataset.v,document.getElementById('nY').dataset.v,0,'assigned',+document.getElementById('nT').dataset.v);x.id='T-'+(1034+tickets.length);tickets.push(x);syncStatus();hide();toast(x.id+' · '+t('saved'));F.tk='open';drawAdmin()}};
+ document.getElementById('nS').onclick=()=>{const x=mk(document.getElementById('nE').dataset.v,document.getElementById('nY').dataset.v,0,'assigned',+document.getElementById('nT').dataset.v);x.id='T-'+(5001+tickets.filter(k=>+k.id.slice(2)>5000).length);tickets.push(x);syncStatus();hide();toast(x.id+' · '+t('saved'));F.tk='open';drawAdmin()}};
 
 /* ---------- global click routing ---------- */
 document.addEventListener('click',e=>{
@@ -1088,7 +1088,7 @@ const site=document.getElementById('site'),login=document.getElementById('login'
 document.getElementById('adB').onclick=async()=>{lgF.hidden=false;chF.hidden=true;if(await tryAuto())return;const u=ls.get('pe_user');if(u)document.getElementById('lgU').value=u;login.hidden=false;document.getElementById(u?'lgPw':'lgU').focus()};
 document.getElementById('lgX').onclick=()=>{login.hidden=true;lgF.hidden=false;chF.hidden=true};
 let ME=null;
-const enterApp=()=>{login.hidden=true;site.hidden=true;if(ME&&ME.r==='tech'){app.hidden=true;tapp.hidden=false;document.getElementById('tLangL').textContent=lang==='ar'?'EN':'ع';drawTech();loadOps()}else{tapp.hidden=true;app.hidden=false;view=({'#ops':'techs','#tickets':'tickets','#leads':'leads'})[location.hash]||'dash';drawAdmin();loadOps(true)}window.scrollTo(0,0)};
+const enterApp=()=>{login.hidden=true;site.hidden=true;if(ME&&ME.r==='tech'){app.hidden=true;tapp.hidden=false;document.getElementById('tLangL').textContent=lang==='ar'?'EN':'ع';drawTech();loadOps()}else{tapp.hidden=true;app.hidden=false;view=({'#ops':'techs','#tickets':'tickets','#leads':'leads','#renew':'renew','#finance':'finance'})[location.hash]||'dash';drawAdmin();loadOps(true)}window.scrollTo(0,0)};
 document.getElementById('lgF').onsubmit=async e=>{e.preventDefault();const er=document.getElementById('lgE');er.hidden=true;const u=document.getElementById('lgU').value.trim(),rem=document.getElementById('lgR').checked;
  try{const r=await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({u,p:document.getElementById('lgPw').value,r:rem}),credentials:'same-origin'});
   const d=await r.json().catch(()=>({}));if(!r.ok||!d.ok){er.textContent=r.status===404||r.status===405?t('lgOff'):t('lgErr');er.hidden=false;return}
@@ -1121,7 +1121,7 @@ const api=async(body)=>{const r=await fetch('/api/ops',{method:'POST',headers:{'
 const loadOps=async(quiet)=>{try{const r=await fetch('/api/ops?a=state',{credentials:'same-origin'});if(!r.ok)throw 0;const d=await r.json();
   const evs=d.jobs.reduce((a,j)=>a+j.ev.length+j.photos.length,0)+d.parts.length;
   if(lastEv>=0&&evs>lastEv&&ME&&ME.r!=='tech'){const all=d.jobs.flatMap(j=>j.ev.map(e=>({...e,j}))).sort((a,b)=>a.at<b.at?1:-1)[0];toast(t('newArr')+(all?` · ${tName(all.by)} — ${t('ev'+all.t)} · ${N(all.j.c)}`:''))}
-  lastEv=evs;OPS=d;OPSERR=false;
+  lastEv=evs;OPS=d;OPSERR=false;bizTick(d);
   d.catalog.forEach((p,k)=>{if(!L.catalog.some(x=>x.v===String(k)))L.catalog.push({v:String(k),ar:p.ar,en:p.en})});
   L.sups=d.sups.map((p,k)=>({v:String(k),ar:p.ar,en:p.en}));L.otechs=d.techs.map(x=>({v:x.u,ar:x.n.ar,en:x.n.en}));
  }catch(e){OPSERR=true}
@@ -1132,7 +1132,7 @@ const enablePush=async()=>{try{if(!('serviceWorker' in navigator)||!('PushManage
  const k=await (await fetch('/api/ops?a=vapid',{credentials:'same-origin'})).json();await navigator.serviceWorker.ready;
  const sub=(await reg.pushManager.getSubscription())||await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:pushKey(k.key)});
  await api({a:'sub',sub:sub.toJSON()});toast(t('pushDone'));if(OPS)OPS.push=true}catch(e){toast(t('pushNo'))}};
-const phGrid=j=>j.photos.length?`<div class="phs">${j.photos.map(p=>`<a href="/api/photo?p=${encodeURIComponent(p.p)}" target="_blank" rel="noopener"><img src="/api/photo?p=${encodeURIComponent(p.p)}" alt="" loading="lazy"><span>${p.k==='after'?t('iAfter'):t('iBefore')}</span></a>`).join('')}</div>`:'';
+const phGrid=j=>j.photos.length?`<div class="phs">${j.photos.map(p=>`<a href="/api/photo?p=${encodeURIComponent(p.p)}" target="_blank" rel="noopener"><img src="/api/photo?p=${encodeURIComponent(p.p)}" alt="" loading="lazy"><span>${p.k==='after'?t('iAfter'):p.k==='sign'?t('sgn'):t('iBefore')}</span></a>`).join('')}</div>`:'';
 const evList=j=>j.ev.length?`<div class="tl">${j.ev.map(e=>`<div class="d"><i></i><span><b>${t('ev'+e.t)}</b> · <span class="num">${tHM(e.at)}</span> · ${esc(tName(e.by))}${e.text?`<br><span class="sample">${esc(e.text)}</span>`:''}${e.lat?` · <a href="https://www.google.com/maps/search/?api=1&query=${e.lat},${e.lng}" target="_blank" rel="noopener">${t('map')}</a>`:''}</span></div>`).join('')}</div>`:'';
 
 /* ---- admin view ---- */
@@ -1181,9 +1181,10 @@ document.addEventListener('click',e=>{if(app.hidden)return;
 const tapp=document.getElementById('tapp');
 function drawTech(){const m=document.getElementById('tmain');
  if(!OPS){m.innerHTML=`<p class="sample">${OPSERR?t('liveOnly'):t('loading')}</p>`;return}
- const J=OPS.jobs.filter(j=>j.date===OPS.day).sort((a,b)=>a.time<b.time?-1:1),S=['pending','arrived','working','done'];
+ const J=ordJ(OPS.jobs.filter(j=>j.date===OPS.day).sort((a,b)=>a.time<b.time?-1:1)),S=['pending','arrived','working','done'];
  m.innerHTML=`<p class="hi" style="margin:4px 0">${t('tHi')} ${esc(N(ME.n).split(' ')[0])}</p><p class="sample" style="margin:0 0 14px">${t('tToday')} · ${fmt(today)} · <b>${J.filter(j=>j.status==='done').length}/${J.length}</b></p>
  ${OPS.push?'':`<button class="btn gh" style="width:100%;margin-bottom:14px" id="tPush2">🔔 ${t('pushOn')}</button>`}
+ ${routeBar(J)}
  ${J.map(j=>{const k=S.indexOf(j.status);return `<div class="tj ${j.status==='done'?'done':''}" data-tj="${esc(j.id)}">
   <div class="row"><b class="num" style="font-size:18px">${esc(j.time)}</b>${kB(j.kind)}${jB(j.status)}</div>
   <h3>${esc(N(j.c))}</h3><div class="row">${j.elev.map(x=>`<span class="bd n num">${esc(x)}</span>`).join('')}</div>
@@ -1210,16 +1211,17 @@ tapp.addEventListener('click',async e=>{
  const txt=card.querySelector('[data-nt]');
  if(a==='finish'&&!j.photos.some(p=>p.k==='after')){toast(t('iNeedAfter'));return}
  if(a==='note'&&!(txt&&txt.value.trim()))return;
+ if(a==='finish'&&!b.dataset.sg){signModal(j,()=>{b.dataset.sg=1;b.click()});return}
  b.disabled=true;
  try{if(a==='checkin'){const pos=await new Promise(ok=>{if(!navigator.geolocation)return ok(null);navigator.geolocation.getCurrentPosition(p=>ok(p.coords),()=>ok(null),{enableHighAccuracy:true,timeout:12000,maximumAge:30000})});
    await api({a:'checkin',id,lat:pos&&pos.latitude,lng:pos&&pos.longitude,acc:pos&&pos.accuracy});toast(pos?t('iArrOk'):t('iNoGps'))}
-  else{await api({a,id,text:txt?txt.value.trim():undefined});if(a==='finish')toast(t('iFinOk'));else toast(t('saved'))}
+  else{if(a==='finish'&&SIGN.img){try{await api({a:'photo',id,kind:'sign',data:SIGN.img})}catch(x){}}await api({a,id,text:txt?txt.value.trim():undefined,sn:a==='finish'?SIGN.n:undefined});if(a==='finish'){SIGN.n='';SIGN.img=null}if(a==='finish')toast(t('iFinOk'));else toast(t('saved'))}
   await loadOps(true)}catch(x){toast(t('chErr'));b.disabled=false}});
 
 
 /* ============ WEBSITE CONTENT (CMS) ============ */
 let CMS={},CW=null,CDIRTY=false,USERS=null;
-const OFF_DEF=[{id:'d1',badge:{ar:'مجاناً',en:'Free'},t:{ar:'فحص شامل لمصعدك',en:'Full elevator check-up'},p:{ar:'معاينة وتقرير حالة مجاني قبل توقيع أي عقد.',en:'A free survey and condition report before any contract.'},img:'img/hero.jpg',on:true},
+const OFF_DEF=[{id:'d1',badge:{ar:'مجاناً',en:'Free'},t:{ar:'فحص شامل لمصعدك',en:'Full elevator check-up'},p:{ar:'معاينة وتقرير حالة مجاني قبل توقيع أي عقد.',en:'A free survey and condition report before any contract.'},img:'/img/hero.jpg',on:true},
  {id:'d2',badge:{ar:'خصم 15%',en:'15% off'},t:{ar:'عقد سنوي لأكثر من 3 مصاعد',en:'Yearly contract for 3+ elevators'},p:{ar:'خصم على الباقة الشاملة للمجمعات والأبراج.',en:'Discount on the comprehensive package for compounds and towers.'},img:'https://images.unsplash.com/photo-1746702475459-89ff401cafd8?auto=format&fit=crop&w=900&q=70',on:true},
  {id:'d3',badge:{ar:'بالتقسيط',en:'Instalments'},t:{ar:'حدّث مصعدك القديم',en:'Modernise your old elevator'},p:{ar:'تحديث لوحة التحكم والأبواب والكابينة بدفعات مريحة.',en:'Upgrade the controller, doors and cabin in easy payments.'},img:'https://images.unsplash.com/photo-1794202219641-9051ff338493?auto=format&fit=crop&w=900&q=70',on:true}];
 const WHY=[['⏱','w1'],['🛡','w2'],['📷','w3'],['⚙','w4'],['📍','w5'],['📜','w6']];
@@ -1289,7 +1291,7 @@ function cmsView(){if(!CW)CW=JSON.parse(JSON.stringify(Object.keys(CMS).length?{
  if(F.cms==='o')return head+`<div class="bar2"><button class="btn gh" id="cAddO">+ ${t('cAddOffer')}</button></div><div class="offs">${CW.offers.map((o,k)=>`<button data-co="${k}" style="${o.img?`--bgi:url('${mediaUrl(o.img)}')`:''}${o.on===false?';opacity:.45':''}">${T2(o.badge)?`<span class="bd">${esc(T2(o.badge))}</span>`:''}<h3>${esc(T2(o.t))||'—'}</h3><p>${esc(T2(o.p))}</p></button>`).join('')||`<p class="sample">${t('cNoItems')}</p>`}</div>`;
  if(F.cms==='w')return head+`<div class="bar2"><label class="btn gh">📷 ${t('cAddWork')}<input type="file" accept="image/*" multiple id="cWkU" hidden></label></div><div class="wks">${CW.works.map((w,k)=>`<figure><img src="${mediaUrl(w.img)}" alt=""><figcaption><input class="f" data-cm="works.${k}.cap.ar" value="${esc(getP(CW,'works.'+k+'.cap.ar')||'')}" placeholder="${t('cCap')}"><button class="btn sm rd" data-cwd="${k}" style="margin-top:6px">${t('cDel')}</button></figcaption></figure>`).join('')||`<p class="sample">${t('cNoItems')}</p>`}</div>`;
  if(F.cms==='c')return head+`<div class="pnl" style="max-width:640px">${fld('contact.phone',t('phone'),{dir:'ltr'})}${fld('contact.wa',t('cWa'),{dir:'ltr'})}${fld('contact.email','Email',{dir:'ltr'})}</div>`;
- return head+`<div class="pnl" style="max-width:640px"><label class="rem"><input type="checkbox" id="cDemoC" ${CW.demo!==false?'checked':''}> ${t('cDemo')}</label></div>`}
+ return head+`<div class="pnl" style="max-width:640px"><label class="rem"><input type="checkbox" id="cDemoC" ${CW.demo!==false?'checked':''}> ${t('cDemo')}</label></div><div class="pnl" style="max-width:640px;margin-top:14px"><h3>${t('prSet')}</h3><div class="twocol" style="gap:0 12px">${['villa','res','com','hosp','pano','cargo'].map(k=>{if(getP(CW,'price.base.'+k)==null)setP(CW,'price.base.'+k,String(PR_DEF.base[k]));return `<div>${fld('price.base.'+k,t('pt_'+k)+' — '+t('prBase'),{dir:'ltr'})}</div>`}).join('')}<div>${(getP(CW,'price.stop')==null&&setP(CW,'price.stop',String(PR_DEF.stop)),fld('price.stop',t('prStop'),{dir:'ltr'}))}</div></div><p class="sample">${t('prNote')}</p></div>`}
 const upImg=async file=>{const data=await compress(file);const r=await fetch('/api/content',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify({a:'img',data})});const d=await r.json();if(!r.ok||!d.ok)throw 0;return d.p};
 const coModal=k=>{const o=k==null?{id:'o'+Date.now(),badge:{ar:'',en:''},t:{ar:'',en:''},p:{ar:'',en:''},img:'',on:true}:JSON.parse(JSON.stringify(CW.offers[k]));
  show(`<h3>${k==null?t('cAddOffer'):esc(T2(o.t))}</h3><div id="coImg">${o.img?`<img src="${mediaUrl(o.img)}" style="width:100%;border-radius:12px">`:''}</div><label class="btn gh" style="margin-top:8px">📷 ${t('cUp')}<input type="file" accept="image/*" id="coU" hidden></label>
@@ -1330,7 +1332,7 @@ const wtModal=id=>{const tk=OPS.tickets.find(x=>x.id===id);if(!tk)return;const j
  document.getElementById('wtA').onclick=async()=>{try{await api({a:'tkAssign',id,tech:document.getElementById('wtT').dataset.v,time:toEn(document.getElementById('wtH').value)});await loadOps(true);toast(t('saved'));wtModal(id)}catch(e){toast(t('chErr'))}};
  document.getElementById('wtC').onclick=async()=>{try{await api({a:'tkClose',id});await loadOps(true);hide();toast(t('saved'));drawAdmin()}catch(e){toast(t('chErr'))}}};
 const ldModal2=id=>{const l=OPS.leads.find(x=>x.id===id);if(!l)return;
- show(`<h3>${esc(l.name)}</h3>${kv([[t('phone'),`<a class="num" href="tel:${esc(l.phone)}">${esc(l.phone)}</a>`],[t('qSvc'),esc(l.svc)],[t('qType'),esc(l.btype)],[t('qN'),l.n],[t('qDate'),esc(l.date||'—')],[t('date'),esc(l.at.slice(0,10))+' '+tHM(l.at)]])}<label class="l" for="ldN">${t('notes')}</label><textarea class="f" id="ldN" rows="3">${esc(l.note||'')}</textarea>
+ show(`<h3>${esc(l.name)}</h3>${kv([[t('phone'),`<a class="num" href="tel:${esc(l.phone)}">${esc(l.phone)}</a>`],[t('qSvc'),esc(l.svc)],[t('qType'),esc(l.btype)],[t('qN'),l.n],[t('qDate'),esc(l.date||'—')],...(l.det?[[t('prDet'),esc(l.det)]]:[]),[t('date'),esc(l.at.slice(0,10))+' '+tHM(l.at)]])}<label class="l" for="ldN">${t('notes')}</label><textarea class="f" id="ldN" rows="3">${esc(l.note||'')}</textarea>
  <div class="ft">${[['contact',t('contact')],['won',t('ldWon')],['lost',t('ldLost')]].map(x=>`<button class="btn ${x[0]==='lost'?'gh':''}" data-ls="${x[0]}">${x[1]}</button>`).join('')}<a class="btn gh" href="tel:${esc(l.phone)}">${t('callC')}</a></div>`);
  mdlB.querySelectorAll('[data-ls]').forEach(b=>b.onclick=async()=>{try{await api({a:'leadSet',id,st:b.dataset.ls,note:document.getElementById('ldN').value});await loadOps(true);hide();toast(t('saved'));drawAdmin()}catch(e){toast(t('chErr'))}})};
 document.addEventListener('click',e=>{if(app.hidden)return;const w=e.target.closest('[data-wt]');if(w){wtModal(w.dataset.wt);return}const l=e.target.closest('[data-ld2]');if(l){ldModal2(l.dataset.ld2)}},true);
@@ -1373,7 +1375,7 @@ setInterval(()=>{if(ME&&document.visibilityState==='visible'&&(!tapp.hidden||!ap
 {const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
  /* intro doors */
  const intro=document.getElementById('intro');let seen=false;try{seen=sessionStorage.getItem('pe_intro')==='1'}catch(e){}
- const inStaff=/^\/(admin|login|tech)/.test(location.pathname);
+ const inStaff=/^\/(admin|login|tech|[pqr]\/)/.test(location.pathname);
  if(!RM&&!seen&&!inStaff){intro.hidden=false;document.body.style.overflow='hidden';const F=document.getElementById('inF');let n=1;
   const done=()=>{intro.classList.add('open');setTimeout(()=>{intro.classList.add('gone');document.body.style.overflow=''},1050);setTimeout(()=>intro.remove(),1500);try{sessionStorage.setItem('pe_intro','1')}catch(e){}};
   const iv=setInterval(()=>{n++;if(n>4){clearInterval(iv);F.textContent='● P';setTimeout(done,350);return}F.textContent='▲ '+n},260);
@@ -1405,6 +1407,372 @@ setInterval(()=>{if(ME&&document.visibilityState==='visible'&&(!tapp.hidden||!ap
  const _ds=drawSite;window.__wow=wow;
  setTimeout(wow,60);{const mo=new MutationObserver(()=>{clearTimeout(window.__wt);window.__wt=setTimeout(wow,80)});['svcL','offL','cabL','prtL','whyL','pkL','wkL'].forEach(id=>{const el=document.getElementById(id);if(el)mo.observe(el,{childList:true})})}
 }
+
+/* ============ PLATFORM v2 (11 Dec 2026): real business data, QR stickers, client portal, ratings,
+   visit report + signature, renewals, technician route, new-elevator price calculator, online payment ============ */
+Object.assign(D.ar,{renew:'التجديدات',bzReal:'بيانات الشركة الحقيقية',bzSync:'تم تحديث البيانات من جهاز آخر — أعد آخر تعديل لو ما ظهر',bzErr:'تعذّر الحفظ — تأكد من الاتصال',bzSaved:'محفوظ في النظام',
+ bzDemoT:'البيانات الحالية تجريبية للعرض',bzDemoP:'لما تجهز، امسحها وابدأ بعملاء وعقود ومصاعد الشركة الحقيقية. كل شي تضيفه يُحفظ في النظام مباشرة.',bzWipe:'ابدأ ببيانات الشركة',bzWipeQ:'سيتم حذف كل العملاء والمصاعد والفواتير والبلاغات التجريبية. متأكد؟',bzWiped:'تم — النظام جاهز لبيانات الشركة',bzYes:'نعم، امسح التجريبي',
+ newC:'عميل وعقد جديد',editC:'تعديل العميل',cNameAr:'اسم العميل / المبنى (عربي)',cNameEn:'الاسم بالإنجليزي',cPerson:'المسؤول',cPhone:'جوال المسؤول',cCnt:'عدد المصاعد',delC:'حذف العميل',delQ:'متأكد من الحذف؟',delOk:'تم الحذف',needName:'اكتب الاسم',
+ newE:'مصعد جديد',delE:'حذف المصعد',newP:'قطعة جديدة',editP:'تعديل القطعة',pNameAr:'اسم القطعة (عربي)',pNameEn:'الاسم بالإنجليزي',issueInv:'إصدار فواتير الشهر',issued:'تم إصدار {n} فاتورة',issuedNone:'فواتير هذا الشهر صادرة مسبقاً',
+ bank:'بيانات التحويل البنكي',bankN:'اسم البنك',iban:'رقم الآيبان',accN:'اسم الحساب',claimB:'العميل أبلغ بالتحويل',
+ portal:'بوابة العميل',portalL:'رابط بوابة العميل',portalP:'رابط خاص بالعميل يشوف منه عقده ومصاعده والزيارات بالصور والفواتير ويدفع ويقيّم. لا تنشره للعامة.',sendWa:'إرسال واتساب',copyL:'نسخ الرابط',noPh:'أضف جوال المسؤول للعميل أولاً',
+ qrS:'ملصقات QR',qrPrint:'طباعة الملصقات',qrOne:'طباعة الملصق',qrAll:'كل العملاء',qrScan:'عطل في المصعد؟',qrScan2:'امسح الكود وبلّغ خلال ثوانٍ',qrEm:'طوارئ',qrHint:'يمسحه الساكن بكاميرا الجوال فيفتح بلاغ العطل جاهز برقم المصعد واسم المبنى.',
+ rnT:'عقود تنتهي قريباً',rnC:'شهادات فحص تنتهي',rnDo:'تجديد سنة',rnDone:'تم التجديد',rnMsgC:'السلام عليكم {p}،\nنذكّركم أن عقد صيانة المصاعد لـ {b} ينتهي بتاريخ {d}.\nيسعدنا تجديده لضمان استمرار الصيانة والطوارئ بدون انقطاع.\nالمصاعد البلاتينية',rnMsgE:'السلام عليكم {p}،\nشهادة الفحص الدوري للمصعد {e} في {b} تنتهي بتاريخ {d}.\nنرتب لكم موعد الفحص؟\nالمصاعد البلاتينية',rnNone:'لا توجد تجديدات قريبة',rnSoon:'خلال 30 يوم',rnLate:'منتهية',
+ rate:'التقييم',rateL:'رابط التقييم',rateT:'قيّم زيارة الصيانة',rateP:'رأيك يساعدنا نخدمك أفضل',rateTxt:'ملاحظة (اختياري)',rateOk:'شكراً لك! تم استلام تقييمك',rateDone:'تم تقييم هذه الزيارة',rateMsg:'السلام عليكم،\nانتهت زيارة الصيانة لـ {b}. نتشرف بتقييمك للفني والخدمة:\n{l}\nالمصاعد البلاتينية',noRate:'لا يوجد تقييم بعد',avgR:'متوسط التقييم',
+ rep:'تقرير الزيارة',print:'طباعة / PDF',repSend:'إرسال التقرير',repMsg:'السلام عليكم،\nتقرير زيارة الصيانة لـ {b} بتاريخ {d} متاح في بوابتكم مع الصور:\n{l}\nالمصاعد البلاتينية',sgn:'التوقيع',sgnT:'توقيع مسؤول المبنى',sgnP:'اطلب من مسؤول المبنى يوقّع بإصبعه (اختياري)',sgnN:'اسم الموقّع',sgnClr:'مسح',sgnSkip:'إنهاء بدون توقيع',sgnSave:'حفظ التوقيع وإنهاء',signedBy:'وقّع',
+ rtNear:'رتّب حسب الأقرب',rtOpen:'افتح مسار اليوم',rtDone:'رتبت الزيارات حسب الأقرب لموقعك',rtNoGps:'فعّل الموقع لترتيب الزيارات',
+ prCta:'احسب سعر مصعدك',prT:'حاسبة سعر مصعد جديد',prP:'سعر تقريبي شامل التوريد والتركيب — السعر النهائي بعد المعاينة',prType:'نوع المصعد',prFl:'عدد الأدوار',prCap:'الحمولة',prFin:'التشطيب',prEst:'السعر التقريبي',prNote:'غير شامل ضريبة القيمة المضافة',prSend:'أرسل طلب عرض بهذا التقدير',prDet:'تفاصيل الحاسبة',prAtt:'مرفق: ',
+ pt_villa:'فيلا / منزلي',pt_res:'عمارة سكنية',pt_com:'تجاري / مكاتب',pt_hosp:'مستشفى (أسرّة)',pt_pano:'بانورامي زجاجي',pt_cargo:'بضائع',pc:'أشخاص',pf_std:'قياسي',pf_prem:'فاخر',pf_lux:'ملكي',
+ prSet:'أسعار حاسبة المصاعد الجديدة',prBase:'السعر الأساسي',prStop:'لكل دور إضافي',
+ pHi:'أهلاً وسهلاً',pCt:'عقدك',pEl:'مصاعدك',pVis:'الزيارات',pDue:'المستحق',pInv:'الفواتير',pPay:'ادفع الآن',pBank:'حوّل على الحساب التالي ثم اضغط «أبلغت بالتحويل»',pClaim:'أبلغت بالتحويل',pClaimOk:'وصل إشعارك للإدارة وبيتم التأكيد',pPaid:'تم السداد — شكراً لك',pNoPay:'الدفع الإلكتروني غير مفعّل بعد — تواصل معنا',pRep:'بلاغ عطل',pNone:'لا يوجد',pNF:'الرابط غير صحيح أو انتهى',pBack:'الموقع الرئيسي',pLeft:'متبقي',
+ qrNF:'كود المصعد غير معروف — اكتب البيانات يدوياً',qrOk:'تم تعبئة بيانات المصعد',online:'أونلاين',sgnShort:'وقّع أولاً'});
+Object.assign(D.en,{renew:'Renewals',bzReal:'Live company data',bzSync:'Data was updated from another device — redo your last change if missing',bzErr:'Could not save — check your connection',bzSaved:'Saved',
+ bzDemoT:'You are looking at demo data',bzDemoP:'When ready, clear it and start with the company\'s real clients, contracts and elevators. Everything you add is saved instantly.',bzWipe:'Start with company data',bzWipeQ:'All demo clients, elevators, invoices and tickets will be deleted. Are you sure?',bzWiped:'Done — ready for company data',bzYes:'Yes, clear demo',
+ newC:'New client & contract',editC:'Edit client',cNameAr:'Client / building name (Arabic)',cNameEn:'Name in English',cPerson:'Contact person',cPhone:'Contact mobile',cCnt:'Elevators',delC:'Delete client',delQ:'Delete for sure?',delOk:'Deleted',needName:'Enter the name',
+ newE:'New elevator',delE:'Delete elevator',newP:'New part',editP:'Edit part',pNameAr:'Part name (Arabic)',pNameEn:'Name in English',issueInv:'Issue this month\'s invoices',issued:'{n} invoices issued',issuedNone:'This month\'s invoices already issued',
+ bank:'Bank transfer details',bankN:'Bank',iban:'IBAN',accN:'Account name',claimB:'Client reported a transfer',
+ portal:'Client portal',portalL:'Client portal link',portalP:'A private link where the client sees the contract, elevators, visits with photos and invoices, pays and rates. Do not publish it.',sendWa:'Send on WhatsApp',copyL:'Copy link',noPh:'Add the contact mobile first',
+ qrS:'QR stickers',qrPrint:'Print stickers',qrOne:'Print sticker',qrAll:'All clients',qrScan:'Elevator problem?',qrScan2:'Scan to report in seconds',qrEm:'Emergency',qrHint:'Residents scan it with their phone camera and the fault report opens pre-filled with the elevator and building.',
+ rnT:'Contracts ending soon',rnC:'Inspection certificates expiring',rnDo:'Renew 1 year',rnDone:'Renewed',rnMsgC:'Hello {p},\nA reminder that the elevator maintenance contract for {b} ends on {d}.\nWe would be glad to renew it so maintenance and emergency cover continue.\nPlatinumlift',rnMsgE:'Hello {p},\nThe periodic inspection certificate of elevator {e} at {b} expires on {d}.\nShall we book the inspection?\nPlatinumlift',rnNone:'No renewals coming up',rnSoon:'Within 30 days',rnLate:'Expired',
+ rate:'Rating',rateL:'Rating link',rateT:'Rate the maintenance visit',rateP:'Your feedback helps us serve you better',rateTxt:'Comment (optional)',rateOk:'Thank you! Your rating was received',rateDone:'This visit is already rated',rateMsg:'Hello,\nThe maintenance visit for {b} is complete. Please rate the technician and service:\n{l}\nPlatinumlift',noRate:'No rating yet',avgR:'Average rating',
+ rep:'Visit report',print:'Print / PDF',repSend:'Send report',repMsg:'Hello,\nThe maintenance report for {b} on {d} is in your portal with photos:\n{l}\nPlatinumlift',sgn:'Signature',sgnT:'Building representative signature',sgnP:'Ask the building representative to sign with a finger (optional)',sgnN:'Signer name',sgnClr:'Clear',sgnSkip:'Finish without signature',sgnSave:'Save signature & finish',signedBy:'Signed by',
+ rtNear:'Sort by nearest',rtOpen:'Open today\'s route',rtDone:'Visits sorted by distance from you',rtNoGps:'Turn on location to sort visits',
+ prCta:'Price your elevator',prT:'New elevator price calculator',prP:'Approximate price incl. supply and installation — final price after a site survey',prType:'Elevator type',prFl:'Floors',prCap:'Capacity',prFin:'Finish',prEst:'Approximate price',prNote:'Excluding VAT',prSend:'Request a quote with this estimate',prDet:'Calculator details',prAtt:'Attached: ',
+ pt_villa:'Villa / home',pt_res:'Residential building',pt_com:'Commercial / offices',pt_hosp:'Hospital (beds)',pt_pano:'Panoramic glass',pt_cargo:'Freight',pc:'persons',pf_std:'Standard',pf_prem:'Premium',pf_lux:'Royal',
+ prSet:'New-elevator calculator prices',prBase:'Base price',prStop:'Per extra floor',
+ pHi:'Welcome',pCt:'Your contract',pEl:'Your elevators',pVis:'Visits',pDue:'Amount due',pInv:'Invoices',pPay:'Pay now',pBank:'Transfer to this account, then tap «I transferred»',pClaim:'I transferred',pClaimOk:'Management was notified and will confirm',pPaid:'Paid — thank you',pNoPay:'Online payment is not enabled yet — contact us',pRep:'Report a fault',pNone:'None',pNF:'This link is invalid or expired',pBack:'Main site',pLeft:'left',
+ qrNF:'Unknown elevator code — fill the details manually',qrOk:'Elevator details filled in',online:'Online',sgnShort:'Sign first'});
+D.ar.qr='كود QR للمصعد — يلصق داخل الكابينة';D.en.qr='Elevator QR — stick it inside the cabin';
+
+/* ---------- persistence ---------- */
+const isoD=d=>d instanceof Date?`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`:d;
+const toD=s=>{if(s instanceof Date)return s;const m=String(s||'').match(/^(\d{4})-(\d{2})-(\d{2})/);return m?new Date(+m[1],+m[2]-1,+m[3]):new Date(today)};
+const rid=n=>{const a='abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789',b=crypto.getRandomValues(new Uint8Array(n));return [...b].map(x=>a[x%a.length]).join('')};
+const BIZ={on:false,ver:0,demo:true,saving:false,last:'',bank:null,loading:false};
+const setArr=(a,b)=>{a.length=0;b.forEach(x=>a.push(x))};
+const bizDoc=()=>({v:1,demo:BIZ.demo,bank:BIZ.bank,fee:{...FEE},
+ clients:clients.map(c=>({...c,start:isoD(c.start),end:isoD(c.end)})),
+ elevators:elevators.map(e=>({...e,cert:isoD(e.cert)})),
+ tickets:tickets.map(x=>{if(!x.t0)x.t0=Date.now()-x.mins*6e4;const {mins,...r}=x;return r}),
+ visits:visits.map(v=>({...v,d:isoD(v.d)})),invoices:invoices.map(i=>({...i,m:isoD(i.m)})),
+ parts:parts.map(p=>({...p})),purchases:purchases.map(p=>({...p,d:isoD(p.d)})),techs:techs.map(x=>({...x})),sups:sups.map(x=>({...x}))});
+const monthVisits=()=>{const y=today.getFullYear(),m=today.getMonth(),keep=new Date(y,m-3,1);
+ setArr(visits,visits.filter(v=>v.d>=keep&&elevators.some(e=>e.id===v.e)));
+ visits.forEach(v=>{if(v.st==='pending'&&dd(v.d)<0)v.st='overdue'});
+ elevators.forEach(e=>{if(visits.some(v=>v.e===e.id&&v.d.getFullYear()===y&&v.d.getMonth()===m))return;let h=0;for(const c of e.id)h=(h*31+c.charCodeAt(0))%997;const d=new Date(y,m,1+h%27);visits.push({e:e.id,d,st:dd(d)<0?'overdue':'pending',tech:e.tech})})};
+const bizHyd=d=>{BIZ.demo=!!d.demo;BIZ.bank=d.bank||null;if(d.fee)Object.assign(FEE,d.fee);
+ setArr(clients,(d.clients||[]).map(c=>({...c,start:toD(c.start),end:toD(c.end)})));
+ setArr(elevators,(d.elevators||[]).map(e=>({...e,cert:toD(e.cert)})));
+ setArr(tickets,(d.tickets||[]).map(x=>({...x,mins:Math.max(0,Math.round((Date.now()-(x.t0||Date.now()))/6e4))})));
+ setArr(visits,(d.visits||[]).map(v=>({...v,d:toD(v.d)})));setArr(invoices,(d.invoices||[]).map(i=>({...i,m:toD(i.m)})));
+ setArr(parts,d.parts||[]);setArr(purchases,(d.purchases||[]).map(p=>({...p,d:toD(p.d)})));
+ if(d.techs&&d.techs.length)setArr(techs,d.techs);if(d.sups&&d.sups.length)setArr(sups,d.sups);
+ ino=Math.max(1000,...invoices.map(i=>+String(i.no).replace(/\D/g,'')||0))+1;monthVisits();syncStatus()};
+const ensureKeys=()=>{elevators.forEach(e=>{if(!e.qr)e.qr=rid(8)})};
+const bizFlush=async()=>{if(!BIZ.on||BIZ.saving)return;ensureKeys();const doc=bizDoc(),s=JSON.stringify(doc);if(s===BIZ.last)return;BIZ.saving=true;
+ try{const r=await fetch('/api/ops',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify({a:'bizSave',ver:BIZ.ver,doc})});const d=await r.json().catch(()=>({}));
+  if(r.status===409&&d.doc){BIZ.ver=d.ver;bizHyd(d.doc);BIZ.last=JSON.stringify(bizDoc());toast(t('bzSync'));if(mdl.hidden)drawAdmin()}
+  else if(r.ok&&d.ok){BIZ.ver=d.ver;BIZ.last=s}else toast(t('bzErr'))}catch(e){toast(t('bzErr'))}BIZ.saving=false};
+const bizLoad=async()=>{if(BIZ.loading)return;BIZ.loading=true;try{const r=await fetch('/api/ops?a=biz',{credentials:'same-origin'});if(!r.ok)throw 0;const d=await r.json();
+ if(d.doc){bizHyd(d.doc);BIZ.ver=d.ver;ensureKeys();BIZ.last=JSON.stringify(bizDoc())}else{BIZ.ver=d.ver||0;BIZ.demo=true;BIZ.last=''}
+ BIZ.on=true;if(!app.hidden&&mdl.hidden)drawAdmin()}catch(e){}BIZ.loading=false};
+const bizTick=d=>{if(!ME||ME.r==='tech')return;
+ (d.techs||[]).forEach(x=>{if(!techs.some(k=>k.u===x.u)){const k=techs.find(k=>k.ar===x.n.ar);if(k)k.u=x.u;else techs.push({id:techs.length,ar:x.n.ar,en:x.n.en,u:x.u,rating:'—'})}});
+ if(!BIZ.on)bizLoad();else if(d.bizVer>BIZ.ver&&!BIZ.saving&&JSON.stringify(bizDoc())===BIZ.last)bizLoad()};
+setInterval(()=>{if(BIZ.on&&ME&&!app.hidden)bizFlush()},1500);
+addEventListener('pagehide',()=>{if(BIZ.on)bizFlush()});
+
+/* ---------- small helpers ---------- */
+const waUrl=(ph,msg)=>{const d=toEn(ph||'').replace(/\D/g,'').replace(/^0/,'966');return `https://wa.me/${d}?text=${encodeURIComponent(msg)}`};
+const fill=(s,o)=>s.replace(/\{(\w)\}/g,(_,k)=>o[k]??'');
+const nextE=()=>'E-'+String(Math.max(0,...elevators.map(e=>+e.id.replace(/\D/g,'')||0))+1).padStart(3,'0');
+const cPh=c=>c&&c.ph?c.ph:'';
+const copyTxt=async s=>{try{await navigator.clipboard.writeText(s);toast(t('copied'))}catch(e){prompt('',s)}};
+const confirmM=(q,yes,fn)=>{show(`<h3>${q}</h3><div class="ft"><button class="btn rd" id="cfY">${yes||t('delC')}</button><button class="btn gh" id="cfN">${t('cancel')}</button></div>`);document.getElementById('cfY').onclick=()=>{hide();fn()};document.getElementById('cfN').onclick=hide};
+L.ctypes=['full','semi','basic'].map(v=>({v,ar:D.ar['c_'+v],en:D.en['c_'+v]}));
+const phone0=s=>{const d=toEn(s||'').replace(/\D/g,'').replace(/^966/,'0');return /^05\d{8}$/.test(d)?d:''};
+
+/* ---------- real QR (qrcode-generator, MIT) ---------- */
+let qrP=null;const qrLib=()=>window.qrcode?Promise.resolve():qrP||(qrP=new Promise((ok,no)=>{const s=document.createElement('script');s.src='/qr.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)}));
+const qrSVG=(txt,px=140)=>{const q=qrcode(0,'M');q.addData(txt);q.make();const n=q.getModuleCount();let p='';for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))p+=`M${c} ${r}h1v1h-1z`;return `<svg viewBox="-3 -3 ${n+6} ${n+6}" width="${px}" height="${px}" shape-rendering="crispEdges" style="background:#fff;border-radius:8px;display:block"><path d="${p}" fill="#000"/></svg>`};
+const fillQR=async root=>{try{await qrLib();(root||document).querySelectorAll('[data-qrt]').forEach(el=>{el.innerHTML=qrSVG(el.dataset.qrt,+el.dataset.qpx||140)})}catch(e){}};
+const qrUrl=e=>location.origin+'/q/'+e.qr;
+
+/* ---------- print (report / stickers) ---------- */
+{const st=document.createElement('style');st.textContent=`#prt{display:none}
+@media print{body.prt>*{display:none!important}body.prt>#prt{display:block!important}body.prt{background:#fff!important;color:#111!important}@page{margin:12mm}}
+#prt,.rpt{font-family:inherit;color:#111;background:#fff}
+.rpt{border-radius:14px;padding:18px;border:1px solid #e5e7eb}.rpt h2{margin:0 0 4px;font-size:20px}.rpt .hd{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:2px solid #c89a32;padding-bottom:10px;margin-bottom:12px}
+.rpt .hd img{height:42px}.rpt dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:10px 0}.rpt dt{color:#666}.rpt dd{margin:0;font-weight:600}
+.rpt .rph{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:8px 0}.rpt .rph figure{margin:0}.rpt .rph img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;border:1px solid #ddd}.rpt .rph figcaption{font-size:12px;color:#555;text-align:center}
+.rpt .tl2{list-style:none;padding:0;margin:8px 0}.rpt .tl2 li{padding:6px 0;border-bottom:1px dashed #ddd;font-size:14px}.rpt .sg img{max-width:240px;border:1px solid #ddd;border-radius:8px;background:#fff}
+.rpt h3{font-size:15px;margin:14px 0 4px;color:#7a5a12}
+.stk{display:grid;grid-template-columns:repeat(2,1fr);gap:10mm}.stk>div{break-inside:avoid;border:2px solid #111;border-radius:16px;padding:14px;text-align:center;display:grid;gap:6px;justify-items:center;background:#fff;color:#111}
+.stk img.lg{height:34px}.stk b.t{font-size:20px}.stk .id{font:800 22px Inter,sans-serif;letter-spacing:1px;background:#111;color:#e7c27a;border-radius:8px;padding:2px 12px}.stk small{font-size:12px;color:#333}
+.stars{display:flex;gap:6px;justify-content:center;margin:12px 0;direction:ltr}.stars button{all:unset;cursor:pointer;font-size:40px;line-height:1;color:#cfd5dc;transition:transform .15s}.stars button.on{color:#e7b43a;transform:scale(1.08)}
+.sgc{width:100%;height:180px;border:2px dashed var(--ln);border-radius:12px;background:#fff;touch-action:none;display:block}
+.rtb{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}.rtb .btn{width:100%}
+.prRes{margin:16px 0;padding:14px;border-radius:14px;background:linear-gradient(135deg,#16191d,#2b3037);color:#f2f3f4;display:grid;gap:4px;text-align:center}.prRes b{font-size:24px;color:#e7c27a}.prRes small{color:#aab2ba}
+#price .chips button,#prTy button{white-space:nowrap}
+.bzb{display:flex;gap:12px;align-items:center;flex-wrap:wrap;border-color:#c89a3266!important;background:linear-gradient(135deg,var(--pn),#c89a3214)!important;margin-bottom:14px}.bzb div{flex:1;min-width:220px}.bzb p{margin:4px 0 0}
+#portal{position:fixed;inset:0;z-index:50;overflow:auto;background:var(--bg);color:var(--tx)}
+#portal .pt{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;padding:10px 16px;background:#0b0d10f2;backdrop-filter:blur(10px);border-bottom:1px solid #c89a3244}
+#portal .pt img{height:34px}#portal .pt .sp{flex:1}#portal .pt .ib{color:#e7d3a3;border-color:#ffffff22}
+#portal .pw{max-width:980px;margin:0 auto;padding:18px 16px 90px;display:grid;gap:16px}
+#portal .ph1{padding:22px;border-radius:20px;color:#f2f3f4;background:linear-gradient(160deg,rgba(11,13,16,.7),rgba(11,13,16,.92) 60%,rgba(120,88,24,.85)),url(/img/hero.jpg) center/cover}
+#portal .ph1 h2{margin:4px 0 0;font-size:24px}#portal .ph1 p{margin:4px 0 0;color:#cfd5dc}
+#portal .kp{grid-template-columns:repeat(2,minmax(0,1fr))!important}#portal .kp button b{font-size:22px}#portal .pt .ib{background:#ffffff12!important;color:#e7d3a3!important;border:1px solid #ffffff26!important;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:700}
+.brk{word-break:break-all}
+@media(max-width:760px){.stk{grid-template-columns:1fr}.rtb{grid-template-columns:1fr}}`;document.head.appendChild(st);
+ const p=document.createElement('div');p.id='prt';document.body.appendChild(p)}
+const doPrint=async html=>{const p=document.getElementById('prt');p.innerHTML=html;await fillQR(p);await Promise.all([...p.querySelectorAll('img')].map(i=>i.complete?0:new Promise(ok=>{i.onload=i.onerror=ok})));document.body.classList.add('prt');setTimeout(()=>{print();setTimeout(()=>document.body.classList.remove('prt'),400)},60)};
+
+/* ---------- visit report ---------- */
+const EVN={checkin:{ar:'الوصول للموقع',en:'Arrived on site'},start:{ar:'بدء العمل',en:'Work started'},note:{ar:'ملاحظة',en:'Note'},finish:{ar:'انتهاء الزيارة',en:'Visit finished'}};
+const repHTML=(j,src,techName)=>{const ph=j.photos.filter(p=>p.k!=='sign'),sg=j.photos.filter(p=>p.k==='sign').slice(-1)[0],fin=j.ev.filter(e=>e.t==='finish').slice(-1)[0];
+ const d=j.date.split('-').reverse().join('/');
+ return `<div class="rpt"><div class="hd"><div><h2>${t('rep')}</h2><span>${esc(N(j.c))}</span></div><img src="/img/logo-dark.png" alt="Platinumlift"></div>
+ <dl><dt>${t('date')}</dt><dd class="num">${d} · ${esc(j.time||'')}</dd><dt>${t('kind')}</dt><dd>${j.kind==='fault'?t('kFault'):t('kPm')}</dd><dt>${t('elevs')}</dt><dd class="num">${(j.elev||[]).map(esc).join(' · ')||'—'}</dd><dt>${t('tech')}</dt><dd>${esc(techName||'')}</dd><dt>${t('status')}</dt><dd>${{pending:t('jPend'),arrived:t('jArr'),working:t('jWork'),done:t('jDone')}[j.status]||''}</dd>${j.rating?`<dt>${t('rate')}</dt><dd>${'⭐'.repeat(j.rating.s)}${j.rating.text?' — '+esc(j.rating.text):''}</dd>`:''}</dl>
+ <h3>${lang==='ar'?'سير الزيارة':'Visit log'}</h3><ul class="tl2">${j.ev.map(e=>`<li><b>${N(EVN[e.t])||e.t}</b> · <span class="num">${tHM(e.at)}</span>${e.text?`<br>${esc(e.text)}`:''}</li>`).join('')||`<li>${t('none')}</li>`}</ul>
+ ${ph.length?`<h3>${t('photos')}</h3><div class="rph">${ph.map(p=>`<figure><img src="${src(p.p)}" alt=""><figcaption>${p.k==='after'?t('iAfter'):t('iBefore')}</figcaption></figure>`).join('')}</div>`:''}
+ ${sg||fin&&fin.sn?`<h3>${t('sgn')}</h3><div class="sg">${sg?`<img src="${src(sg.p)}" alt="">`:''}${fin&&fin.sn?`<p>${t('signedBy')}: <b>${esc(fin.sn)}</b></p>`:''}</div>`:''}
+ <p style="font-size:12px;color:#777;margin-top:14px">Platinumlift — ${t('brand')} · ${esc(j.id)}</p></div>`};
+const repModal=(j,src,techName,extra)=>{show(`<div id="repBox">${repHTML(j,src,techName)}</div><div class="ft"><button class="btn" id="rpP">🖨 ${t('print')}</button>${extra||''}</div>`);document.getElementById('rpP').onclick=()=>doPrint(repHTML(j,src,techName))};
+const aSrc=p=>'/api/photo?p='+encodeURIComponent(p);
+
+/* admin job modal: report, rating link, send report */
+const clientByJob=j=>clients.find(c=>c.ar===(j.c&&j.c.ar))||clients.find(c=>elevators.some(e=>e.c===c.id&&(j.elev||[]).includes(e.id)));
+const ojModalOld=ojModal;
+const ojModal2=id=>{ojModalOld(id);const j=OPS&&OPS.jobs.find(x=>x.id===id);if(!j)return;const ft=mdlB.querySelector('.ft');if(!ft)return;
+ const c=clientByJob(j),ph=(j.client&&j.client.phone)||cPh(c);
+ const rr=OPS.ratings&&OPS.ratings.find(r=>r.job===j.id);
+ ft.insertAdjacentHTML('beforebegin',`${j.status==='done'?`<div class="pnl" style="margin-top:12px"><b>⭐ ${t('rate')}:</b> ${j.rating||rr?'⭐'.repeat((j.rating||rr).s)+((j.rating||rr).text?' — '+esc((j.rating||rr).text):''):`<span class="sample">${t('noRate')}</span>`}</div>`:''}`);
+ ft.insertAdjacentHTML('afterbegin',`<button class="btn sm" id="ojR">📄 ${t('rep')}</button>${j.status==='done'&&j.rt?`<button class="btn sm gh" id="ojRt">⭐ ${t('rateL')}</button>`:''}${c&&c.tok?`<button class="btn sm gh" id="ojSd">📤 ${t('repSend')}</button>`:''}`);
+ document.getElementById('ojR').onclick=()=>repModal(j,aSrc,tName(j.tech));
+ const rt=document.getElementById('ojRt');if(rt)rt.onclick=()=>{const l=location.origin+'/r/'+j.rt,msg=fill(t('rateMsg'),{b:N(j.c),l});show(`<h3>${t('rateL')}</h3><textarea class="f" rows="5" id="rtM">${esc(msg)}</textarea><div class="ft">${ph?`<a class="btn" target="_blank" rel="noopener" href="${waUrl(ph,msg)}">${t('sendWa')}</a>`:''}<button class="btn gh" id="rtC">${t('copy')}</button></div>`);document.getElementById('rtC').onclick=()=>copyTxt(document.getElementById('rtM').value)};
+ const sd=document.getElementById('ojSd');if(sd)sd.onclick=()=>{const l=location.origin+'/p/'+c.tok,msg=fill(t('repMsg'),{b:N(c),d:j.date.split('-').reverse().join('/'),l});if(!ph){toast(t('noPh'));return}open(waUrl(ph,msg),'_blank','noopener')}};
+
+/* ---------- admin: clients ---------- */
+const C2=id=>clients.find(c=>c.id===id);
+const ctModal=id=>{const isNew=id==null,c=isNew?{ar:'',en:'',bt:'res',ct:'semi',n:1,start:today,end:addD(365),cp:'',ph:''}:C2(id);
+ show(`<h3>${isNew?t('newC'):t('editC')}</h3>
+ <label class="l" for="kA">${t('cNameAr')}</label><input class="f" id="kA" value="${esc(c.ar)}">
+ <label class="l" for="kE">${t('cNameEn')}</label><input class="f" id="kE" dir="ltr" value="${esc(c.en)}">
+ <div class="twocol" style="gap:0 12px"><div><label class="l">${t('type')}</label><div class="cb" data-list="bType" data-id="kB"><button type="button" class="cbb" data-v="${esc(c.bt)}"></button></div></div>
+ <div><label class="l">${t('ctype')}</label><div class="cb" data-list="ctypes" data-id="kT"><button type="button" class="cbb" data-v="${esc(c.ct)}"></button></div></div>
+ <div><label class="l" for="kS">${t('start')}</label><input class="f" id="kS" placeholder="DD / MM / YYYY" inputmode="numeric" value="${fmt(c.start)}"></div>
+ <div><label class="l" for="kD">${t('end')}</label><input class="f" id="kD" placeholder="DD / MM / YYYY" inputmode="numeric" value="${fmt(c.end)}"></div>
+ <div><label class="l" for="kP">${t('cPerson')}</label><input class="f" id="kP" value="${esc(c.cp||'')}"></div>
+ <div><label class="l" for="kM">${t('cPhone')}</label><input class="f" id="kM" inputmode="tel" placeholder="05XXXXXXXX" value="${esc(c.ph||'')}"></div>
+ ${isNew?`<div><label class="l" for="kN">${t('cCnt')}</label><input class="f" id="kN" type="number" min="0" max="99" value="1" inputmode="numeric"></div>`:''}</div>
+ <div class="ft"><button class="btn" id="kSv">${t('save')}</button>${isNew?'':`<button class="btn rd" id="kDl">${t('delC')}</button>`}</div>`);
+ document.getElementById('kSv').onclick=()=>{const v=i=>document.getElementById(i).value.trim(),s=parseD(v('kS')),e=parseD(v('kD'));
+  if(v('kA').length<2){toast(t('needName'));return}if(!s||!e){toast(t('badDate'));return}const m=v('kM');if(m&&!phone0(m)){toast(t('ePhone'));return}
+  const o={ar:v('kA'),en:v('kE')||v('kA'),bt:document.getElementById('kB').dataset.v,ct:document.getElementById('kT').dataset.v,start:s,end:e,cp:v('kP'),ph:phone0(m)};
+  if(isNew){const nid=Math.max(-1,...clients.map(x=>x.id))+1,n=Math.max(0,Math.min(99,+toEn(v('kN'))||0));clients.push({id:nid,...o,n});
+   for(let k=0;k<n;k++)elevators.push({id:nextE(),c:nid,brand:'Otis',floors:o.bt==='res'?6:4,cert:addD(365),tech:0,st:'ok',qr:rid(8)});monthVisits()}
+  else Object.assign(c,o);
+  syncStatus();hide();toast(t('saved'));drawAdmin()};
+ const dl=document.getElementById('kDl');if(dl)dl.onclick=()=>confirmM(t('delQ')+' — '+esc(N(c)),t('delC'),()=>{const ids=elevators.filter(e=>e.c===c.id).map(e=>e.id);setArr(elevators,elevators.filter(e=>e.c!==c.id));setArr(visits,visits.filter(v=>!ids.includes(v.e)));setArr(tickets,tickets.filter(x=>!ids.includes(x.e)));setArr(clients,clients.filter(x=>x.id!==c.id));toast(t('delOk'));drawAdmin()})};
+const clModal=id=>{const c=C2(id);if(!c)return;c.n=elevators.filter(e=>e.c===id).length;
+ show(`<h3>${esc(N(c))} <button class="ed" id="clEd" aria-label="edit" style="vertical-align:middle">${pen}</button></h3>${dayB(c.end)}${kv([[t('ctype'),t('c_'+c.ct)],[t('elev'),c.n],[t('monthly'),sar(FEE[c.ct]*c.n)+' + '+t('vat')],[t('start'),fmt(c.start)],[t('end'),fmt(c.end)],[t('type'),N(L.bType.find(b=>b.v===c.bt))||'—'],[t('cPerson'),esc(c.cp||'—')],[t('cPhone'),c.ph?`<a class="num" href="tel:${esc(c.ph)}">${esc(c.ph)}</a>`:'—']])}
+ <div class="ft" style="flex-wrap:wrap"><button class="btn sm" id="clPt">🔗 ${t('portal')}</button><button class="btn sm gh" id="clQr">🏷 ${t('qrS')}</button><button class="btn sm gh" id="clNe">+ ${t('newE')}</button>${c.ph?`<a class="btn sm gh" target="_blank" rel="noopener" href="${waUrl(c.ph,'')}">${t('sendWa')}</a>`:''}</div>
+ <h3 style="font-size:17px">${t('elev')}</h3>${elevators.filter(e=>e.c===id).map(e=>`<button class="it" data-el="${e.id}"><span><b>${e.id}</b> · ${esc(e.brand)}</span>${eB(e.st)}</button>`).join('')||`<span class="sample">${t('none')}</span>`}
+ <h3 style="font-size:17px">${t('invoices')}</h3>${invoices.filter(i=>i.c===id).slice(-6).reverse().map(i=>`<button class="it" data-iv="${i.no}"><span><b>${i.no}</b> · ${MN[lang][i.m.getMonth()]} ${i.m.getFullYear()}</span>${i.st==='paid'?`<span class="bd g">${t('paid')}</span>`:`<span class="bd a">${t('unpaid')}</span>`}</button>`).join('')||`<span class="sample">${t('none')}</span>`}`);
+ document.getElementById('clEd').onclick=()=>ctModal(id);document.getElementById('clPt').onclick=()=>portalLinkModal(c);document.getElementById('clQr').onclick=()=>stickers(elevators.filter(e=>e.c===id));document.getElementById('clNe').onclick=()=>elNewModal(id)};
+const portalLinkModal=async c=>{if(!c.tok){c.tok=rid(22);await bizFlush()}const l=location.origin+'/p/'+c.tok,msg=`${lang==='ar'?'السلام عليكم':'Hello'} ${c.cp||''}\n${lang==='ar'?'هذا رابط بوابتكم في المصاعد البلاتينية — العقد والمصاعد وتقارير الزيارات بالصور والفواتير والدفع':'Your Platinumlift portal — contract, elevators, visit reports with photos, invoices and payment'}:\n${l}`;
+ show(`<h3>🔗 ${t('portalL')}</h3><p class="sample">${t('portalP')}</p><input class="f" dir="ltr" readonly value="${esc(l)}" id="plL"><div class="ft">${c.ph?`<a class="btn" target="_blank" rel="noopener" href="${waUrl(c.ph,msg)}">${t('sendWa')}</a>`:''}<button class="btn gh" id="plC">${t('copyL')}</button><a class="btn gh" href="${esc(l)}" target="_blank" rel="noopener">↗</a></div>`);
+ document.getElementById('plC').onclick=()=>copyTxt(l)};
+
+/* ---------- admin: elevators ---------- */
+const elNewModal=cid=>{L.cls=clients.map(c=>({v:String(c.id),ar:c.ar,en:c.en}));techCombo();if(!clients.length){toast(t('newC'));ctModal(null);return}
+ show(`<h3>${t('newE')} · <span class="num">${nextE()}</span></h3><label class="l">${t('client')}</label><div class="cb" data-list="cls" data-id="nlC"><button type="button" class="cbb" data-v="${cid??clients[0].id}"></button></div>
+ <label class="l">${t('brandC')}</label><div class="cb" data-list="brands" data-id="nlB"><button type="button" class="cbb"></button></div>
+ <div class="twocol" style="gap:0 12px"><div><label class="l" for="nlF">${t('floors')}</label><input class="f" id="nlF" type="number" min="2" value="5" inputmode="numeric"></div><div><label class="l" for="nlD">${t('cert')}</label><input class="f" id="nlD" placeholder="DD / MM / YYYY" inputmode="numeric" value="${fmt(addD(365))}"></div></div>
+ <label class="l">${t('tech')}</label><div class="cb" data-list="techs" data-id="nlT"><button type="button" class="cbb"></button></div>
+ <div class="ft"><button class="btn" id="nlS">${t('save')}</button></div>`);
+ document.getElementById('nlS').onclick=()=>{const d=parseD(document.getElementById('nlD').value);if(!d){toast(t('badDate'));return}const c=+document.getElementById('nlC').dataset.v,bv=document.getElementById('nlB').dataset.v;
+  const e={id:nextE(),c,brand:N(L.brands.find(i=>i.v===bv))||bv||'Otis',floors:+toEn(document.getElementById('nlF').value)||2,cert:d,tech:+document.getElementById('nlT').dataset.v||0,st:'ok',qr:rid(8)};
+  elevators.push(e);const cl=C2(c);if(cl)cl.n=elevators.filter(x=>x.c===c).length;monthVisits();syncStatus();hide();toast(e.id+' · '+t('saved'));drawAdmin()}};
+const elModalOld=elModal;
+const elModal2=id=>{const e=E(id);if(!e)return;elModalOld(id);ensureKeys();
+ const old=[...mdlB.querySelectorAll('svg')].find(s=>s.getAttribute('viewBox')==='-1 -1 23 23');
+ if(old){const box=old.parentElement;box.innerHTML=`<div data-qrt="${esc(qrUrl(e))}" data-qpx="130"></div><span class="sample">${t('qr')}<br><span dir="ltr" class="num" style="font-size:12px">${esc(qrUrl(e).replace(/^https?:\/\//,''))}</span><br><button class="btn sm gh" id="elSt" style="margin-top:8px">🏷 ${t('qrOne')}</button> <button class="btn sm rd" id="elDl" style="margin-top:8px">${t('delE')}</button></span>`;fillQR(box);
+  document.getElementById('elSt').onclick=()=>stickers([e]);
+  document.getElementById('elDl').onclick=()=>confirmM(t('delQ')+' — '+e.id,t('delE'),()=>{setArr(elevators,elevators.filter(x=>x.id!==e.id));setArr(visits,visits.filter(v=>v.e!==e.id));setArr(tickets,tickets.filter(x=>x.e!==e.id));const cl=C2(e.c);if(cl)cl.n=elevators.filter(x=>x.c===cl.id).length;toast(t('delOk'));drawAdmin()})}};
+
+/* ---------- QR stickers ---------- */
+const stickers=list=>{ensureKeys();if(!list.length){toast(t('none'));return}const ph=(CMS.contact&&CMS.contact.phone)||document.getElementById('fPhone').textContent;
+ const html=`<div class="stk">${list.map(e=>{const c=C2(e.c)||{};return `<div><img class="lg" src="/img/logo-dark.png" alt=""><b class="t">${t('qrScan')}</b><small>${t('qrScan2')}</small><div data-qrt="${esc(qrUrl(e))}" data-qpx="190"></div><span class="id">${esc(e.id)}</span><small>${esc(N(c))}</small><small>${t('qrEm')}: <b class="num" dir="ltr">${esc(ph)}</b></small></div>`}).join('')}</div>`;
+ show(`<h3>🏷 ${t('qrS')} · ${list.length}</h3><p class="sample">${t('qrHint')}</p><div style="max-height:52vh;overflow:auto;background:#fff;border-radius:12px;padding:10px" id="stkP">${html}</div><div class="ft"><button class="btn" id="stkGo">🖨 ${t('qrPrint')}</button></div>`);
+ fillQR(document.getElementById('stkP'));document.getElementById('stkGo').onclick=()=>doPrint(html)};
+const stickersPick=()=>{L.cls2=[{v:'all',ar:D.ar.qrAll,en:D.en.qrAll}].concat(clients.map(c=>({v:String(c.id),ar:c.ar,en:c.en})));
+ show(`<h3>🏷 ${t('qrS')}</h3><p class="sample">${t('qrHint')}</p><label class="l">${t('client')}</label><div class="cb" data-list="cls2" data-id="skC"><button type="button" class="cbb" data-v="all"></button></div><div class="ft"><button class="btn" id="skGo">${t('qrPrint')}</button></div>`);
+ document.getElementById('skGo').onclick=()=>{const v=document.getElementById('skC').dataset.v;stickers(v==='all'?elevators:elevators.filter(e=>e.c===+v))}};
+
+/* ---------- admin: stock parts ---------- */
+const ptModal2=k=>{const isNew=k==null,p=isNew?{ar:'',en:'',sku:'',q:0,mn:2,cost:0,pr:0}:parts[k];
+ show(`<h3>${isNew?t('newP'):t('editP')}</h3><label class="l" for="pA">${t('pNameAr')}</label><input class="f" id="pA" value="${esc(p.ar)}"><label class="l" for="pE">${t('pNameEn')}</label><input class="f" id="pE" dir="ltr" value="${esc(p.en)}">
+ <div class="twocol" style="gap:0 12px"><div><label class="l" for="pK">SKU</label><input class="f" id="pK" dir="ltr" value="${esc(p.sku)}"></div><div><label class="l" for="pQ">${t('qty')}</label><input class="f" id="pQ" type="number" inputmode="numeric" value="${p.q}"></div>
+ <div><label class="l" for="pM">${t('min')}</label><input class="f" id="pM" type="number" inputmode="numeric" value="${p.mn}"></div><div><label class="l" for="pC">${t('cost')}</label><input class="f" id="pC" type="number" inputmode="decimal" value="${p.cost}"></div>
+ <div><label class="l" for="pP">${t('price')}</label><input class="f" id="pP" type="number" inputmode="decimal" value="${p.pr}"></div></div>
+ <div class="ft"><button class="btn" id="pS">${t('save')}</button>${isNew?'':`<button class="btn rd" id="pD">${t('cDel')}</button>`}</div>`);
+ document.getElementById('pS').onclick=()=>{const v=i=>document.getElementById(i).value.trim(),nm=i=>Math.max(0,+toEn(v(i))||0);if(v('pA').length<2){toast(t('needName'));return}
+  const o={ar:v('pA'),en:v('pE')||v('pA'),sku:v('pK')||('P-'+String(parts.length+1).padStart(3,'0')),q:nm('pQ'),mn:nm('pM'),cost:nm('pC'),pr:nm('pP')};if(isNew)parts.push(o);else Object.assign(p,o);hide();toast(t('saved'));drawAdmin()};
+ const d=document.getElementById('pD');if(d)d.onclick=()=>confirmM(t('delQ'),t('cDel'),()=>{parts.splice(k,1);drawAdmin()})};
+
+/* ---------- invoices: issue month, bank, real ZATCA QR ---------- */
+const issueMonth=()=>{const m=new Date(today.getFullYear(),today.getMonth(),1);let n=0;
+ clients.forEach(c=>{c.n=elevators.filter(e=>e.c===c.id).length;if(!c.n||c.end<m||c.start>addD(0))return;if(invoices.some(i=>i.c===c.id&&i.m.getTime()===m.getTime()))return;invoices.push({no:'INV-'+(ino++),c:c.id,m,a:FEE[c.ct]*c.n,st:'unpaid'});n++});
+ toast(n?fill(t('issued'),{n}):t('issuedNone'));F.inv='unpaid';drawAdmin()};
+const bankModal=()=>{const b=BIZ.bank||{};show(`<h3>🏦 ${t('bank')}</h3><label class="l" for="bkN">${t('bankN')}</label><input class="f" id="bkN" value="${esc(b.n||'')}"><label class="l" for="bkA">${t('accN')}</label><input class="f" id="bkA" value="${esc(b.a||'')}"><label class="l" for="bkI">${t('iban')}</label><input class="f" id="bkI" dir="ltr" placeholder="SA00 0000 0000 0000 0000 0000" value="${esc(b.i||'')}"><div class="ft"><button class="btn" id="bkS">${t('save')}</button></div>`);
+ document.getElementById('bkS').onclick=()=>{const v=i=>document.getElementById(i).value.trim();BIZ.bank={n:v('bkN'),a:v('bkA'),i:toEn(v('bkI')).toUpperCase()};hide();toast(t('saved'))}};
+const ivModalOld=ivModal;
+const ivModal2=no=>{ivModalOld(no);const i=invoices.find(x=>x.no===no);if(!i)return;
+ const old=[...mdlB.querySelectorAll('svg')].find(s=>s.getAttribute('viewBox')==='-1 -1 23 23');
+ const T=tlv([t('brand'),'300000000000003',`${i.m.getFullYear()}-${String(i.m.getMonth()+1).padStart(2,'0')}-01T09:00:00Z`,(i.a*1.15).toFixed(2),(i.a*.15).toFixed(2)]);
+ if(old){const box=old.parentElement;box.innerHTML=`<div data-qrt="${esc(T)}" data-qpx="130"></div><span class="sample">${lang==='ar'?'رمز QR بصيغة الزكاة والدخل (TLV) — الرقم الضريبي تجريبي حتى الربط الرسمي':'ZATCA TLV QR — sample VAT number until official onboarding'}</span>`;fillQR(box)}
+ if(i.claim&&i.st!=='paid')mdlB.querySelector('h3').insertAdjacentHTML('afterend',`<span class="bd b">🏦 ${t('claimB')} · ${esc(i.claim.slice(0,10))}</span>`);
+ if(i.payBy==='online')mdlB.querySelector('h3').insertAdjacentHTML('afterend',`<span class="bd g">💳 ${t('online')}</span>`)};
+
+/* ---------- renewals view ---------- */
+const remindWA=code=>{let c,msg;if(/^c\d+$/.test(code)){c=C2(+code.slice(1));if(!c)return;msg=fill(t('rnMsgC'),{p:c.cp||'',b:N(c),d:fmt(c.end)})}else{const e=E(code);if(!e)return;c=C2(e.c);msg=fill(t('rnMsgE'),{p:(c&&c.cp)||'',e:e.id,b:c?N(c):'',d:fmt(e.cert)})}
+ if(!c||!c.ph){toast(t('noPh'));if(c)ctModal(c.id);return}open(waUrl(c.ph,msg),'_blank','noopener')};
+V.renew=()=>{const C1=clients.filter(c=>dd(c.end)<=60).sort((a,b)=>a.end-b.end),E1=elevators.filter(e=>dd(e.cert)<=30).sort((a,b)=>a.cert-b.cert);
+ const f=F.rn||'all',sh=x=>f==='all'||x===f;
+ return `<div class="kp"><button data-k="rn:c" class="${C1.length?'a':'g'}"><span>${t('rnT')}</span><b>${C1.length}</b><small>60 ${t('days')}</small></button><button data-k="rn:e" class="${E1.length?'a':'g'}"><span>${t('rnC')}</span><b>${E1.length}</b><small>30 ${t('days')}</small></button><button data-k="rn:late" class="${C1.concat(E1).some(x=>dd(x.end||x.cert)<0)?'r':'g'}"><span>${t('rnLate')}</span><b>${C1.filter(c=>dd(c.end)<0).length+E1.filter(e=>dd(e.cert)<0).length}</b></button><button data-k="rn:all"><span>${t('all')}</span><b>${C1.length+E1.length}</b></button></div>
+ ${sh('c')||f==='late'?`<div class="pnl" style="margin-bottom:14px"><h3>${t('rnT')}</h3>${tbl([t('client'),t('end'),t('left'),t('cPhone'),''],C1.filter(c=>f!=='late'||dd(c.end)<0).map(c=>`<tr data-cl="${c.id}"><td><b>${esc(N(c))}</b></td><td class="num">${fmt(c.end)}</td><td>${dayB(c.end)}</td><td class="num">${esc(c.ph||'—')}</td><td style="white-space:nowrap"><button class="btn sm" data-rm="c${c.id}">${t('remind')}</button> <button class="btn sm gh" data-rnc="${c.id}">${t('rnDo')}</button></td></tr>`))}</div>`:''}
+ ${sh('e')||f==='late'?`<div class="pnl"><h3>${t('rnC')}</h3>${tbl([t('elevator'),t('client'),t('cert'),t('left'),''],E1.filter(e=>f!=='late'||dd(e.cert)<0).map(e=>`<tr data-el="${e.id}"><td class="num"><b>${e.id}</b></td><td>${esc(N(C2(e.c)))}</td><td class="num">${fmt(e.cert)}</td><td>${dayB(e.cert)}</td><td style="white-space:nowrap"><button class="btn sm" data-rm="${e.id}">${t('remind')}</button> <button class="btn sm gh" data-rne="${e.id}">${t('rnDo')}</button></td></tr>`))}</div>`:''}`};
+VIEWS.splice(VIEWS.indexOf('contracts')+1,0,'renew');IC.renew='M21 12a9 9 0 1 1-3-6.7M21 3v6h-6M12 7v5l3 2';
+
+/* ---------- wiring: capture clicks before the old handlers ---------- */
+document.addEventListener('click',e=>{if(app.hidden)return;const g=s=>e.target.closest(s),stop=()=>{e.stopImmediatePropagation();e.preventDefault()};
+ const inM=el=>el&&(el.closest('#main')||el.closest('#mdl')||el.closest('#ntL'));
+ let x;
+ if(g('[data-payc]'))return;
+ if((x=g('[data-rm]'))){stop();remindWA(x.dataset.rm);return}
+ if((x=g('[data-rnc]'))){stop();const c=C2(+x.dataset.rnc);const b=dd(c.end)<0?new Date(today):new Date(c.end);b.setFullYear(b.getFullYear()+1);c.end=b;toast(t('rnDone'));drawAdmin();return}
+ if((x=g('[data-rne]'))){stop();const el=E(x.dataset.rne);const b=dd(el.cert)<0?new Date(today):new Date(el.cert);b.setFullYear(b.getFullYear()+1);el.cert=b;toast(t('rnDone'));drawAdmin();return}
+ if((x=g('[data-cl]'))&&inM(x)){stop();clModal(+x.dataset.cl);return}
+ if((x=g('[data-el]'))&&inM(x)&&!g('[data-ed]')){stop();elModal2(x.dataset.el);return}
+ if((x=g('[data-iv]'))&&inM(x)){stop();ivModal2(x.dataset.iv);return}
+ if((x=g('[data-pt]'))&&inM(x)){stop();ptModal2(+x.dataset.pt);return}
+ if((x=g('[data-oj]'))){stop();ojModal2(x.dataset.oj);return}
+ if(g('#bzWipe')){stop();confirmM(t('bzWipeQ'),t('bzYes'),()=>{[clients,elevators,tickets,visits,invoices,purchases].forEach(a=>a.length=0);parts.forEach(p=>p.q=0);
+   const real=OPS?OPS.techs:[];setArr(techs,real.map((x,i)=>({id:i,ar:x.n.ar,en:x.n.en,u:x.u,rating:'—'})));if(!techs.length)techs.push({id:0,ar:'—',en:'—',rating:'—'});ino=1001;BIZ.demo=false;toast(t('bzWiped'));go('contracts')});return}
+ if(g('#bzNewC')){stop();ctModal(null);return}
+ if(g('#bzNewE')){stop();elNewModal(null);return}
+ if(g('#bzNewP')){stop();ptModal2(null);return}
+ if(g('#bzQr')){stop();stickersPick();return}
+ if(g('#bzInv')){stop();issueMonth();return}
+ if(g('#bzBank')){stop();bankModal();return}
+},true);
+
+/* admin view decorations: demo banner + action buttons on the existing pages */
+const bzBanner=()=>BIZ.on&&BIZ.demo?`<div class="pnl bzb"><div><b>🧪 ${t('bzDemoT')}</b><p class="sample">${t('bzDemoP')}</p></div><button class="btn" id="bzWipe">${t('bzWipe')}</button></div>`:'';
+{const wrap=(k,fn)=>{const o=V[k];V[k]=function(){return fn(o.apply(this,arguments))}};
+ wrap('dash',h=>{h=bzBanner()+h.replace(t('sample'),BIZ.on&&!BIZ.demo?t('bzReal'):t('sample'));if(!elevators.length)h=h.replace(/conic-gradient\(var\(--ok\) 0 [^"]*?100%\)/,'conic-gradient(var(--ln) 0 100%)');return h});
+ wrap('contracts',h=>bzBanner()+`<div class="bar2" style="justify-content:flex-end;gap:8px"><button class="btn gh sm" id="bzQr">🏷 ${t('qrS')}</button><button class="btn sm" id="bzNewC">+ ${t('newC')}</button></div>`+h);
+ wrap('elev',h=>`<div class="bar2" style="justify-content:flex-end;gap:8px"><button class="btn gh sm" id="bzQr">🏷 ${t('qrS')}</button><button class="btn sm" id="bzNewE">+ ${t('newE')}</button></div>`+h);
+ wrap('stock',h=>F.stab==='p'?h.replace(/(<button class="btn" id="mkPO")/,`<button class="btn gh" id="bzNewP">+ ${t('newP')}</button>$1`):h);
+ wrap('finance',h=>F.ftab==='i'?h.replace(/(<div class="bar2">)/,`$1<span style="order:9;margin-inline-start:auto;display:flex;gap:8px"><button class="btn gh sm" id="bzBank">🏦 ${t('bank')}</button><button class="btn sm" id="bzInv">${t('issueInv')}</button></span>`).replace(/<tr data-iv="([^"]+)">/g,(m,no)=>{const i=invoices.find(x=>x.no===no);return i&&i.claim&&i.st!=='paid'?m.replace('<tr','<tr style="box-shadow:inset 3px 0 0 var(--blu,#2f7de1)"'):m}):h);
+ wrap('techs',h=>{if(!OPS||F.otab!=='k')return h;const R=OPS.ratings||[];return h.replace(/<button data-ot="([^"]+)">([\s\S]*?)<\/button>/g,(m,u,inner)=>{const r=R.filter(x=>x.u===u),avg=r.length?(r.reduce((a,x)=>a+x.s,0)/r.length).toFixed(1):null;return `<button data-ot="${u}">${inner}<small>⭐ ${avg?`<b>${avg}</b> (${r.length})`:t('noRate')}</small></button>`})});
+}
+
+/* ---------- technician: signature on finish + route ---------- */
+const SIGN={n:'',img:null};
+const signModal=(j,done)=>{show(`<h3>✍ ${t('sgnT')}</h3><p class="sample">${t('sgnP')}</p><canvas class="sgc" id="sgC"></canvas><label class="l" for="sgN">${t('sgnN')}</label><input class="f" id="sgN"><div class="ft" style="flex-wrap:wrap"><button class="btn" id="sgS">${t('sgnSave')}</button><button class="btn gh" id="sgX">${t('sgnClr')}</button><button class="btn gh" id="sgK">${t('sgnSkip')}</button></div>`);
+ const cv=document.getElementById('sgC'),r=cv.getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1);cv.width=r.width*dpr;cv.height=r.height*dpr;const g=cv.getContext('2d');g.scale(dpr,dpr);g.fillStyle='#fff';g.fillRect(0,0,r.width,r.height);g.lineWidth=2.4;g.lineCap='round';g.lineJoin='round';g.strokeStyle='#111';
+ let dn=false,drawn=false;const pt=e=>{const b=cv.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]};
+ cv.onpointerdown=e=>{dn=true;cv.setPointerCapture(e.pointerId);const[x,y]=pt(e);g.beginPath();g.moveTo(x,y)};cv.onpointermove=e=>{if(!dn)return;const[x,y]=pt(e);g.lineTo(x,y);g.stroke();drawn=true};cv.onpointerup=cv.onpointercancel=()=>{dn=false};
+ document.getElementById('sgX').onclick=()=>{g.fillStyle='#fff';g.fillRect(0,0,r.width,r.height);drawn=false};
+ document.getElementById('sgK').onclick=()=>{SIGN.n='';SIGN.img=null;hide();done()};
+ document.getElementById('sgS').onclick=()=>{if(!drawn){toast(t('sgnShort'));return}SIGN.n=document.getElementById('sgN').value.trim();SIGN.img=cv.toDataURL('image/jpeg',.8);hide();done()}};
+const GEO={'Al Yasmin Residential Tower':[21.5601,39.1536],'Al Shifa Private Hospital':[21.5882,39.1349],'Al Hamra Mall':[21.5152,39.1663],'Pearl of the Sea Hotel':[21.6118,39.1093],'Al Marjan Towers':[21.5908,39.1101],'Al Nokhba Commercial Center':[21.5487,39.1588]};
+const jGeo=j=>j.lat?[j.lat,j.lng]:GEO[j.c&&j.c.en]||null;
+let ROUTE=null;try{ROUTE=JSON.parse(sessionStorage.getItem('pe_route')||'null')}catch(e){}
+const ordJ=J=>!ROUTE||ROUTE.d!==(OPS&&OPS.day)?J:J.slice().sort((a,b)=>{const ia=ROUTE.ids.indexOf(a.id),ib=ROUTE.ids.indexOf(b.id);return(ia<0?99:ia)-(ib<0?99:ib)});
+const jLoc=j=>{const g=jGeo(j);return g?g.join(','):(j.q||(j.c&&j.c.en)||'')};
+const routeUrl=P=>{const L2=P.map(jLoc).filter(Boolean),dst=L2.pop();return `https://www.google.com/maps/dir/?api=1&travelmode=driving&destination=${encodeURIComponent(dst)}${L2.length?'&waypoints='+encodeURIComponent(L2.join('|')):''}`};
+const routeBar=J=>{const P=J.filter(j=>j.status!=='done');if(!P.length)return '';return `<div class="rtb">${P.length>1?`<button class="btn gh" id="tRoute">🧭 ${t('rtNear')}</button>`:''}<a class="btn gh" target="_blank" rel="noopener" href="${routeUrl(P)}">🗺 ${t('rtOpen')}</a></div>`};
+tapp.addEventListener('click',async e=>{if(!e.target.closest('#tRoute'))return;const pos=await new Promise(ok=>{if(!navigator.geolocation)return ok(null);navigator.geolocation.getCurrentPosition(p=>ok(p.coords),()=>ok(null),{enableHighAccuracy:true,timeout:10000,maximumAge:60000})});
+ if(!pos){toast(t('rtNoGps'));return}const P=OPS.jobs.filter(j=>j.date===OPS.day&&j.status!=='done'),W=P.filter(jGeo),rest=P.filter(j=>!jGeo(j)).sort((a,b)=>a.time<b.time?-1:1);
+ const dist=(a,b)=>{const R=Math.PI/180,x=(b[1]-a[1])*R*Math.cos((a[0]+b[0])*R/2),y=(b[0]-a[0])*R;return Math.hypot(x,y)};let cur=[pos.latitude,pos.longitude];const out=[];
+ while(W.length){let k=0;W.forEach((j,i)=>{if(dist(cur,jGeo(j))<dist(cur,jGeo(W[k])))k=i});const j=W.splice(k,1)[0];out.push(j.id);cur=jGeo(j)}
+ ROUTE={d:OPS.day,ids:out.concat(rest.map(j=>j.id))};try{sessionStorage.setItem('pe_route',JSON.stringify(ROUTE))}catch(x){}drawTech();toast(t('rtDone'))});
+
+/* ---------- public: new elevator price calculator ---------- */
+const PR_DEF={base:{villa:48000,res:58000,com:72000,hosp:115000,pano:125000,cargo:85000},stop:3800};
+const PRM={cap:{4:1,6:1.08,8:1.16,13:1.32,21:1.55},fin:{std:1,prem:1.12,lux:1.28}};
+let PS={ty:'res',fl:5,cp:6,fn:'std'},QDET='';
+const prCfg=()=>{const c=CMS.price||{},b={};for(const k in PR_DEF.base)b[k]=+toEn((c.base||{})[k]||'')||PR_DEF.base[k];return{base:b,stop:+toEn(c.stop||'')||PR_DEF.stop}};
+const prCalc=()=>{const c=prCfg(),est=(c.base[PS.ty]+Math.max(0,PS.fl-2)*c.stop)*PRM.cap[PS.cp]*PRM.fin[PS.fn],r=x=>Math.round(x/500)*500;return[r(est*.92),r(est*1.08)]};
+const drawPrice=()=>{const ch=(id,list,key)=>{document.getElementById(id).innerHTML=list.map(o=>`<button type="button" data-pk2="${key}" data-pv="${o[0]}" class="${String(PS[key])===String(o[0])?'on':''}">${o[1]}</button>`).join('')};
+ ch('prTy',['villa','res','com','hosp','pano','cargo'].map(k=>[k,t('pt_'+k)]),'ty');
+ ch('prCp',(PS.ty==='hosp'?[13,21]:PS.ty==='villa'?[4,6]:[6,8,13]).map(k=>[k,k===21?(lang==='ar'?'سرير + مرافق':'Bed + staff'):k+' '+t('pc')]),'cp');
+ ch('prFn',['std','prem','lux'].map(k=>[k,t('pf_'+k)]),'fn');
+ document.getElementById('prFv').textContent=PS.fl;const[a,b]=prCalc();document.getElementById('prOut').textContent=`${n0(a)} – ${n0(b)} ${lang==='ar'?'ر.س':'SAR'}`};
+{const sh=document.querySelector('#sheet .shw');sh.insertAdjacentHTML('beforeend',`<div data-sh="price" hidden><div class="box" id="price"><h3 data-t="prT">${t('prT')}</h3><p class="sample" style="margin:0" data-t="prP">${t('prP')}</p>
+ <label class="l" data-t="prType">${t('prType')}</label><div class="chips" id="prTy"></div>
+ <label class="l" for="prFl"><span data-t="prFl">${t('prFl')}</span>: <b class="num" id="prFv">5</b></label><input type="range" id="prFl" min="2" max="40" value="5" style="width:100%">
+ <label class="l" data-t="prCap">${t('prCap')}</label><div class="chips" id="prCp"></div>
+ <label class="l" data-t="prFin">${t('prFin')}</label><div class="chips" id="prFn"></div>
+ <div class="prRes"><span data-t="prEst">${t('prEst')}</span><b class="num" id="prOut"></b><small data-t="prNote">${t('prNote')}</small></div>
+ <button class="btn" id="prGo" style="width:100%" data-t="prSend">${t('prSend')}</button></div></div>`);
+ const nb=document.querySelector('#new > button[data-sheet="quote"]');if(nb){nb.insertAdjacentHTML('beforebegin',`<button class="btn gh" data-sheet="price" data-t="prCta" style="margin-inline-end:8px">${t('prCta')}</button>`)}
+ const qp=document.querySelector('#quote .sub');if(qp)qp.insertAdjacentHTML('afterend','<p id="qDet" class="bd b" style="white-space:normal;padding:8px 12px" hidden></p>');
+ document.getElementById('prFl').oninput=e=>{PS.fl=+e.target.value;drawPrice()};
+ document.getElementById('price').addEventListener('click',e=>{const b=e.target.closest('[data-pk2]');if(b){const k=b.dataset.pk2;PS[k]=k==='ty'||k==='fn'?b.dataset.pv:+b.dataset.pv;if(k==='ty'){PS.cp=PS.ty==='hosp'?21:PS.ty==='villa'?4:6}drawPrice();return}
+  if(e.target.closest('#prGo')){const[a,b2]=prCalc(),L0=D.ar;QDET=`${L0['pt_'+PS.ty]} · ${PS.fl} أدوار · ${PS.cp===21?'سرير':PS.cp+' أشخاص'} · ${L0['pf_'+PS.fn]} · تقدير ${n0(a)}–${n0(b2)} ر.س`;
+   openSheet('quote','install');const qd=document.getElementById('qDet');qd.textContent=t('prAtt')+QDET;qd.hidden=false;document.getElementById('qN').value=1;
+   const bt=document.getElementById('qType'),bv={villa:'res',res:'res',com:'com',hosp:'hosp',pano:'com',cargo:'com'}[PS.ty],it=L.bType.find(i=>i.v===bv);if(bt&&it){bt.dataset.v=bv;bt.firstChild.textContent=N(it)}}});
+ document.addEventListener('click',e=>{if(e.target.closest('[data-sheet="price"]'))setTimeout(drawPrice,0);if(e.target.closest('[data-sheet="quote"]')&&!e.target.closest('#prGo')){QDET='';const qd=document.getElementById('qDet');if(qd)qd.hidden=true}},true)}
+
+/* ---------- public: QR scan, rating link, client portal ---------- */
+const pubGet=async q=>{const r=await fetch('/api/public?'+q);const d=await r.json().catch(()=>({}));if(!r.ok||!d.ok)throw new Error(d.e||r.status);return d};
+const pubPost=async b=>{const r=await fetch('/api/public',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});const d=await r.json().catch(()=>({}));if(!r.ok||!d.ok)throw new Error(d.e||r.status);return d};
+const rateModal=(k,info,after)=>{let s=0;const bx=info?`<p class="sample" style="text-align:center">${esc(N(info.bld))} · <span class="num">${esc(String(info.date||'').split('-').reverse().join('/'))}</span>${info.tech?' · '+esc(N(info.tech)):''}</p>`:'';
+ if(info&&info.rated){show(`<h3>⭐ ${t('rateT')}</h3>${bx}<p class="bd g" style="white-space:normal;padding:10px 14px">${t('rateDone')} ${'⭐'.repeat(info.rating.s)}</p>`);return}
+ show(`<h3 style="text-align:center">⭐ ${t('rateT')}</h3>${bx}<p class="sample" style="text-align:center;margin:0">${t('rateP')}</p><div class="stars" id="rtS">${[1,2,3,4,5].map(n=>`<button type="button" data-st="${n}" aria-label="${n}">★</button>`).join('')}</div><label class="l" for="rtT">${t('rateTxt')}</label><textarea class="f" id="rtT" rows="3"></textarea><div class="ft"><button class="btn" id="rtGo" disabled>${t('send')}</button></div>`);
+ document.getElementById('rtS').onclick=e=>{const b=e.target.closest('[data-st]');if(!b)return;s=+b.dataset.st;document.querySelectorAll('#rtS button').forEach(x=>x.classList.toggle('on',+x.dataset.st<=s));document.getElementById('rtGo').disabled=false};
+ document.getElementById('rtGo').onclick=async()=>{try{await pubPost({a:'rate',k,s,text:document.getElementById('rtT').value});show(`<h3 style="text-align:center">🙏</h3><p class="bd g" style="white-space:normal;padding:12px 14px;text-align:center;display:block">${t('rateOk')}</p>`);after&&after()}catch(e){toast(e.message==='done'?t('rateDone'):t('eNet'))}}};
+let PRT=null,PKEY='';
+const portalSrc=p=>'/api/photo?k='+encodeURIComponent(PKEY)+'&p='+encodeURIComponent(p);
+const drawPortal=()=>{let el=document.getElementById('portal');if(!el){el=document.createElement('div');el.id='portal';document.body.appendChild(el)}
+ const P=PRT;if(!P){el.innerHTML=`<div class="pt"><img src="/img/logo.png" alt=""><span class="sp"></span></div><div class="pw"><div class="pnl"><p>${t('pNF')}</p><a class="btn" href="/">${t('pBack')}</a></div></div>`;return}
+ const c=P.client,end=toD(c.end),un=P.invoices.filter(i=>i.st!=='paid'),due=un.reduce((s,i)=>s+i.a*1.15,0),mo=P.jobs.filter(j=>j.date.slice(0,7)===isoD(today).slice(0,7));
+ const tn=j=>N(j.tech);
+ el.innerHTML=`<div class="pt"><img src="/img/logo.png" alt="Platinumlift"><span class="sp"></span><button class="ib" id="ptL">${lang==='ar'?'EN':'ع'}</button><button class="ib" id="ptTh" aria-label="theme"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button></div>
+ <div class="pw"><div class="ph1"><span class="sample" style="color:#e7c27a">${t('pHi')}</span><h2>${esc(N(c))}</h2><p>${t('c_'+c.ct)} · ${t('end')} <span class="num">${fmt(end)}</span></p></div>
+ <div class="kp"><button data-pg="ct" class="${dd(end)<=30?'a':'g'}"><span>${t('pCt')}</span><b style="font-size:20px">${dd(end)<0?t('expired'):dd(end)+' '+t('days')}</b><small>${t('pLeft')}</small></button><button data-pg="el"><span>${t('pEl')}</span><b>${P.elevators.length}</b><small>${P.elevators.filter(e=>e.st==='down').length?`<span class="bd r">${P.elevators.filter(e=>e.st==='down').length} ${t('down')}</span>`:t('working')}</small></button><button data-pg="vis" class="g"><span>${t('pVis')}</span><b>${mo.filter(j=>j.status==='done').length}/${mo.length}</b><small>${MN[lang][today.getMonth()]}</small></button><button data-pg="inv" class="${un.length?'a':'g'}"><span>${t('pDue')}</span><b style="font-size:20px">${sar(due)}</b><small>${un.length} ${t('inv')}</small></button></div>
+ <div class="bar2"><button class="btn rd" id="ptRep" style="flex:1">⚠ ${t('pRep')}</button></div>
+ <div class="pnl" id="pgVis"><h3>${t('pVis')}</h3>${P.jobs.map(j=>`<button class="it" data-pj="${esc(j.id)}"><span><b class="num">${esc(j.date.split('-').reverse().join('/'))}</b> · ${j.kind==='fault'?t('kFault'):t('kPm')} · ${esc(tn(j))}</span>${jB(j.status)}<small>${j.photos.filter(p=>p.k!=='sign').length?'📷 '+j.photos.filter(p=>p.k!=='sign').length:''} ${j.rating?'⭐'.repeat(j.rating.s):j.rt?`<span class="bd a">⭐ ${t('rate')}</span>`:''}</small></button>`).join('')||`<span class="sample">${t('pNone')}</span>`}</div>
+ <div class="pnl" id="pgInv"><h3>${t('pInv')}</h3>${P.invoices.map(i=>`<button class="it" data-pi="${esc(i.no)}"><span><b class="num">${esc(i.no)}</b> · ${MN[lang][toD(i.m).getMonth()]} ${toD(i.m).getFullYear()}</span>${i.st==='paid'?`<span class="bd g">${t('paid')}</span>`:i.claim?`<span class="bd b">${t('pClaim')}</span>`:`<span class="bd a">${t('unpaid')}</span>`}<small class="num">${sar(i.a*1.15)}</small></button>`).join('')||`<span class="sample">${t('pNone')}</span>`}</div>
+ <div class="pnl" id="pgEl"><h3>${t('pEl')}</h3>${P.elevators.map(e=>`<div class="it" style="cursor:default"><span><b class="num">${esc(e.id)}</b> · ${esc(e.brand)} · ${e.floors} ${t('floors')}</span>${eB(e.st)}<small>${t('cert')}: <span class="num">${fmt(toD(e.cert))}</span> ${dayB(toD(e.cert))}</small></div>`).join('')||`<span class="sample">${t('pNone')}</span>`}</div>
+ <p class="sample" style="text-align:center">Platinumlift — ${t('brand')}</p></div>`};
+const portalInv=no=>{const i=PRT.invoices.find(x=>x.no===no);if(!i)return;const b=PRT.bank;
+ show(`<h3>${t('inv')} ${esc(i.no)}</h3>${kv([[t('month'),MN[lang][toD(i.m).getMonth()]+' '+toD(i.m).getFullYear()],[t('amount'),sar(i.a)],[t('vat'),sar(i.a*.15)],[`<b>${t('total')}</b>`,`<b>${sar(i.a*1.15)}</b>`],[t('status'),i.st==='paid'?`<span class="bd g">${t('paid')}</span>`:`<span class="bd a">${t('unpaid')}</span>`]])}
+ ${i.st!=='paid'?`${PRT.pay?`<button class="btn" id="piPay" style="width:100%">💳 ${t('pPay')} · ${sar(i.a*1.15)}</button>`:''}${b&&b.i?`<div class="pnl" style="margin-top:12px"><p class="sample" style="margin-top:0">${t('pBank')}</p>${kv([[t('bankN'),esc(b.n||'')],[t('accN'),esc(b.a||'')],[t('iban'),`<span class="num brk" dir="ltr">${esc(b.i)}</span>`]])}${i.claim?`<span class="bd b">${t('pClaimOk')}</span>`:`<button class="btn gh" id="piCl">${t('pClaim')}</button>`}</div>`:PRT.pay?'':`<p class="sample">${t('pNoPay')}</p>`}`:''}`);
+ const py=document.getElementById('piPay');if(py)py.onclick=async()=>{py.disabled=true;try{const d=await pubPost({a:'pay',k:PKEY,no:i.no});location.href=d.url}catch(e){toast(e.message==='nopay'?t('pNoPay'):t('eNet'));py.disabled=false}};
+ const cl=document.getElementById('piCl');if(cl)cl.onclick=async()=>{try{await pubPost({a:'paid',k:PKEY,no:i.no});i.claim=new Date().toISOString();toast(t('pClaimOk'));hide();drawPortal()}catch(e){toast(t('eNet'))}}};
+const openPortal=async k=>{PKEY=k;document.body.style.overflow='hidden';try{PRT=await pubGet('a=portal&k='+encodeURIComponent(k))}catch(e){PRT=null}drawPortal();
+ const pd=new URLSearchParams(location.search).get('paid');if(pd&&PRT){try{const d=await pubPost({a:'paycheck',k,no:pd});if(d.st==='paid'){toast(t('pPaid'));PRT=await pubGet('a=portal&k='+encodeURIComponent(k));drawPortal()}}catch(e){}history.replaceState(null,'',location.pathname)}};
+document.addEventListener('click',e=>{const pt=document.getElementById('portal');if(!pt||!e.target.closest('#portal'))return;let x;
+ if(e.target.closest('#ptL')){lang=lang==='ar'?'en':'ar';ls.set('pe_lang',lang);applyLang();drawPortal();return}
+ if(e.target.closest('#ptTh')){setTheme();return}
+ if(e.target.closest('#ptRep')){openSheet('rep');const c=PRT&&PRT.client;if(c)document.getElementById('rBld').value=c.ar;return}
+ if((x=e.target.closest('[data-pg]'))){const m={ct:null,el:'pgEl',vis:'pgVis',inv:'pgInv'}[x.dataset.pg];if(m)document.getElementById(m).scrollIntoView({behavior:'smooth'});else{const c=PRT.client;show(`<h3>${t('pCt')}</h3>${kv([[t('ctype'),t('c_'+c.ct)],[t('elev'),c.n],[t('start'),fmt(toD(c.start))],[t('end'),fmt(toD(c.end))+' '+dayB(toD(c.end))]])}`)}return}
+ if((x=e.target.closest('[data-pi]'))){portalInv(x.dataset.pi);return}
+ if((x=e.target.closest('[data-pj]'))){const j=PRT.jobs.find(y=>y.id===x.dataset.pj);if(!j)return;repModal(j,portalSrc,N(j.tech),j.rt&&!j.rating?`<button class="btn gh" id="pjR">⭐ ${t('rate')}</button>`:'');const r=document.getElementById('pjR');if(r)r.onclick=()=>rateModal(j.rt,null,async()=>{PRT=await pubGet('a=portal&k='+encodeURIComponent(PKEY));drawPortal()});return}
+});
+
+/* ---------- deep links: /q/<code>, /r/<token>, /p/<token> ---------- */
+setTimeout(()=>{const m=location.pathname.match(/^\/([qrp])\/([A-Za-z0-9_-]{6,40})\/?$/);
+ if(m){const [_,kind,k]=m;
+  if(kind==='p'){openPortal(k)}
+  else{history.replaceState(null,'','/');
+   if(kind==='q'){openSheet('rep');pubGet('a=qr&k='+encodeURIComponent(k)).then(d=>{document.getElementById('rCode').value=d.code;document.getElementById('rBld').value=N(d.bld)||d.bld.ar;toast(t('qrOk'))}).catch(()=>toast(t('qrNF')))}
+   if(kind==='r'){pubGet('a=rinfo&k='+encodeURIComponent(k)).then(d=>rateModal(k,d)).catch(()=>toast(t('pNF')))}}}},0);
 
 /* live SLA clock */
 setInterval(()=>{tickets.filter(isOpen).forEach(x=>x.mins++);if(!app.hidden&&(view==='dash'||view==='tickets')&&mdl.hidden)drawAdmin()},60000);
