@@ -16,6 +16,15 @@ module.exports = async (req, res) => {
   if (req.method === 'GET') {
     const a = req.query.a;
     if (a === 'vapid') return res.json({ ok: true, key: process.env.VAPID_PUBLIC || '' });
+    if (a === 'fin') { if (!admin) return res.status(403).json({ ok: false }); const F = require('./_fin'); return res.json({ ok: true, ...F.view(await F.loadFin()) }); }
+    if (a === 'fxml') {
+      if (!admin) return res.status(403).json({ ok: false });
+      const no = String(req.query.no || '').replace(/[^A-Za-z0-9-]/g, '').slice(0, 30);
+      const xml = no ? await require('./_fin').readXml(no) : null;
+      if (!xml) return res.status(404).json({ ok: false });
+      res.setHeader('Content-Type', 'application/xml; charset=utf-8'); res.setHeader('Content-Disposition', `attachment; filename="${no}.xml"`);
+      return res.send(xml);
+    }
     if (a === 'biz') { if (!admin) return res.status(403).json({ ok: false }); const bz = await loadBiz(); return res.json({ ok: true, ver: bz.ver || 0, doc: bz.doc || null }); }
     if (dirty) await saveState(st);
     const d = day();
@@ -41,6 +50,20 @@ module.exports = async (req, res) => {
       bz.doc = b.doc; bz.by = me;
       const ver = await saveBiz(bz);
       return res.json({ ok: true, ver });
+    }
+    case 'finCfg': case 'zOnboard': case 'zSend': case 'zCredit': {
+      if (!admin) return res.status(403).json({ ok: false });
+      const F = require('./_fin'), f = await F.loadFin();
+      let r;
+      if (b.a === 'finCfg') r = F.saveCfg(f, b.cfg || {});
+      else if (b.a === 'zOnboard') r = await F.onboard(f, { env: String(b.env || ''), otp: b.otp });
+      else {
+        const no = String(b.no || '').slice(0, 30);
+        r = b.a === 'zCredit' ? await F.send(f, no, 'credit', b.reason) : (f.docs[no] && f.docs[no].status === 'pending' && f.docs[no].xml ? await F.resend(f, no) : await F.send(f, no, 'invoice'));
+      }
+      if (!r.e || b.a === 'zOnboard') await F.saveFin(f);
+      if (r.e && b.a !== 'zOnboard') return res.status(400).json({ ok: false, e: r.e, miss: r.miss });
+      return res.json({ ok: !!(r.ok !== false), ...F.view(f), steps: r.steps, doc: r.doc && F.view({ docs: { x: r.doc } }).docs.x });
     }
     case 'sub': {
       if (!b.sub || !b.sub.endpoint) return res.status(400).json({ ok: false });

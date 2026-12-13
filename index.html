@@ -1048,7 +1048,7 @@ const newTk=()=>{L.elevs=elevators.map(e=>({v:e.id,ar:e.id+' · '+C(e.c).ar,en:e
 document.addEventListener('click',e=>{
  const g=e.target.closest('[data-ed]');if(g){e.stopPropagation();edModal(g.dataset.ed);return}
  const ng=e.target.closest('#ntL [data-go]');if(ng){hide();const f={};ng.dataset.k.split(',').forEach(p=>{const [a,b]=p.split(':');f[a]=b});go(ng.dataset.go,f);return}
- const pc=e.target.closest('[data-payc]');if(pc){e.stopPropagation();invoices.filter(i=>i.c===+pc.dataset.payc&&i.st==='unpaid').forEach(i=>i.st='paid');toast(t('saved'));drawAdmin();return}
+ const pc=e.target.closest('[data-payc]');if(pc){e.stopPropagation();invoices.filter(i=>i.c===+pc.dataset.payc&&i.st==='unpaid').forEach(i=>{i.st='paid';i.pd=isoD(new Date())});toast(t('saved'));drawAdmin();return}
  const rm=e.target.closest('[data-rm]');if(rm){e.stopPropagation();toast(t('remindOk'));return}
  const k=e.target.closest('.kp [data-k],.kp [data-go]');if(k){const f={};(k.dataset.k||'').split(',').filter(Boolean).forEach(p=>{const [a,b]=p.split(':');f[a]=b});go(k.dataset.go||view,f);return}
  const fb=e.target.closest('[data-f]');if(fb){F[fb.dataset.f]=fb.dataset.fv;drawAdmin();return}
@@ -1451,7 +1451,7 @@ const toD=s=>{if(s instanceof Date)return s;const m=String(s||'').match(/^(\d{4}
 const rid=n=>{const a='abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789',b=crypto.getRandomValues(new Uint8Array(n));return [...b].map(x=>a[x%a.length]).join('')};
 const BIZ={on:false,ver:0,demo:true,saving:false,last:'',bank:null,loading:false};
 const setArr=(a,b)=>{a.length=0;b.forEach(x=>a.push(x))};
-const bizDoc=()=>({v:1,demo:BIZ.demo,bank:BIZ.bank,fee:{...FEE},
+let bizDoc=()=>({v:1,demo:BIZ.demo,bank:BIZ.bank,fee:{...FEE},
  clients:clients.map(c=>({...c,start:isoD(c.start),end:isoD(c.end)})),
  elevators:elevators.map(e=>({...e,cert:isoD(e.cert)})),
  tickets:tickets.map(x=>{if(!x.t0)x.t0=Date.now()-x.mins*6e4;const {mins,...r}=x;return r}),
@@ -1461,7 +1461,7 @@ const monthVisits=()=>{const y=today.getFullYear(),m=today.getMonth(),keep=new D
  setArr(visits,visits.filter(v=>v.d>=keep&&elevators.some(e=>e.id===v.e)));
  visits.forEach(v=>{if(v.st==='pending'&&dd(v.d)<0)v.st='overdue'});
  elevators.forEach(e=>{if(visits.some(v=>v.e===e.id&&v.d.getFullYear()===y&&v.d.getMonth()===m))return;let h=0;for(const c of e.id)h=(h*31+c.charCodeAt(0))%997;const d=new Date(y,m,1+h%27);visits.push({e:e.id,d,st:dd(d)<0?'overdue':'pending',tech:e.tech})})};
-const bizHyd=d=>{BIZ.demo=!!d.demo;BIZ.bank=d.bank||null;if(d.fee)Object.assign(FEE,d.fee);
+let bizHyd=d=>{BIZ.demo=!!d.demo;BIZ.bank=d.bank||null;if(d.fee)Object.assign(FEE,d.fee);
  setArr(clients,(d.clients||[]).map(c=>({...c,start:toD(c.start),end:toD(c.end)})));
  setArr(elevators,(d.elevators||[]).map(e=>({...e,cert:toD(e.cert)})));
  setArr(tickets,(d.tickets||[]).map(x=>({...x,mins:Math.max(0,Math.round((Date.now()-(x.t0||Date.now()))/6e4))})));
@@ -1555,7 +1555,7 @@ const ojModal2=id=>{ojModalOld(id);const j=OPS&&OPS.jobs.find(x=>x.id===id);if(!
 
 /* ---------- admin: clients ---------- */
 const C2=id=>clients.find(c=>c.id===id);
-const ctModal=id=>{const isNew=id==null,c=isNew?{ar:'',en:'',bt:'res',ct:'semi',n:1,start:today,end:addD(365),cp:'',ph:''}:C2(id);
+let ctModal=id=>{const isNew=id==null,c=isNew?{ar:'',en:'',bt:'res',ct:'semi',n:1,start:today,end:addD(365),cp:'',ph:''}:C2(id);
  show(`<h3>${isNew?t('newC'):t('editC')}</h3>
  <label class="l" for="kA">${t('cNameAr')}</label><input class="f" id="kA" value="${esc(c.ar)}">
  <label class="l" for="kE">${t('cNameEn')}</label><input class="f" id="kE" dir="ltr" value="${esc(c.en)}">
@@ -1629,7 +1629,7 @@ const issueMonth=()=>{const m=new Date(today.getFullYear(),today.getMonth(),1);l
 const bankModal=()=>{const b=BIZ.bank||{};show(`<h3>🏦 ${t('bank')}</h3><label class="l" for="bkN">${t('bankN')}</label><input class="f" id="bkN" value="${esc(b.n||'')}"><label class="l" for="bkA">${t('accN')}</label><input class="f" id="bkA" value="${esc(b.a||'')}"><label class="l" for="bkI">${t('iban')}</label><input class="f" id="bkI" dir="ltr" placeholder="SA00 0000 0000 0000 0000 0000" value="${esc(b.i||'')}"><div class="ft"><button class="btn" id="bkS">${t('save')}</button></div>`);
  document.getElementById('bkS').onclick=()=>{const v=i=>document.getElementById(i).value.trim();BIZ.bank={n:v('bkN'),a:v('bkA'),i:toEn(v('bkI')).toUpperCase()};hide();toast(t('saved'))}};
 const ivModalOld=ivModal;
-const ivModal2=no=>{ivModalOld(no);const i=invoices.find(x=>x.no===no);if(!i)return;
+let ivModal2=no=>{ivModalOld(no);const i=invoices.find(x=>x.no===no);if(!i)return;
  const old=[...mdlB.querySelectorAll('svg')].find(s=>s.getAttribute('viewBox')==='-1 -1 23 23');
  const T=tlv([t('brand'),'300000000000003',`${i.m.getFullYear()}-${String(i.m.getMonth()+1).padStart(2,'0')}-01T09:00:00Z`,(i.a*1.15).toFixed(2),(i.a*.15).toFixed(2)]);
  if(old){const box=old.parentElement;box.innerHTML=`<div data-qrt="${esc(T)}" data-qpx="130"></div><span class="sample">${lang==='ar'?'رمز QR بصيغة الزكاة والدخل (TLV) — الرقم الضريبي تجريبي حتى الربط الرسمي':'ZATCA TLV QR — sample VAT number until official onboarding'}</span>`;fillQR(box)}
@@ -1782,6 +1782,232 @@ const th=ls.get('pe_theme');if(th)document.documentElement.dataset.theme=th;
 lang=ls.get('pe_lang')||'ar';applyLang();loadCMS();
 {const staff=/^\/(admin|login|tech)\/?$/.test(location.pathname)||location.hash==='#admin',h=location.hash;
  if(staff){history.replaceState(null,'','/'+(h&&h!=='#admin'?h:''));tryAuto()}}
+/* ---------- real finance: ZATCA e-invoicing, double-entry accounts, VAT and zakat ---------- */
+{
+const FT={ar:{zatcaT:'الفوترة الإلكترونية',accounting:'المحاسبة',zkTab:'الزكاة والدخل',
+ fz_cfg:'بيانات المنشأة (كما في السجل التجاري وشهادة الضريبة)',fz_name:'اسم المنشأة',fz_vat:'الرقم الضريبي (15 رقم)',fz_crn:'رقم السجل التجاري (10 أرقام)',fz_street:'الشارع',fz_building:'رقم المبنى (4 أرقام)',fz_district:'الحي',fz_city:'المدينة',fz_postal:'الرمز البريدي (5 أرقام)',
+ fz_save:'حفظ البيانات',fz_link:'الربط مع منصة «فاتورة»',fz_env:'البيئة',fz_sim:'محاكاة (للتجربة قبل التشغيل)',fz_prod:'التشغيل الفعلي',fz_otp:'رمز OTP',fz_go:'اربط الآن',fz_steps:'خطوات رمز OTP',
+ fz_o1:'ادخل fatoora.zatca.gov.sa بحساب المنشأة (للمحاكاة: البوابة التجريبية).',fz_o2:'اختر «تسجيل وحدة حل / جهاز جديد».',fz_o3:'اكتب العدد 1 واضغط «إنشاء رمز OTP».',fz_o4:'الصق الرمز هنا (6 أرقام، صالح ساعة) واضغط «اربط الآن».',
+ fz_on:'مربوط بمنصة فاتورة',fz_off:'غير مربوط',fz_since:'منذ',fz_icv:'عدد المستندات في السلسلة',fz_need:'أكمل بيانات المنشأة أولاً',fz_busy:'جارٍ الربط مع الهيئة… قد يأخذ دقيقة',
+ fz_ok:'تم الربط بنجاح ✔',fz_fail:'ما اكتمل الربط — شوف الخطوات تحت',fz_log:'سجل الإرسال للهيئة',fz_unsent:'فواتير لم تُرسل للهيئة',fz_sendAll:'أرسل الكل',fz_send:'أرسل للهيئة',fz_resend:'أعد الإرسال',
+ fz_cleared:'معتمدة من الهيئة',fz_reported:'مُبلّغ عنها',fz_failed:'مرفوضة',fz_pending:'بالانتظار',fz_none:'لم تُرسل',fz_void:'ملغاة بإشعار دائن',fz_std:'ضريبية (منشأة)',fz_simp:'مبسطة (فرد)',
+ fz_credit:'إشعار دائن (إلغاء)',fz_creditQ:'إلغاء الفاتورة بإشعار دائن يُرسل للهيئة — ما يتراجع عنه. متأكد؟',fz_reason:'سبب الإلغاء',fz_xml:'تحميل XML',
+ fz_demo:'البيانات الحالية تجريبية — امسح البيانات التجريبية أولاً، بعدها تقدر ترسل فواتير حقيقية.',fz_e_demo:'ما يصير إرسال بيانات تجريبية',fz_e_buyer:'عنوان العميل ناقص (للفاتورة الضريبية): ',fz_e_not_ready:'المنشأة غير مربوطة بالهيئة',fz_e_vat_locked:'الرقم الضريبي مربوط بشهادة — ما يتغير',fz_e_cfg:'بيانات المنشأة ناقصة',fz_e_otp:'رمز OTP لازم 6 أرقام',
+ fz_saved:'انحفظت بيانات المنشأة',fz_sent:'تم الإرسال',fz_qr:'رمز QR الرسمي (المرحلة الثانية)',fz_err:'رد الهيئة',
+ c_vat:'الرقم الضريبي للعميل (للفاتورة الضريبية)',c_addr:'العنوان الوطني للعميل',c_b2b:'لو للعميل رقم ضريبي تطلع له فاتورة ضريبية تُعتمد من الهيئة، وإلا فاتورة مبسطة.',
+ ac_j:'القيود',ac_tb:'ميزان المراجعة',ac_is:'قائمة الدخل',ac_bs:'المركز المالي',ac_coa:'دليل الحسابات',ac_new:'قيد يدوي',ac_date:'التاريخ',ac_desc:'البيان',ac_acct:'الحساب',ac_dr:'مدين',ac_cr:'دائن',ac_bal:'الرصيد',ac_src:'المصدر',ac_auto:'تلقائي',ac_man:'يدوي',
+ ac_add:'+ سطر',ac_unb:'القيد غير متوازن',ac_tot:'المجموع',ac_year:'السنة',ac_rev:'الإيرادات',ac_exp:'المصروفات',ac_np:'صافي الربح',ac_assets:'الأصول',ac_liab:'الالتزامات',ac_eq:'حقوق الملكية',ac_cy:'ربح السنة الحالية',ac_check:'الأصول = الالتزامات + حقوق الملكية',ac_ok:'متوازن ✔',ac_bad:'غير متوازن',
+ ac_led:'كشف حساب',ac_del:'حذف القيد',ac_delQ:'حذف هذا القيد اليدوي؟',ac_note:'القيود التلقائية تنبني من الفواتير والتحصيل وأوامر الشراء؛ الرواتب والإيجار ورأس المال والأصول تنضاف بقيد يدوي.',
+ ac_inv:'فاتورة',ac_pay:'تحصيل',ac_cn:'إشعار دائن',ac_po:'أمر شراء',ac_open:'رصيد أول المدة',
+ zk_t:'إقرار الزكاة',zk_yr:'السنة المالية',zk_src:'مصادر الوعاء (+)',zk_ded:'الحسميات (−)',zk_cap:'رأس المال',zk_re:'الأرباح المبقاة والاحتياطيات',zk_np:'صافي الربح المعدّل',zk_ltl:'القروض والالتزامات طويلة الأجل',zk_pc:'جاري الشركاء (الدائن)',zk_add:'مصروفات غير جائزة الحسم (تُضاف للربح)',zk_oth:'مصادر أخرى',
+ zk_fa:'صافي الأصول الثابتة',zk_inv:'استثمارات طويلة الأجل',zk_loss:'خسائر مرحّلة',zk_odd:'حسميات أخرى',zk_base:'الوعاء الزكوي',zk_min:'الوعاء = الأعلى بين (المصادر − الحسميات) وصافي الربح المعدّل',zk_rate:'النسبة',zk_due:'الزكاة المستحقة',zk_dl:'آخر موعد للإقرار والسداد',
+ zk_book:'سجّل قيد الزكاة',zk_booked:'انسجل قيد الزكاة',zk_bookQ:'يسجّل قيد: مصروف الزكاة / زكاة مستحقة بتاريخ نهاية السنة. نكمل؟',zk_edit:'تعديلات المحاسب',zk_disc:'حساب تقديري حسب لائحة الزكاة للمنشآت السعودية بسنة ميلادية (2.5% × 365/354). راجعه مع المحاسب القانوني قبل تقديم الإقرار في بوابة زكاتي.',
+ zk_vat:'إقرار ضريبة القيمة المضافة',zk_q:'الربع',vt_s:'المبيعات الخاضعة',vt_cn:'إشعارات دائنة',vt_o:'ضريبة المخرجات',vt_p:'المشتريات',vt_i:'ضريبة المدخلات',vt_net:'الضريبة المستحقة',vt_due:'آخر موعد',vt_note:'من القيود الفعلية: الفواتير بتاريخ إصدارها، والإشعارات الدائنة تنقص من ربعها.'},
+en:{zatcaT:'E-invoicing',accounting:'Accounting',zkTab:'Zakat & tax',
+ fz_cfg:'Company details (as on the CR and VAT certificate)',fz_name:'Company name',fz_vat:'VAT number (15 digits)',fz_crn:'CR number (10 digits)',fz_street:'Street',fz_building:'Building no. (4 digits)',fz_district:'District',fz_city:'City',fz_postal:'Postal code (5 digits)',
+ fz_save:'Save details',fz_link:'Link with the Fatoora platform',fz_env:'Environment',fz_sim:'Simulation (test before going live)',fz_prod:'Live',fz_otp:'OTP',fz_go:'Link now',fz_steps:'Getting the OTP',
+ fz_o1:'Sign in to fatoora.zatca.gov.sa with the company account (simulation portal for testing).',fz_o2:'Choose “Onboard New Solution Unit/Device”.',fz_o3:'Enter 1 and press “Generate OTP”.',fz_o4:'Paste the code here (6 digits, valid one hour) and press “Link now”.',
+ fz_on:'Linked with Fatoora',fz_off:'Not linked',fz_since:'since',fz_icv:'Documents in the chain',fz_need:'Complete the company details first',fz_busy:'Linking with ZATCA… this can take a minute',
+ fz_ok:'Linked successfully ✔',fz_fail:'Linking did not complete — see the steps below',fz_log:'ZATCA log',fz_unsent:'Invoices not sent to ZATCA',fz_sendAll:'Send all',fz_send:'Send to ZATCA',fz_resend:'Resend',
+ fz_cleared:'Cleared by ZATCA',fz_reported:'Reported',fz_failed:'Rejected',fz_pending:'Pending',fz_none:'Not sent',fz_void:'Voided by credit note',fz_std:'Tax invoice (business)',fz_simp:'Simplified (individual)',
+ fz_credit:'Credit note (void)',fz_creditQ:'Voiding the invoice sends a credit note to ZATCA — this cannot be undone. Continue?',fz_reason:'Reason',fz_xml:'Download XML',
+ fz_demo:'The current data is sample data — clear it first, then real invoices can be sent.',fz_e_demo:'Sample data cannot be sent',fz_e_buyer:'Client address missing (tax invoice): ',fz_e_not_ready:'The company is not linked with ZATCA',fz_e_vat_locked:'The VAT number is bound to a certificate',fz_e_cfg:'Company details incomplete',fz_e_otp:'The OTP must be 6 digits',
+ fz_saved:'Company details saved',fz_sent:'Sent',fz_qr:'Official QR (phase 2)',fz_err:'ZATCA response',
+ c_vat:'Client VAT number (for tax invoices)',c_addr:'Client national address',c_b2b:'A client with a VAT number gets a tax invoice cleared by ZATCA; otherwise a simplified invoice.',
+ ac_j:'Journal',ac_tb:'Trial balance',ac_is:'Income statement',ac_bs:'Balance sheet',ac_coa:'Chart of accounts',ac_new:'Manual entry',ac_date:'Date',ac_desc:'Description',ac_acct:'Account',ac_dr:'Debit',ac_cr:'Credit',ac_bal:'Balance',ac_src:'Source',ac_auto:'Auto',ac_man:'Manual',
+ ac_add:'+ line',ac_unb:'The entry does not balance',ac_tot:'Total',ac_year:'Year',ac_rev:'Revenue',ac_exp:'Expenses',ac_np:'Net profit',ac_assets:'Assets',ac_liab:'Liabilities',ac_eq:'Equity',ac_cy:'Current-year profit',ac_check:'Assets = Liabilities + Equity',ac_ok:'Balanced ✔',ac_bad:'Not balanced',
+ ac_led:'Account statement',ac_del:'Delete entry',ac_delQ:'Delete this manual entry?',ac_note:'Automatic entries come from invoices, collections and purchase orders; salaries, rent, capital and assets are added as manual entries.',
+ ac_inv:'Invoice',ac_pay:'Collection',ac_cn:'Credit note',ac_po:'Purchase order',ac_open:'Opening balance',
+ zk_t:'Zakat return',zk_yr:'Financial year',zk_src:'Base sources (+)',zk_ded:'Deductions (−)',zk_cap:'Share capital',zk_re:'Retained earnings & reserves',zk_np:'Adjusted net profit',zk_ltl:'Long-term loans & liabilities',zk_pc:'Partners’ current (credit)',zk_add:'Non-deductible expenses (added back)',zk_oth:'Other sources',
+ zk_fa:'Net fixed assets',zk_inv:'Long-term investments',zk_loss:'Carried-forward losses',zk_odd:'Other deductions',zk_base:'Zakat base',zk_min:'Base = the higher of (sources − deductions) and adjusted net profit',zk_rate:'Rate',zk_due:'Zakat due',zk_dl:'Filing & payment deadline',
+ zk_book:'Book the zakat entry',zk_booked:'Zakat entry booked',zk_bookQ:'Books: zakat expense / zakat payable at year end. Continue?',zk_edit:'Accountant adjustments',zk_disc:'Estimate under the zakat regulations for Saudi companies on a Gregorian year (2.5% × 365/354). Review it with the chartered accountant before filing on the ZATCA portal.',
+ zk_vat:'VAT return',zk_q:'Quarter',vt_s:'Taxable sales',vt_cn:'Credit notes',vt_o:'Output VAT',vt_p:'Purchases',vt_i:'Input VAT',vt_net:'VAT due',vt_due:'Deadline',vt_note:'From the real entries: invoices on their issue date; credit notes reduce their own quarter.'}};
+for(const l of ['ar','en'])Object.assign(D[l],FT[l]);
+const r2=x=>Math.round((+x||0)*100)/100;
+const iso=d=>d instanceof Date?isoD(d):String(d||'').slice(0,10);
+const isoToD=s=>toD(s);
+
+/* ----- chart of accounts ----- */
+const COA=[['1100','النقد والبنوك','Cash & banks','a'],['1200','ذمم العملاء','Accounts receivable','a'],['1300','ضريبة المدخلات','Input VAT','a'],['1400','المخزون','Inventory','a'],['1500','الأصول الثابتة','Fixed assets','a'],['1590','مجمع الإهلاك','Accumulated depreciation','a'],['1600','استثمارات طويلة الأجل','Long-term investments','a'],
+ ['2100','ذمم الموردين','Accounts payable','l'],['2200','ضريبة المخرجات','Output VAT','l'],['2300','رواتب ومستحقات','Accrued salaries & expenses','l'],['2400','الزكاة المستحقة','Zakat payable','l'],['2500','قروض طويلة الأجل','Long-term loans','l'],
+ ['3100','رأس المال','Share capital','e'],['3200','الأرباح المبقاة','Retained earnings','e'],['3300','جاري الشركاء','Partners’ current','e'],
+ ['4100','إيرادات عقود الصيانة','Maintenance contract revenue','r'],['4200','إيرادات أخرى','Other revenue','r'],
+ ['5100','قطع الغيار والمشتريات','Parts & purchases','x'],['5200','الرواتب والأجور','Salaries & wages','x'],['5300','الإيجار','Rent','x'],['5400','الوقود والمواصلات','Fuel & transport','x'],['5500','مصاريف عمومية وإدارية','General & admin','x'],['5600','الإهلاك','Depreciation','x'],['5700','الزكاة','Zakat','x'],['5900','مصروفات أخرى','Other expenses','x']]
+ .map(a=>({v:a[0],ar:a[0]+' · '+a[1],en:a[0]+' · '+a[2],nar:a[1],nen:a[2],ty:a[3]}));
+L.accts=COA.concat((L.accts||[]).filter(i=>i.u).map(i=>({...i,ty:'x'})));
+const AC=v=>L.accts.find(a=>a.v===v)||{v,ar:v,en:v,nar:v,nen:v,ty:'x'};
+const AN=v=>{const a=AC(v);return a.u?N(a):`<span class="num">${a.v}</span> ${esc(lang==='ar'?a.nar:a.nen)}`};
+const debitNat=ty=>ty==='a'||ty==='x';
+
+/* ----- extra business data: manual entries + zakat adjustments, saved with the business doc ----- */
+let JR=[],ZK={};
+{const od=bizDoc,oh=bizHyd;
+ bizDoc=()=>({...od(),jr:JR,zk:ZK});
+ bizHyd=d=>{oh(d);JR=Array.isArray(d.jr)?d.jr:[];ZK=d.zk&&typeof d.zk==='object'?d.zk:{}}}
+
+/* ----- the ledger: automatic entries from the business data + manual entries ----- */
+const ledger=()=>{const E=[];const add=(d,desc,src,ref,lines)=>E.push({d:iso(d),desc,src,ref,lines:lines.filter(l=>r2(l.dr)||r2(l.cr)).map(l=>({a:l.a,dr:r2(l.dr),cr:r2(l.cr)}))});
+ invoices.forEach(i=>{const c=N(C(i.c)),net=r2(i.a),vat=r2(net*.15),tot=r2(net+vat),id=iso(i.zd||i.m);
+  add(id,`${t('ac_inv')} ${i.no} — ${c}`,'inv',i.no,[{a:'1200',dr:tot},{a:'4100',cr:net},{a:'2200',cr:vat}]);
+  if(i.void)add(i.void,`${t('ac_cn')} ${i.no} — ${c}`,'cn',i.no,[{a:'4100',dr:net},{a:'2200',dr:vat},{a:'1200',cr:tot}]);
+  else if(i.st==='paid')add(i.pd||(i.paidAt?String(i.paidAt).slice(0,10):id),`${t('ac_pay')} ${i.no} — ${c}`,'pay',i.no,[{a:'1100',dr:tot},{a:'1200',cr:tot}])});
+ purchases.filter(p=>p.st!=='draft').forEach(p=>{const s=r2(p.sub),v=r2(s*.15);add(p.d,`${t('ac_po')} ${p.no} — ${N(sups[p.s])||''}`,'po',p.no,[{a:'5100',dr:s},{a:'1300',dr:v},{a:'2100',cr:r2(s+v)}])});
+ JR.forEach((j,k)=>E.push({d:j.d,desc:j.desc,src:'man',ref:k,id:j.id,lines:j.lines.map(l=>({a:l.a,dr:r2(l.dr),cr:r2(l.cr)}))}));
+ return E.sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0)};
+const balances=(E,from,to)=>{const B={};E.forEach(e=>{if((from&&e.d<from)||(to&&e.d>to))return;e.lines.forEach(l=>{const b=B[l.a]=B[l.a]||{dr:0,cr:0};b.dr+=l.dr;b.cr+=l.cr})});return B};
+const net=(B,a)=>{const b=B[a]||{dr:0,cr:0},ty=AC(a).ty;return r2(debitNat(ty)?b.dr-b.cr:b.cr-b.dr)};
+const sumTy=(B,ty)=>Object.keys(B).filter(a=>AC(a).ty===ty).reduce((s,a)=>s+net(B,a),0);
+const years=()=>{const s=new Set([today.getFullYear()]);ledger().forEach(e=>s.add(+e.d.slice(0,4)));return [...s].filter(Boolean).sort((a,b)=>b-a)};
+// the year's figures: P&L within the year, balance sheet up to year end (with all earlier profit closed into retained earnings)
+const yearFig=y=>{const E=ledger(),from=`${y}-01-01`,to=`${y}-12-31`,P=balances(E,from,to),Bc=balances(E,null,to),prior=balances(E,null,`${y-1}-12-31`);
+ const rev=sumTy(P,'r'),exp=sumTy(P,'x'),np=r2(rev-exp),priorNp=r2(sumTy(prior,'r')-sumTy(prior,'x'));
+ return {E,P,Bc,rev:r2(rev),exp:r2(exp),np,priorNp,from,to}};
+
+/* ----- ZATCA state from the server ----- */
+const FIN={v:null,loading:false,busy:false};
+const finLoad=async()=>{if(FIN.loading)return;FIN.loading=true;try{const r=await fetch('/api/ops?a=fin',{credentials:'same-origin'});if(r.ok){FIN.v=await r.json();if(view==='finance'&&mdl.hidden)drawAdmin()}}catch(e){}FIN.loading=false};
+const finApi=async b=>{const r=await fetch('/api/ops',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify(b)});const d=await r.json().catch(()=>({}));
+ if(d&&d.docs)FIN.v={...FIN.v,...d};if(!r.ok||!d.ok){const m=t('fz_e_'+(d.e||''));throw new Error((m&&!m.startsWith('fz_e_')?m:(d.e||r.status))+(d.miss?d.miss.map(k=>t('fz_'+k)).join('، '):''))}return d};
+const zDoc=no=>FIN.v&&FIN.v.docs?FIN.v.docs[no]:null;
+const zBadge=i=>{if(i.void)return `<span class="bd n">${t('fz_void')}</span>`;const d=zDoc(i.no);if(!d)return `<span class="bd n">${t('fz_none')}</span>`;
+ return `<span class="bd ${{cleared:'g',reported:'g',failed:'r',pending:'a'}[d.status]||'n'}">${t('fz_'+d.status)}</span>`};
+const zSend=async(no,quiet)=>{await bizFlush();const d=await finApi({a:'zSend',no});if(!quiet){const z=d.doc;toast(z&&['cleared','reported'].includes(z.status)?t('fz_sent')+' ✔':(t('fz_err')+': '+((z&&z.errors||[])[0]||t('fz_'+(z&&z.status)))))}if(bzSyncNeeded())await bizLoad();return d};
+const bzSyncNeeded=()=>true;
+
+/* ----- finance view ----- */
+const fHead=()=>tabs('ftab',[['i',t('invoices')],['c',t('collect')],['z',t('zatcaT')],['v',t('zk_vat')],['k',t('zkTab')],['a',t('accounting')]]);
+const yChips=key=>chips(key,years().map(y=>[String(y),String(y)]));
+const zEnvL=e=>e==='production'?t('fz_prod'):e==='simulation'?t('fz_sim'):e||'—';
+const vZatca=()=>{if(!FIN.v){finLoad();return `<p class="sample">…</p>`}const v=FIN.v,c=v.cfg||{},ck=Object.fromEntries((v.checklist||[]).map(x=>[x.k,x.ok]));
+ const fld=(k,dir)=>`<div><label class="l" for="fz_${k}">${t('fz_'+k)} ${ck[k]?'<span class="bd g">✓</span>':''}</label><input class="f" id="fz_${k}" ${dir?'dir="ltr" inputmode="numeric"':''} value="${esc(c[k]||'')}"></div>`;
+ const form=`<div class="pnl"><h3>${t('fz_cfg')}</h3><div class="twocol" style="gap:0 12px">${fld('name')}${fld('vat',1)}${fld('crn',1)}${fld('street')}${fld('building',1)}${fld('district')}${fld('city')}${fld('postal',1)}</div><div class="ft"><button class="btn" id="fzSave">${t('fz_save')}</button></div></div>`;
+ const ready=(v.checklist||[]).every(x=>x.ok);
+ const steps=v.steps?`<div style="margin-top:10px">${v.steps.map(s=>`<div class="it" style="cursor:default"><span>${s.ok?'✅':'❌'} ${esc(s.k)}</span><small class="sample">${esc(s.msg||'')}</small></div>`).join('')}</div>`:'';
+ const link=v.active?`<div class="pnl"><h3>🛡 ${t('fz_on')}</h3>${kv([[t('fz_env'),zEnvL(v.env)],[t('fz_since'),esc(String(v.since||'').slice(0,10))],[t('fz_icv'),`<span class="num">${v.chain||0}</span>`]])}${v.env!=='production'?`<p class="sample">${t('fz_link')} — ${t('fz_prod')}:</p>`+linkForm(true):''}</div>`
+  :`<div class="pnl"><h3>${t('fz_link')} <span class="bd a">${t('fz_off')}</span></h3>${ready?linkForm():`<p class="sample">${t('fz_need')}</p>`}${steps}</div>`;
+ const demo=BIZ.demo?`<div class="pnl bzb"><div><b>🧪 ${t('bzDemoT')}</b><p class="sample">${t('fz_demo')}</p></div></div>`:'';
+ const L1=invoices.slice().reverse(),uns=BIZ.demo?[]:L1.filter(i=>!i.void&&!(zDoc(i.no)&&['cleared','reported'].includes(zDoc(i.no).status)));
+ const log=tbl([t('inv'),t('client'),t('type'),t('ac_date'),t('total'),t('status'),''],L1.filter(i=>zDoc(i.no)).map(i=>{const d=zDoc(i.no);return `<tr data-iv="${i.no}"><td class="num"><b>${i.no}</b></td><td>${esc(N(C(i.c)))}</td><td>${d.simplified?t('fz_simp'):t('fz_std')}</td><td class="num">${esc(d.date||'')}</td><td class="num">${sar(i.a*1.15)}</td><td>${zBadge(i)}${d.credit?` <span class="bd ${['cleared','reported'].includes(d.credit.status)?'n':'r'}">${t('ac_cn')}: ${t('fz_'+d.credit.status)}</span>`:''}</td><td><a class="btn sm gh" href="/api/ops?a=fxml&no=${encodeURIComponent(i.no)}" download>XML</a></td></tr>`}));
+ return fHead()+demo+`<div class="gd">${form}<div>${link}</div></div>`+(v.active&&uns.length?`<div class="bar2" style="margin-top:16px"><h3 style="font-size:17px;margin:0">${t('fz_unsent')} <span class="bd a">${uns.length}</span></h3><button class="btn sm" id="fzAll" style="margin-inline-start:auto">${t('fz_sendAll')}</button></div>`+tbl([t('inv'),t('client'),t('month'),t('total'),t('status'),''],uns.slice(0,40).map(i=>`<tr data-iv="${i.no}"><td class="num"><b>${i.no}</b></td><td>${esc(N(C(i.c)))}</td><td>${MN[lang][i.m.getMonth()]} ${i.m.getFullYear()}</td><td class="num">${sar(i.a*1.15)}</td><td>${zBadge(i)}</td><td><button class="btn sm" data-zs="${i.no}">${zDoc(i.no)?t('fz_resend'):t('fz_send')}</button></td></tr>`)):'')+
+ `<h3 style="font-size:17px;margin:16px 0 10px">${t('fz_log')}</h3>`+log};
+const linkForm=prodOnly=>`<label class="l">${t('fz_env')}</label><div class="chips">${(prodOnly?['production']:['simulation','production']).map(e=>`<button type="button" data-zenv="${e}" class="${(FIN.env||(prodOnly?'production':'simulation'))===e?'on':''}">${zEnvL(e)}</button>`).join('')}</div>
+ <p class="sample" style="margin:10px 0 4px"><b>${t('fz_steps')}</b></p><ol class="sample" style="margin:0;padding-inline-start:20px">${[1,2,3,4].map(k=>`<li>${t('fz_o'+k)}</li>`).join('')}</ol>
+ <label class="l" for="fzOtp">${t('fz_otp')}</label><input class="f" id="fzOtp" dir="ltr" inputmode="numeric" maxlength="6" placeholder="000000" style="max-width:180px"><div class="ft"><button class="btn" id="fzGo">${t('fz_go')}</button></div>`;
+
+const vVat=()=>{const y=today.getFullYear(),q=Math.floor(today.getMonth()/3),Q=F.vq==null?q:+F.vq,yr=F.vy==null?y:+F.vy,qs=`${yr}-${String(Q*3+1).padStart(2,'0')}-01`,qe=isoD(new Date(yr,Q*3+3,0)),due=new Date(yr,Q*3+4,0);
+ const E=ledger().filter(e=>e.d>=qs&&e.d<=qe),sum=(src,a,side)=>r2(E.filter(e=>e.src===src).reduce((s,e)=>s+e.lines.filter(l=>l.a===a).reduce((x,l)=>x+l[side],0),0));
+ const sales=sum('inv','4100','cr'),cn=sum('cn','4100','dr'),vo=r2(sum('inv','2200','cr')-sum('cn','2200','dr')),pur=sum('po','5100','dr'),vi=sum('po','1300','dr');
+ const man=r2(E.filter(e=>e.src==='man').reduce((s,e)=>s+e.lines.filter(l=>l.a==='2200').reduce((x,l)=>x+l.cr-l.dr,0)-e.lines.filter(l=>l.a==='1300').reduce((x,l)=>x+l.dr-l.cr,0),0));
+ const qs2=[];for(let k=0;k<4;k++)qs2.push([String(k),'Q'+(k+1)]);
+ return fHead()+`<div class="bar2">${chips('vy',years().map(v=>[String(v),String(v)]).filter(x=>true))}${chips('vq',qs2)}</div>
+ <div class="kp"><button data-k="ftab:i,inv:all" class="g"><span>${t('vt_s')}</span><b style="font-size:22px">${sar(sales-cn)}</b></button><button data-k="ftab:a,atab:j"><span>${t('vt_o')}</span><b style="font-size:22px">${sar(vo)}</b></button><button data-go="stock" data-k="stab:o"><span>${t('vt_i')}</span><b style="font-size:22px">${sar(vi)}</b></button><button class="a" data-k="ftab:a,atab:tb"><span>${t('vt_net')}</span><b style="font-size:22px">${sar(vo-vi+man)}</b><small>${fmt(due)}</small></button></div>
+ <div class="pnl"><h3>${t('zk_vat')} · Q${Q+1} ${yr}</h3>${kv([[t('vt_s'),sar(sales)],[t('vt_cn'),sar(cn)],[t('vt_o'),sar(vo)],[t('vt_p'),sar(pur)],[t('vt_i'),sar(vi)],...(man?[[t('ac_man'),sar(man)]]:[]),[`<b>${t('vt_net')}</b>`,`<b>${sar(vo-vi+man)}</b>`],[t('vt_due'),`<span class="num">${fmt(due)}</span> ${dayB(due)}`]])}<p class="sample">${t('vt_note')}</p></div>`};
+
+const zakat=y=>{const f=yearFig(y),B=f.Bc,z=ZK[y]||{},n=k=>r2(+z[k]||0);
+ const cap=net(B,'3100'),re=r2(net(B,'3200')+f.priorNp),pc=Math.max(0,net(B,'3300')),ltl=net(B,'2500'),npAdj=r2(f.np+n('add'));
+ const fa=r2(net(B,'1500')+net(B,'1590')),inv=net(B,'1600'),loss=re<0?-re:0;
+ const src=r2(cap+Math.max(0,re)+Math.max(0,npAdj)+ltl+pc+n('oth')),ded=r2(fa+inv+loss+n('odd')),base=Math.max(0,r2(src-ded),npAdj,0),rate=0.025*365/354;
+ return {f,cap,re,pc,ltl,npAdj,fa,inv,loss,src,ded,base,rate,due:r2(base*rate),dl:new Date(y+1,3,30),z}};
+const vZakat=()=>{const y=F.zy==null?today.getFullYear()-(today.getMonth()<4?1:0):+F.zy,Z1=zakat(y),booked=JR.some(j=>j.zk===y);
+ const row=(l,v,k)=>[l+(k?` <button class="ed" data-zke="${k}" aria-label="edit">${pen}</button>`:''),sar(v)];
+ return fHead()+`<div class="bar2">${yChips('zy')}</div>
+ <div class="kp"><button data-k="ftab:a,atab:is"><span>${t('zk_np')}</span><b style="font-size:22px">${sar(Z1.npAdj)}</b></button><button data-k="ftab:a,atab:bs"><span>${t('zk_base')}</span><b style="font-size:22px">${sar(Z1.base)}</b></button><button class="a" data-k="ftab:k"><span>${t('zk_due')}</span><b style="font-size:22px">${sar(Z1.due)}</b><small>${(Z1.rate*100).toFixed(4)}%</small></button><button data-k="ftab:k" class="${dd(Z1.dl)<0?'r':''}"><span>${t('zk_dl')}</span><b style="font-size:20px">${fmt(Z1.dl)}</b><small>${dd(Z1.dl)} ${t('days')}</small></button></div>
+ <div class="gd"><div class="pnl"><h3>${t('zk_t')} · ${y}</h3><p class="sample" style="margin:0 0 6px"><b>${t('zk_src')}</b></p>${kv([row(t('zk_cap'),Z1.cap),row(t('zk_re'),Math.max(0,Z1.re)),row(t('zk_np')+` <small class="sample">(${sar(Z1.f.np)} + ${sar(+Z1.z.add||0)})</small>`,Math.max(0,Z1.npAdj),'add'),row(t('zk_ltl'),Z1.ltl),row(t('zk_pc'),Z1.pc),row(t('zk_oth'),+Z1.z.oth||0,'oth'),[`<b>${t('ac_tot')}</b>`,`<b>${sar(Z1.src)}</b>`]])}
+ <p class="sample" style="margin:12px 0 6px"><b>${t('zk_ded')}</b></p>${kv([row(t('zk_fa'),Z1.fa),row(t('zk_inv'),Z1.inv),row(t('zk_loss'),Z1.loss),row(t('zk_odd'),+Z1.z.odd||0,'odd'),[`<b>${t('ac_tot')}</b>`,`<b>${sar(Z1.ded)}</b>`]])}</div>
+ <div class="pnl"><h3>${t('zk_due')}</h3>${kv([[t('zk_base'),`<b>${sar(Z1.base)}</b>`],[t('zk_rate'),`<span class="num">${(Z1.rate*100).toFixed(4)}%</span>`],[`<b>${t('zk_due')}</b>`,`<b>${sar(Z1.due)}</b>`],[t('zk_dl'),`<span class="num">${fmt(Z1.dl)}</span> ${dayB(Z1.dl)}`]])}<p class="sample">${t('zk_min')}</p><p class="sample">${t('zk_disc')}</p>
+ <div class="ft">${booked?`<span class="bd g">${t('zk_booked')}</span>`:`<button class="btn" id="zkBook" data-y="${y}" ${Z1.due>0?'':'disabled'}>${t('zk_book')}</button>`}</div></div></div>`};
+
+const vAcc=()=>{const at=F.atab||'j',y=F.ay==null?today.getFullYear():+F.ay,f=yearFig(y);
+ const head=fHead()+`<div class="bar2">${chips('atab',[['j',t('ac_j')],['tb',t('ac_tb')],['is',t('ac_is')],['bs',t('ac_bs')],['coa',t('ac_coa')]])}${at==='coa'?'':yChips('ay')}<button class="btn sm" id="acNew" style="margin-inline-start:auto">+ ${t('ac_new')}</button></div>`;
+ const kp=`<div class="kp"><button data-k="atab:is" class="g"><span>${t('ac_rev')}</span><b style="font-size:22px">${sar(f.rev)}</b></button><button data-k="atab:is"><span>${t('ac_exp')}</span><b style="font-size:22px">${sar(f.exp)}</b></button><button data-k="atab:is" class="${f.np<0?'r':'g'}"><span>${t('ac_np')}</span><b style="font-size:22px">${sar(f.np)}</b><small>${f.rev?Math.round(f.np/f.rev*100):0}%</small></button><button data-k="atab:bs"><span>${t('ac_bs')}</span><b style="font-size:22px">${sar(sumTy(f.Bc,'a'))}</b><small>${t('ac_assets')}</small></button></div>`;
+ if(at==='j'){const E=f.E.filter(e=>e.d>=f.from&&e.d<=f.to).slice().reverse();
+  return head+kp+`<p class="sample">${t('ac_note')}</p>`+tbl([t('ac_date'),t('ac_desc'),t('ac_src'),t('ac_acct'),t('ac_dr'),t('ac_cr')],E.slice(0,300).map(e=>`<tr ${e.src==='man'?`data-jr="${e.ref}"`:e.src==='po'?`data-po="${esc(e.ref)}"`:`data-iv="${esc(e.ref)}"`}><td class="num">${e.d}</td><td><b>${esc(e.desc)}</b></td><td><span class="bd ${e.src==='man'?'b':'n'}">${e.src==='man'?t('ac_man'):t('ac_auto')}</span></td><td>${e.lines.map(l=>`<div>${AN(l.a)}</div>`).join('')}</td><td class="num">${e.lines.map(l=>`<div>${l.dr?n0c(l.dr):''}&nbsp;</div>`).join('')}</td><td class="num">${e.lines.map(l=>`<div>${l.cr?n0c(l.cr):''}&nbsp;</div>`).join('')}</td></tr>`))}
+ if(at==='tb'){const B=balances(f.E,null,f.to),rows=Object.keys(B).sort().filter(a=>r2(B[a].dr)||r2(B[a].cr));let td=0,tc=0;
+  const R=rows.map(a=>{const b=B[a],d=r2(b.dr-b.cr);if(d>=0)td+=d;else tc-=d;return `<tr data-led="${a}"><td>${AN(a)}</td><td class="num">${n0c(b.dr)}</td><td class="num">${n0c(b.cr)}</td><td class="num"><b>${d>=0?n0c(d):''}</b></td><td class="num"><b>${d<0?n0c(-d):''}</b></td></tr>`});
+  R.push(`<tr><td><b>${t('ac_tot')}</b></td><td></td><td></td><td class="num"><b>${n0c(td)}</b></td><td class="num"><b>${n0c(tc)}</b></td></tr>`);
+  return head+kp+`<p>${Math.abs(td-tc)<.01?`<span class="bd g">${t('ac_ok')}</span>`:`<span class="bd r">${t('ac_bad')}</span>`} <span class="sample">${t('ac_tb')} — ${fmt(isoToD(f.to))}</span></p>`+tbl([t('ac_acct'),t('ac_dr'),t('ac_cr'),t('ac_bal')+' '+t('ac_dr'),t('ac_bal')+' '+t('ac_cr')],R)}
+ if(at==='is'){const P=f.P,sec=(ty,lab)=>{const A=Object.keys(P).filter(a=>AC(a).ty===ty&&net(P,a)).sort();return `<div class="pnl" style="margin-bottom:12px"><h3>${lab}</h3>${kv(A.map(a=>[`<span data-led="${a}" style="cursor:pointer">${AN(a)}</span>`,sar(net(P,a))]).concat([[`<b>${t('ac_tot')}</b>`,`<b>${sar(sumTy(P,ty))}</b>`]]))}</div>`};
+  return head+kp+sec('r',t('ac_rev'))+sec('x',t('ac_exp'))+`<div class="pnl"><h3>${t('ac_np')} · ${y}</h3><b style="font-size:24px;color:var(${f.np<0?'--red':'--ok'})">${sar(f.np)}</b></div>`}
+ if(at==='bs'){const B=f.Bc,re=r2(net(B,'3200')+f.priorNp),sec=(ty,lab,extra)=>{const A=Object.keys(B).filter(a=>AC(a).ty===ty&&net(B,a)&&a!=='3200').sort();const rows=A.map(a=>[`<span data-led="${a}" style="cursor:pointer">${AN(a)}</span>`,sar(net(B,a))]).concat(extra||[]);const tot=A.reduce((s,a)=>s+net(B,a),0)+(extra||[]).reduce((s,x)=>s+x[2],0);return {h:`<div class="pnl" style="margin-bottom:12px"><h3>${lab}</h3>${kv(rows.map(r=>[r[0],r[1]]).concat([[`<b>${t('ac_tot')}</b>`,`<b>${sar(tot)}</b>`]]))}</div>`,tot}};
+  const A=sec('a',t('ac_assets')),Li=sec('l',t('ac_liab')),Eq=sec('e',t('ac_eq'),[[AN('3200'),sar(re),re],[t('ac_cy'),sar(f.np),f.np]]),ok=Math.abs(A.tot-Li.tot-Eq.tot)<.01;
+  return head+kp+`<p>${ok?`<span class="bd g">${t('ac_ok')}</span>`:`<span class="bd r">${t('ac_bad')}</span>`} <span class="sample">${t('ac_check')} — ${fmt(isoToD(f.to))}</span></p><div class="gd"><div>${A.h}</div><div>${Li.h}${Eq.h}</div></div>`}
+ return head+tbl([t('ac_acct'),t('type'),t('ac_bal')],L.accts.map(a=>`<tr data-led="${a.v}"><td>${AN(a.v)}</td><td>${{a:t('ac_assets'),l:t('ac_liab'),e:t('ac_eq'),r:t('ac_rev'),x:t('ac_exp')}[a.ty]}</td><td class="num">${sar(net(balances(ledger()),a.v))}</td></tr>`))};
+const n0c=x=>(+x||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+
+{const o=V.finance;V.finance=function(){if(!FIN.v)finLoad();const Y=today.getFullYear();F.atab=F.atab||'j';if(F.ay==null)F.ay=String(Y);if(F.vy==null)F.vy=String(Y);if(F.vq==null)F.vq=String(Math.floor(today.getMonth()/3));if(F.zy==null)F.zy=String(Y-(today.getMonth()<4?1:0));const tb=F.ftab;if(tb==='z')return vZatca();if(tb==='v')return vVat();if(tb==='k')return vZakat();if(tb==='a')return vAcc();
+ let h=o.apply(this,arguments);h=h.replace(/<div class="tabs">[\s\S]*?<\/div>/,fHead());
+ if(tb==='i')h=h.replace(/<tr data-iv="([^"]+)"([^>]*)>([\s\S]*?)<\/tr>/g,(m,no,at,inner)=>{const i=invoices.find(x=>x.no===no);if(!i)return m;const cells=inner.split('</td>');
+  if(i.void&&cells.length>7)cells[6]=cells[6].replace(/<span class="bd [^"]*">[^<]*<\/span>/,`<span class="bd n">${t('fz_void')}</span>`);
+  if(cells.length>8)cells[7]=`<td>${BIZ.demo?`<span class="bd b">${t('zCl')}</span>`:zBadge(i)}`;return `<tr data-iv="${no}"${at}>${cells.join('</td>')}</tr>`});
+ return h}}
+
+/* ----- invoice modal: real QR and actions ----- */
+{const o=ivModal2;ivModal2=no=>{o(no);const i=invoices.find(x=>x.no===no);if(!i||BIZ.demo)return;const d=zDoc(no),box=[...mdlB.querySelectorAll('[data-qrt]')][0];
+ const tr=[...mdlB.querySelectorAll('dt')].find(x=>x.textContent===t('zatca'));if(tr)tr.nextElementSibling.innerHTML=zBadge(i);
+ if(box){if(d&&d.qr){box.dataset.qrt=d.qr;box.nextElementSibling&&(box.nextElementSibling.textContent=t('fz_qr'));fillQR(box.parentElement)}else box.parentElement.style.display='none'}
+ const uu=[...mdlB.querySelectorAll('dt')].find(x=>x.textContent==='UUID');if(uu)uu.nextElementSibling.innerHTML=d&&d.uuid?`<span class="num" style="font-size:13px">${d.uuid}</span>`:'—';
+ [...mdlB.querySelectorAll('p.sample,code')].filter(x=>/TLV/.test(x.textContent)||x.tagName==='CODE').forEach(x=>x.remove());
+ const errs=d&&d.status==='failed'?`<p class="sample" style="color:var(--red)">${t('fz_err')}: ${esc((d.errors||[]).join(' | '))}</p>`:'';
+ const ok=d&&['cleared','reported'].includes(d.status);
+ const btns=FIN.v&&FIN.v.active?`<div class="ft" style="flex-wrap:wrap">${!i.void&&!ok?`<button class="btn" data-zs="${no}">${d?t('fz_resend'):t('fz_send')}</button>`:''}${ok&&!i.void?`<button class="btn rd" data-zc="${no}">${t('fz_credit')}</button>`:''}${d?`<a class="btn gh" href="/api/ops?a=fxml&no=${encodeURIComponent(no)}" download>${t('fz_xml')}</a>`:''}</div>`:'';
+ mdlB.insertAdjacentHTML('beforeend',errs+btns);
+ const pb=document.getElementById('iP');if(pb){pb.onclick=()=>{i.st='paid';i.pd=isoD(new Date());hide();toast(t('saved'));drawAdmin()};if(i.void)pb.remove()}}}
+
+/* ----- client edit: VAT number + national address for tax invoices ----- */
+{const o=ctModal;ctModal=id=>{o(id);const c=id==null?null:C2(id);const sv=document.getElementById('kSv');if(!sv)return;const x=c||{};
+ const f=(k,lab,dir)=>`<div><label class="l" for="kz_${k}">${lab}</label><input class="f" id="kz_${k}" ${dir?'dir="ltr" inputmode="numeric"':''} value="${esc(x[k]||'')}"></div>`;
+ sv.closest('.ft').insertAdjacentHTML('beforebegin',`<p class="sample" style="margin:14px 0 4px"><b>${t('c_addr')}</b> — ${t('c_b2b')}</p><div class="twocol" style="gap:0 12px">${f('vat',t('c_vat'),1)}${f('street',t('fz_street'))}${f('building',t('fz_building'),1)}${f('district',t('fz_district'))}${f('city',t('fz_city'))}${f('postal',t('fz_postal'),1)}</div>`);
+ const old=sv.onclick;sv.onclick=()=>{const g=k=>toEn(document.getElementById('kz_'+k).value.trim()),vat=g('vat').replace(/\D/g,'');
+  if(vat&&!/^3\d{13}3$/.test(vat)){toast(t('fz_vat'));return}
+  const addr={vat,street:g('street'),building:g('building').replace(/\D/g,''),district:g('district'),city:g('city'),postal:g('postal').replace(/\D/g,'')};
+  const n0=clients.length;old();const tgt=c||(clients.length>n0?clients[clients.length-1]:null);if(tgt)Object.assign(tgt,addr)}}}
+
+/* ----- manual journal entry ----- */
+const jrModal=k=>{const j=k==null?{d:isoD(today),desc:'',lines:[{a:'5500',dr:'',cr:''},{a:'1100',dr:'',cr:''}]}:JR[k];
+ const line=(l,n)=>`<div class="jl" style="display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:8px;margin-bottom:8px"><div class="cb" data-list="accts" data-id="jA${n}"><button type="button" class="cbb" data-v="${esc(l.a)}"></button></div><input class="f" id="jD${n}" inputmode="decimal" placeholder="${t('ac_dr')}" value="${l.dr||''}"><input class="f" id="jC${n}" inputmode="decimal" placeholder="${t('ac_cr')}" value="${l.cr||''}"></div>`;
+ let n=j.lines.length;
+ show(`<h3>${k==null?t('ac_new'):t('ac_j')}</h3><div class="twocol" style="gap:0 12px"><div><label class="l" for="jDt">${t('ac_date')}</label><input class="f" id="jDt" placeholder="DD / MM / YYYY" inputmode="numeric" value="${fmt(isoToD(j.d))}"></div><div><label class="l" for="jDs">${t('ac_desc')}</label><input class="f" id="jDs" value="${esc(j.desc)}"></div></div>
+ <label class="l">${t('ac_acct')} · ${t('ac_dr')} · ${t('ac_cr')}</label><div id="jLs">${j.lines.map(line).join('')}</div><button class="btn sm gh" id="jAdd" type="button">${t('ac_add')}</button><p id="jSum" class="sample"></p>
+ <div class="ft"><button class="btn" id="jSv">${t('save')}</button>${k==null?'':`<button class="btn rd" id="jDl">${t('ac_del')}</button>`}</div>`);
+ const val=i=>r2(toEn(document.getElementById(i).value).replace(/[^\d.]/g,''));
+ const sum=()=>{let d=0,c=0;for(let i=0;i<n;i++){if(!document.getElementById('jD'+i))continue;d+=val('jD'+i);c+=val('jC'+i)}document.getElementById('jSum').innerHTML=`${t('ac_dr')} ${n0c(d)} · ${t('ac_cr')} ${n0c(c)} ${Math.abs(d-c)<.01&&d>0?'<span class="bd g">✓</span>':`<span class="bd r">${t('ac_unb')}</span>`}`;return [r2(d),r2(c)]};
+ mdlB.oninput=sum;sum();
+ document.getElementById('jAdd').onclick=()=>{document.getElementById('jLs').insertAdjacentHTML('beforeend',line({a:'5900'},n));n++;fillCombos(mdlB)};
+ document.getElementById('jSv').onclick=()=>{const d=parseD(document.getElementById('jDt').value),desc=document.getElementById('jDs').value.trim(),[a,b]=sum();
+  if(!d){toast(t('badDate'));return}if(desc.length<2){toast(t('needName'));return}if(Math.abs(a-b)>=.01||!a){toast(t('ac_unb'));return}
+  const lines=[];for(let i=0;i<n;i++){const el=document.getElementById('jA'+i);if(!el)continue;const dr=val('jD'+i),cr=val('jC'+i);if(dr||cr)lines.push({a:el.dataset.v,dr,cr})}
+  const o={id:(j.id||rid(8)),d:isoD(d),desc,lines,by:ME&&ME.u};if(k==null)JR.push(o);else JR[k]=o;hide();toast(t('saved'));drawAdmin()};
+ const dl=document.getElementById('jDl');if(dl)dl.onclick=()=>confirmM(t('ac_delQ'),t('ac_del'),()=>{JR.splice(k,1);drawAdmin()})};
+
+/* ----- account statement ----- */
+const ledModal=a=>{const E=ledger();let bal=0;const ty=AC(a).ty;
+ const rows=E.filter(e=>e.lines.some(l=>l.a===a)).map(e=>{const dr=e.lines.filter(l=>l.a===a).reduce((s,l)=>s+l.dr,0),cr=e.lines.filter(l=>l.a===a).reduce((s,l)=>s+l.cr,0);bal+=debitNat(ty)?dr-cr:cr-dr;return `<tr><td class="num">${e.d}</td><td>${esc(e.desc)}</td><td class="num">${dr?n0c(dr):''}</td><td class="num">${cr?n0c(cr):''}</td><td class="num"><b>${n0c(bal)}</b></td></tr>`});
+ show(`<h3>${t('ac_led')} · ${AN(a)}</h3>`+tbl([t('ac_date'),t('ac_desc'),t('ac_dr'),t('ac_cr'),t('ac_bal')],rows.reverse()))};
+
+/* ----- clicks (window capture: runs before the row handlers) ----- */
+window.addEventListener('click',async e=>{if(app.hidden)return;const g=s=>e.target.closest(s),stop=()=>{e.stopImmediatePropagation();e.preventDefault()};let x;
+ if((x=g('[data-zenv]'))){stop();FIN.env=x.dataset.zenv;x.parentElement.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===x));return}
+ if(g('#fzSave')){stop();const cfg={};['name','vat','crn','street','building','district','city','postal'].forEach(k=>cfg[k]=toEn(document.getElementById('fz_'+k).value));
+  try{await finApi({a:'finCfg',cfg});toast(t('fz_saved'));drawAdmin()}catch(er){toast(er.message)}return}
+ if(g('#fzGo')){stop();if(FIN.busy)return;const otp=toEn(document.getElementById('fzOtp').value).replace(/\D/g,''),env=FIN.env||(FIN.v&&FIN.v.active?'production':'simulation');
+  if(!/^\d{6}$/.test(otp)){toast(t('fz_e_otp'));return}FIN.busy=true;const b=g('#fzGo');b.disabled=true;b.textContent=t('fz_busy');
+  try{const r=await finApi({a:'zOnboard',env,otp});toast(r.active&&r.env===env?t('fz_ok'):t('fz_fail'))}catch(er){toast(t('fz_fail'));await finLoad()}FIN.busy=false;drawAdmin();return}
+ if((x=g('[data-zs]'))){stop();if(FIN.busy)return;FIN.busy=true;x.disabled=true;try{await zSend(x.dataset.zs)}catch(er){toast(er.message)}FIN.busy=false;if(!mdl.hidden)ivModal2(x.dataset.zs);else drawAdmin();return}
+ if(g('#fzAll')){stop();if(FIN.busy)return;FIN.busy=true;const L1=invoices.filter(i=>!i.void&&!(zDoc(i.no)&&['cleared','reported'].includes(zDoc(i.no).status))).slice(0,30);let k=0,bad=0;const b=g('#fzAll');
+  for(const i of L1){b.textContent=`${++k}/${L1.length}`;try{const d=await zSend(i.no,true);if(!d.doc||!['cleared','reported'].includes(d.doc.status))bad++}catch(er){bad++}}
+  FIN.busy=false;toast(`${t('fz_sent')}: ${L1.length-bad} ✔${bad?` · ${t('fz_failed')}: ${bad}`:''}`);drawAdmin();return}
+ if((x=g('[data-zc]'))){stop();const no=x.dataset.zc;show(`<h3>${t('fz_credit')} · ${no}</h3><p>${t('fz_creditQ')}</p><label class="l" for="zcR">${t('fz_reason')}</label><input class="f" id="zcR"><div class="ft"><button class="btn rd" id="zcY">${t('fz_credit')}</button><button class="btn gh" id="zcN">${t('cancel')}</button></div>`);
+  document.getElementById('zcN').onclick=hide;document.getElementById('zcY').onclick=async ev=>{ev.target.disabled=true;try{await bizFlush();const d=await finApi({a:'zCredit',no,reason:document.getElementById('zcR').value});const c=d.doc&&d.doc.credit;toast(c&&['cleared','reported'].includes(c.status)?t('fz_sent')+' ✔':t('fz_err')+': '+((c&&c.errors||[])[0]||''));await bizLoad()}catch(er){toast(er.message)}hide();drawAdmin()};return}
+ if(g('#acNew')){stop();jrModal(null);return}
+ if((x=g('[data-jr]'))&&x.closest('#main')){stop();jrModal(+x.dataset.jr);return}
+ if((x=g('[data-led]'))&&(x.closest('#main'))){stop();ledModal(x.dataset.led);return}
+ if((x=g('[data-zke]'))){stop();const y=F.zy==null?today.getFullYear()-(today.getMonth()<4?1:0):+F.zy,k=x.dataset.zke,cur=(ZK[y]||{})[k]||'';
+  show(`<h3>${t('zk_edit')} · ${y}</h3><label class="l" for="zkV">${t({add:'zk_add',oth:'zk_oth',odd:'zk_odd'}[k])}</label><input class="f" id="zkV" inputmode="decimal" value="${cur}"><div class="ft"><button class="btn" id="zkS">${t('save')}</button></div>`);
+  document.getElementById('zkS').onclick=()=>{ZK[y]={...(ZK[y]||{}),[k]:r2(toEn(document.getElementById('zkV').value).replace(/[^\d.-]/g,''))};hide();drawAdmin()};return}
+ if((x=g('#zkBook'))){stop();const y=+x.dataset.y,Z1=zakat(y);confirmM(`${t('zk_bookQ')} — ${sar(Z1.due)}`,t('zk_book'),()=>{JR.push({id:rid(8),d:`${y}-12-31`,desc:`${t('zk_t')} ${y}`,zk:y,lines:[{a:'5700',dr:Z1.due,cr:0},{a:'2400',dr:0,cr:Z1.due}],by:ME&&ME.u});toast(t('zk_booked'));drawAdmin()});return}
+},true);
+}
+
 }
 </script>
 </body>
