@@ -952,7 +952,7 @@ leads(){if(!OPS&&!OPSERR){loadOps(true);return `<p class="sample">${t('loading')
  const LS=(OPS.leads||[]).slice().reverse(),sb=s=>`<span class="bd ${s==='new'?'a':s==='won'?'g':s==='lost'?'r':'b'}">${{new:t('new'),contact:t('contact'),won:t('ldWon'),lost:t('ldLost')}[s]}</span>`;
  return tbl([t('date'),t('lead'),t('rName'),t('phone'),t('status')],LS.map(l=>`<tr data-ld2="${esc(l.id)}"><td class="num">${esc(l.at.slice(8,10)+'/'+l.at.slice(5,7))} ${tHM(l.at)}</td><td>${esc(l.svc)} · ${esc(l.btype)} · <span class="num">${l.n}</span></td><td>${esc(l.name)}</td><td class="num"><a href="tel:${esc(l.phone)}">${esc(l.phone)}</a></td><td>${sb(l.st)}</td></tr>`))+(LS.length?'':`<p class="sample">${t('ldNone')}</p>`)}
 };
-const notifs=()=>{const a=[];tickets.filter(x=>isOpen(x)&&x.pr==='emg').forEach(x=>a.push([`<span class="bd r">${t('p_emg')}</span> ${x.id} · ${x.e}`,`data-tk="${x.id}"`]));
+let notifs=()=>{const a=[];tickets.filter(x=>isOpen(x)&&x.pr==='emg').forEach(x=>a.push([`<span class="bd r">${t('p_emg')}</span> ${x.id} · ${x.e}`,`data-tk="${x.id}"`]));
  elevators.filter(e=>dd(e.cert)<=30).forEach(e=>a.push([`<span class="bd a">${t('cert')}</span> ${e.id} · ${fmt(e.cert)}`,`data-el="${e.id}"`]));
  clients.filter(c=>dd(c.end)<=60).forEach(c=>a.push([`<span class="bd a">${t('end')}</span> ${esc(N(c))} · ${fmt(c.end)}`,`data-cl="${c.id}"`]));
  {const y=today.getFullYear(),q=Math.floor(today.getMonth()/3),due=new Date(y,q*3+4,0);if(dd(due)<=60)a.push([`<span class="bd a">${t('vRet')}</span> Q${q+1} · ${fmt(due)}`,'data-k="ftab:v" data-go="finance"'])}
@@ -1575,7 +1575,7 @@ let ctModal=id=>{const isNew=id==null,c=isNew?{ar:'',en:'',bt:'res',ct:'semi',n:
   else Object.assign(c,o);
   syncStatus();hide();toast(t('saved'));drawAdmin()};
  const dl=document.getElementById('kDl');if(dl)dl.onclick=()=>confirmM(t('delQ')+' — '+esc(N(c)),t('delC'),()=>{const ids=elevators.filter(e=>e.c===c.id).map(e=>e.id);setArr(elevators,elevators.filter(e=>e.c!==c.id));setArr(visits,visits.filter(v=>!ids.includes(v.e)));setArr(tickets,tickets.filter(x=>!ids.includes(x.e)));setArr(clients,clients.filter(x=>x.id!==c.id));toast(t('delOk'));drawAdmin()})};
-const clModal=id=>{const c=C2(id);if(!c)return;c.n=elevators.filter(e=>e.c===id).length;
+let clModal=id=>{const c=C2(id);if(!c)return;c.n=elevators.filter(e=>e.c===id).length;
  show(`<h3>${esc(N(c))} <button class="ed" id="clEd" aria-label="edit" style="vertical-align:middle">${pen}</button></h3>${dayB(c.end)}${kv([[t('ctype'),t('c_'+c.ct)],[t('elev'),c.n],[t('monthly'),sar(FEE[c.ct]*c.n)+' + '+t('vat')],[t('start'),fmt(c.start)],[t('end'),fmt(c.end)],[t('type'),N(L.bType.find(b=>b.v===c.bt))||'—'],[t('cPerson'),esc(c.cp||'—')],[t('cPhone'),c.ph?`<a class="num" href="tel:${esc(c.ph)}">${esc(c.ph)}</a>`:'—']])}
  <div class="ft" style="flex-wrap:wrap"><button class="btn sm" id="clPt">🔗 ${t('portal')}</button><button class="btn sm gh" id="clQr">🏷 ${t('qrS')}</button><button class="btn sm gh" id="clNe">+ ${t('newE')}</button>${c.ph?`<a class="btn sm gh" target="_blank" rel="noopener" href="${waUrl(c.ph,'')}">${t('sendWa')}</a>`:''}</div>
  <h3 style="font-size:17px">${t('elev')}</h3>${elevators.filter(e=>e.c===id).map(e=>`<button class="it" data-el="${e.id}"><span><b>${e.id}</b> · ${esc(e.brand)}</span>${eB(e.st)}</button>`).join('')||`<span class="sample">${t('none')}</span>`}
@@ -2006,6 +2006,124 @@ window.addEventListener('click',async e=>{if(app.hidden)return;const g=s=>e.targ
   document.getElementById('zkS').onclick=()=>{ZK[y]={...(ZK[y]||{}),[k]:r2(toEn(document.getElementById('zkV').value).replace(/[^\d.-]/g,''))};hide();drawAdmin()};return}
  if((x=g('#zkBook'))){stop();const y=+x.dataset.y,Z1=zakat(y);confirmM(`${t('zk_bookQ')} — ${sar(Z1.due)}`,t('zk_book'),()=>{JR.push({id:rid(8),d:`${y}-12-31`,desc:`${t('zk_t')} ${y}`,zk:y,lines:[{a:'5700',dr:Z1.due,cr:0},{a:'2400',dr:0,cr:Z1.due}],by:ME&&ME.u});toast(t('zk_booked'));drawAdmin()});return}
 },true);
+}
+
+/* ---------- CRM: client file, deal pipeline, follow-ups, group messages ---------- */
+{
+const CT={ar:{crm:'العملاء والصفقات',cr_pipe:'مسار الصفقات',cr_fu:'المتابعات',cr_files:'ملفات العملاء',cr_bulk:'رسائل جماعية',
+ st_new:'جديد',st_contact:'تواصلنا',st_quote:'عرض سعر',st_contract:'عقد',st_lost:'خسرناه',
+ cr_open:'صفقات مفتوحة',cr_val:'قيمة المفتوح',cr_today:'متابعات اليوم',cr_late:'متابعات متأخرة',cr_win:'نسبة الفوز',
+ cr_new:'صفقة جديدة',cr_name:'الاسم',cr_org:'الجهة / المبنى',cr_phone:'الجوال',cr_email:'الإيميل',cr_value:'القيمة السنوية التقديرية',cr_n:'عدد المصاعد',cr_src:'المصدر',cr_web:'طلب من الموقع',cr_man:'إضافة يدوية',cr_cli:'عميل حالي',
+ cr_move:'انقل إلى',cr_conv:'حوّله لعميل',cr_conv_ok:'انضاف العميل وانربط بالصفقة',cr_act:'سجل التواصل',cr_addAct:'سجّل تواصل',cr_ty_call:'اتصال',cr_ty_wa:'واتساب',cr_ty_visit:'زيارة',cr_ty_mail:'إيميل',cr_ty_note:'ملاحظة',
+ cr_txt:'وش صار؟',cr_fuAdd:'موعد متابعة',cr_fuDate:'تاريخ المتابعة',cr_fuTxt:'وش المطلوب؟',cr_done:'تم',cr_none:'ما فيه شي',cr_file:'ملف العميل',cr_inv:'الفواتير',cr_unpaid:'غير مدفوع',cr_tk:'البلاغات',cr_ctr:'العقد',
+ cr_seg:'لمين؟',sg_all:'كل العملاء',sg_exp:'عقود تنتهي خلال 60 يوم',sg_unpaid:'عليهم فواتير',sg_leads:'صفقات مفتوحة',sg_quote:'بانتظار رد على العرض',
+ cr_msg:'نص الرسالة',cr_msgH:'{name} يتبدل باسم كل واحد',cr_def:'السلام عليكم {name}، معكم المصاعد البلاتينية. ',cr_rcp:'المستلمين',cr_copy:'نسخ الأرقام',cr_mail:'إيميل للكل (مخفي)',cr_sent:'انفتح',cr_noPh:'بدون جوال',
+ cr_search:'ابحث بالاسم أو الجوال',cr_lastAct:'آخر تواصل',cr_next:'المتابعة الجاية',cr_del:'حذف الصفقة',cr_delQ:'حذف الصفقة وسجلها؟',cr_due:'مستحقة'},
+en:{crm:'Clients & deals',cr_pipe:'Deal pipeline',cr_fu:'Follow-ups',cr_files:'Client files',cr_bulk:'Group messages',
+ st_new:'New',st_contact:'Contacted',st_quote:'Quote sent',st_contract:'Contract',st_lost:'Lost',
+ cr_open:'Open deals',cr_val:'Open value',cr_today:'Due today',cr_late:'Overdue',cr_win:'Win rate',
+ cr_new:'New deal',cr_name:'Name',cr_org:'Company / building',cr_phone:'Mobile',cr_email:'E-mail',cr_value:'Estimated yearly value',cr_n:'Elevators',cr_src:'Source',cr_web:'Website request',cr_man:'Added manually',cr_cli:'Existing client',
+ cr_move:'Move to',cr_conv:'Convert to client',cr_conv_ok:'Client added and linked',cr_act:'Contact log',cr_addAct:'Log contact',cr_ty_call:'Call',cr_ty_wa:'WhatsApp',cr_ty_visit:'Visit',cr_ty_mail:'E-mail',cr_ty_note:'Note',
+ cr_txt:'What happened?',cr_fuAdd:'Follow-up',cr_fuDate:'Follow-up date',cr_fuTxt:'What is needed?',cr_done:'Done',cr_none:'Nothing',cr_file:'Client file',cr_inv:'Invoices',cr_unpaid:'Unpaid',cr_tk:'Tickets',cr_ctr:'Contract',
+ cr_seg:'Who?',sg_all:'All clients',sg_exp:'Contracts ending in 60 days',sg_unpaid:'With unpaid invoices',sg_leads:'Open deals',sg_quote:'Waiting on a quote',
+ cr_msg:'Message',cr_msgH:'{name} becomes each person’s name',cr_def:'Hello {name}, this is Platinumlift. ',cr_rcp:'Recipients',cr_copy:'Copy numbers',cr_mail:'E-mail all (BCC)',cr_sent:'Opened',cr_noPh:'No mobile',
+ cr_search:'Search by name or mobile',cr_lastAct:'Last contact',cr_next:'Next follow-up',cr_del:'Delete deal',cr_delQ:'Delete the deal and its log?',cr_due:'due'}};
+for(const l of ['ar','en'])Object.assign(D[l],CT[l]);
+const STG=['new','contact','quote','contract','lost'],STC={new:'a',contact:'b',quote:'b',contract:'g',lost:'r'};
+let CRM={deals:[],acts:[],fu:[]};
+{const od=bizDoc,oh=bizHyd;bizDoc=()=>({...od(),crm:CRM});bizHyd=d=>{oh(d);const c=d.crm||{};CRM={deals:c.deals||[],acts:c.acts||[],fu:c.fu||[]}}}
+const nowIso=()=>new Date().toISOString();
+const webSt={new:'new',contact:'contact',won:'contract',lost:'lost'},toWeb={new:'new',contact:'contact',quote:'contact',contract:'won',lost:'lost'};
+// every deal: the saved ones + website requests nobody has opened in the CRM yet
+const deals=()=>{const D1=CRM.deals.slice();(OPS&&OPS.leads||[]).forEach(l=>{if(!D1.some(d=>d.lead===l.id))D1.push({id:'w'+l.id,lead:l.id,name:l.name,phone:l.phone,org:[l.svc,l.btype].filter(Boolean).join(' · '),n:l.n,stage:webSt[l.st]||'new',src:'web',at:l.at,note:l.note||'',v:0,virt:1})});return D1};
+const dealOf=id=>deals().find(d=>d.id===id);
+const keep=d=>{if(!d.virt)return d;delete d.virt;d.id=rid(8);CRM.deals.push(d);return d};
+const refOf=(k,id)=>k+':'+id;
+const actsOf=ref=>CRM.acts.filter(a=>a.ref===ref).sort((a,b)=>a.at<b.at?1:-1);
+const fuOf=ref=>CRM.fu.filter(f=>f.ref===ref&&!f.done).sort((a,b)=>a.d<b.d?-1:1);
+const todayIso=()=>isoD(today);
+const fuDue=()=>CRM.fu.filter(f=>!f.done&&f.d<=todayIso());
+const refName=ref=>{const [k,id]=ref.split(':');if(k==='c'){const c=C2(+id);return c?N(c):'—'}const d=dealOf(id);return d?d.name:'—'};
+const refPhone=ref=>{const [k,id]=ref.split(':');if(k==='c'){const c=C2(+id);return c&&c.ph||''}const d=dealOf(id);return d&&d.phone||''};
+
+{const o=notifs;notifs=()=>{const a=o();fuDue().forEach(f=>a.push([`<span class="bd ${f.d<todayIso()?'r':'a'}">${t('cr_fu')}</span> ${esc(refName(f.ref))} · ${esc(f.txt||'')}`,`data-crf="${f.ref}"`]));return a}}
+
+const crKp=()=>{const D1=deals(),op=D1.filter(d=>!['contract','lost'].includes(d.stage)),won=D1.filter(d=>d.stage==='contract').length,lost=D1.filter(d=>d.stage==='lost').length,due=fuDue(),late=due.filter(f=>f.d<todayIso()).length;
+ return `<div class="kp crkp"><button data-k="crt:p"><span>${t('cr_open')}</span><b>${op.length}</b></button><button data-k="crt:p" class="g"><span>${t('cr_val')}</span><b style="font-size:22px">${sar(op.reduce((s,d)=>s+(+d.v||0),0))}</b></button><button data-k="crt:f" class="${due.length?'a':'g'}"><span>${t('cr_today')}</span><b>${due.length-late}</b></button><button data-k="crt:f" class="${late?'r pulse':'g'}"><span>${t('cr_late')}</span><b>${late}</b></button><button data-k="crt:p"><span>${t('cr_win')}</span><b>${won+lost?Math.round(won/(won+lost)*100):0}%</b><small>${won} / ${won+lost}</small></button></div>`};
+const dCard=d=>{const r=refOf('d',d.id),f=fuOf(r)[0],a=actsOf(r)[0];return `<button class="crc" data-crd="${esc(d.id)}"><b>${esc(d.name)}</b><small>${esc(d.org||'')}</small>${+d.v?`<span class="num">${sar(d.v)}</span>`:''}<small>${d.src==='web'?'🌐 '+t('cr_web'):d.src==='client'?'🏢 '+t('cr_cli'):'✍ '+t('cr_man')}</small>${f?`<span class="bd ${f.d<todayIso()?'r':f.d===todayIso()?'a':'n'}">⏰ ${fmt(toD(f.d))}</span>`:''}${a?`<small class="sample">${t('cr_lastAct')}: ${esc(a.at.slice(0,10))}</small>`:''}</button>`};
+V.crm=()=>{if(!OPS&&!OPSERR)loadOps(true);F.crt=F.crt||'p';F.crs=F.crs||'all';const tb=F.crt;
+ const head=`<div class="bar2">${chips('crt',[['p',t('cr_pipe')],['f',t('cr_fu')],['c',t('cr_files')],['m',t('cr_bulk')]])}<button class="btn sm" id="crNew" style="margin-inline-start:auto">+ ${t('cr_new')}</button></div>`+crKp();
+ if(tb==='p'){const D1=deals();return head+`<div class="crk scroll">${STG.map(s=>{const L1=D1.filter(d=>d.stage===s).sort((a,b)=>(b.upd||b.at||'')<(a.upd||a.at||'')?-1:1);return `<div class="crcol"><h4><span class="bd ${STC[s]}">${t('st_'+s)}</span> <span class="num">${L1.length}</span>${L1.some(d=>+d.v)?` <small class="sample">${sar(L1.reduce((x,d)=>x+(+d.v||0),0))}</small>`:''}</h4>${L1.map(dCard).join('')||`<p class="sample">${t('cr_none')}</p>`}</div>`}).join('')}</div>`}
+ if(tb==='f'){const L1=CRM.fu.filter(f=>!f.done).sort((a,b)=>a.d<b.d?-1:1);return head+tbl([t('cr_fuDate'),t('cr_name'),t('cr_fuTxt'),t('cr_phone'),''],L1.map(f=>{const ph=refPhone(f.ref);return `<tr data-crf="${f.ref}"><td class="num"><span class="bd ${f.d<todayIso()?'r':f.d===todayIso()?'a':'n'}">${fmt(toD(f.d))}</span></td><td><b>${esc(refName(f.ref))}</b></td><td>${esc(f.txt||'')}</td><td class="num">${ph?`<a href="tel:${esc(ph)}">${esc(ph)}</a>`:'—'}</td><td style="white-space:nowrap">${ph?`<a class="btn sm gh" target="_blank" rel="noopener" href="${waUrl(ph,'')}">${t('cr_ty_wa')}</a> `:''}<button class="btn sm" data-fud="${f.id}">${t('cr_done')}</button></td></tr>`}))}
+ if(tb==='c'){const q=(F.crq||'').trim().toLowerCase(),R=[...clients.map(c=>({ref:refOf('c',c.id),n:N(c),ph:c.ph||'',k:t('cr_cli'),s:`<span class="bd g">${t('cr_ctr')}</span>`})),...deals().filter(d=>d.stage!=='contract'||!d.client).map(d=>({ref:refOf('d',d.id),n:d.name,ph:d.phone||'',k:d.org||'',s:`<span class="bd ${STC[d.stage]}">${t('st_'+d.stage)}</span>`}))].filter(r=>!q||(r.n+' '+r.ph).toLowerCase().includes(q));
+  return head+`<input class="f" id="crQ" placeholder="${t('cr_search')}" value="${esc(F.crq||'')}" style="margin-bottom:12px">`+tbl([t('cr_name'),t('cr_org'),t('cr_phone'),t('status'),t('cr_lastAct'),t('cr_next')],R.map(r=>{const a=actsOf(r.ref)[0],f=fuOf(r.ref)[0];return `<tr data-crf="${r.ref}"><td><b>${esc(r.n)}</b></td><td>${esc(r.k)}</td><td class="num">${esc(r.ph||'—')}</td><td>${r.s}</td><td class="num">${a?esc(a.at.slice(0,10)):'—'}</td><td class="num">${f?fmt(toD(f.d)):'—'}</td></tr>`}))}
+ const sg=F.crs||'all',R=segment(sg),msg=F.crm!=null?F.crm:t('cr_def');
+ return head+`<div class="gd"><div class="pnl"><h3>${t('cr_seg')}</h3>${chips('crs',[['all',t('sg_all')],['exp',t('sg_exp')],['unpaid',t('sg_unpaid')],['leads',t('sg_leads')],['quote',t('sg_quote')]])}<label class="l" for="crM">${t('cr_msg')}</label><textarea class="f" id="crM" rows="5">${esc(msg)}</textarea><p class="sample">${t('cr_msgH')}</p>
+ <div class="ft" style="flex-wrap:wrap"><button class="btn gh sm" id="crCp">${t('cr_copy')}</button>${R.some(r=>r.em)?`<a class="btn gh sm" id="crMl" href="mailto:?bcc=${encodeURIComponent(R.filter(r=>r.em).map(r=>r.em).join(','))}&body=${encodeURIComponent(msg.replace(/\{name\}/g,''))}">${t('cr_mail')}</a>`:''}</div></div>
+ <div class="pnl"><h3>${t('cr_rcp')} <span class="bd b">${R.length}</span></h3>${R.map((r,k)=>`<div class="it" style="cursor:default"><span><b>${esc(r.n)}</b> <small class="sample num">${esc(r.ph||t('cr_noPh'))}</small></span>${r.ph?`<a class="btn sm" target="_blank" rel="noopener" data-crw="${k}" href="${waUrl(r.ph,msg.replace(/\{name\}/g,r.n))}">${t('cr_ty_wa')}</a>`:''}</div>`).join('')||`<p class="sample">${t('cr_none')}</p>`}</div></div>`};
+const segment=sg=>{if(sg==='leads'||sg==='quote')return deals().filter(d=>sg==='quote'?d.stage==='quote':!['contract','lost'].includes(d.stage)).map(d=>({ref:refOf('d',d.id),n:d.name,ph:d.phone,em:d.email}));
+ let L1=clients;if(sg==='exp')L1=clients.filter(c=>dd(c.end)<=60&&dd(c.end)>=-30);if(sg==='unpaid')L1=clients.filter(c=>invoices.some(i=>i.c===c.id&&i.st==='unpaid'));
+ return L1.map(c=>({ref:refOf('c',c.id),n:c.cp||N(c),ph:c.ph,em:c.em}))};
+VIEWS.splice(VIEWS.indexOf('leads')+1,0,'crm');IC.crm='M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8';
+{const st=document.createElement('style');st.textContent=`.crk{display:grid;grid-template-columns:repeat(5,minmax(200px,1fr));gap:12px;overflow-x:auto;padding-bottom:8px}.crcol{background:var(--bg);border:1px solid var(--ln);border-radius:16px;padding:10px;min-height:120px;display:flex;flex-direction:column;gap:8px}.crcol h4{margin:2px 4px 4px;font-size:14px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.crc{all:unset;cursor:pointer;background:var(--pn);border:1px solid var(--ln);border-radius:12px;padding:10px 12px;display:grid;gap:4px;transition:border-color .15s,transform .15s}.crc:hover{border-color:var(--ac);transform:translateY(-2px)}.crc small{color:var(--mu,#888);font-size:12px}.crc .bd{justify-self:start}
+.crkp{grid-template-columns:repeat(5,minmax(0,1fr))}@media(max-width:760px){#main .kp.crkp{grid-template-columns:1fr 1fr!important}.crkp button:last-child{grid-column:1/-1}.crkp b{font-size:22px!important}}
+.crtl{display:grid;gap:8px;max-height:260px;overflow:auto;margin-top:8px}.crtl div{border-inline-start:3px solid var(--ac);padding:4px 10px;background:var(--bg);border-radius:8px}`;document.head.appendChild(st)}
+
+/* ----- file modal: one place for a client or a deal ----- */
+const fileModal=ref=>{const [k,id]=ref.split(':');let head='',info=[],extra='';
+ if(k==='c'){const c=C2(+id);if(!c)return;const inv=invoices.filter(i=>i.c===c.id),un=inv.filter(i=>i.st==='unpaid'),tk=tickets.filter(x=>{const e=E(x.e);return e&&e.c===c.id});
+  head=`${esc(N(c))} <span class="bd g">${t('cr_ctr')}</span>`;info=[[t('cPerson'),esc(c.cp||'—')],[t('cr_phone'),c.ph?`<a class="num" href="tel:${esc(c.ph)}">${esc(c.ph)}</a>`:'—'],...(c.em?[[t('cr_email'),`<a href="mailto:${esc(c.em)}">${esc(c.em)}</a>`]]:[]),[t('cr_ctr'),`${t('c_'+c.ct)} · ${fmt(c.end)} ${dayB(c.end)}`],[t('elev'),elevators.filter(e=>e.c===c.id).length],[t('cr_inv'),`${inv.length} · ${t('cr_unpaid')}: <b>${sar(un.reduce((s,i)=>s+i.a*1.15,0))}</b>`],[t('cr_tk'),tk.length]];
+  extra=`<button class="btn sm gh" data-cl="${c.id}">${t('contracts')}</button>`}
+ else{const d=dealOf(id);if(!d)return;head=`${esc(d.name)} <span class="bd ${STC[d.stage]}">${t('st_'+d.stage)}</span>`;
+  info=[[t('cr_org'),esc(d.org||'—')],[t('cr_phone'),d.phone?`<a class="num" href="tel:${esc(d.phone)}">${esc(d.phone)}</a>`:'—'],...(d.email?[[t('cr_email'),`<a href="mailto:${esc(d.email)}">${esc(d.email)}</a>`]]:[]),[t('cr_value'),sar(+d.v||0)],[t('cr_n'),d.n||'—'],[t('cr_src'),d.src==='web'?t('cr_web'):d.src==='client'?t('cr_cli'):t('cr_man')],[t('date'),esc(String(d.at||'').slice(0,10))],...(d.note?[[t('notes'),esc(d.note)]]:[])];
+  extra=`<div class="chips" style="margin:10px 0">${STG.filter(s=>s!==d.stage).map(s=>`<button type="button" data-crm2="${s}">${t('cr_move')}: ${t('st_'+s)}</button>`).join('')}</div>${d.stage==='contract'&&!d.client?`<button class="btn sm" id="crConv">${t('cr_conv')}</button> `:''}<button class="ed" id="crEd" aria-label="edit" style="vertical-align:middle">${pen}</button> <button class="btn sm rd" id="crDl">${t('cr_del')}</button>`}
+ const ph=refPhone(ref),A=actsOf(ref),FU=fuOf(ref);
+ show(`<h3>${head}</h3>${kv(info)}<div class="ft" style="flex-wrap:wrap;justify-content:flex-start">${ph?`<a class="btn sm" href="tel:${esc(ph)}">${t('callC')}</a><a class="btn sm gh" target="_blank" rel="noopener" href="${waUrl(ph,'')}">${t('cr_ty_wa')}</a>`:''}${extra}</div>
+ <h3 style="font-size:16px;margin-top:14px">${t('cr_next')}</h3>${FU.map(f=>`<div class="it" style="cursor:default"><span><span class="bd ${f.d<todayIso()?'r':'a'}">${fmt(toD(f.d))}</span> ${esc(f.txt||'')}</span><button class="btn sm" data-fud="${f.id}">${t('cr_done')}</button></div>`).join('')||`<p class="sample">${t('cr_none')}</p>`}
+ <div class="twocol" style="gap:0 12px"><div><label class="l" for="fuD">${t('cr_fuDate')}</label><input class="f" id="fuD" placeholder="DD / MM / YYYY" inputmode="numeric"></div><div><label class="l" for="fuT">${t('cr_fuTxt')}</label><input class="f" id="fuT"></div></div><button class="btn sm gh" id="fuAdd" style="margin-top:8px">+ ${t('cr_fuAdd')}</button>
+ <h3 style="font-size:16px;margin-top:14px">${t('cr_act')}</h3><div class="chips" id="acTy">${['call','wa','visit','mail','note'].map((x,i)=>`<button type="button" data-acty="${x}" class="${i?'':'on'}">${t('cr_ty_'+x)}</button>`).join('')}</div><textarea class="f" id="acT" rows="2" placeholder="${t('cr_txt')}"></textarea><button class="btn sm" id="acAdd" style="margin-top:8px">${t('cr_addAct')}</button>
+ <div class="crtl">${A.map(a=>`<div><small class="sample num">${esc(a.at.slice(0,10))} ${tHM(a.at)} · ${t('cr_ty_'+a.ty)}${a.by?' · '+esc(a.by):''}</small><br>${esc(a.txt)}</div>`).join('')}</div>`);
+ mdlB.dataset.ref=ref};
+const dealModal=d=>{d=d||{name:'',phone:'',email:'',org:'',v:'',n:1,stage:'new',note:''};
+ show(`<h3>${d.id?d.name:t('cr_new')}</h3><div class="twocol" style="gap:0 12px">${[['name','cr_name'],['org','cr_org'],['phone','cr_phone'],['email','cr_email'],['v','cr_value'],['n','cr_n']].map(([k,l])=>`<div><label class="l" for="dl_${k}">${t(l)}</label><input class="f" id="dl_${k}" ${['phone','v','n'].includes(k)?'inputmode="numeric" dir="ltr"':k==='email'?'dir="ltr" type="email"':''} ${k==='phone'?'placeholder="05XXXXXXXX"':''} value="${esc(d[k]??'')}"></div>`).join('')}</div>
+ <label class="l" for="dl_note">${t('notes')}</label><textarea class="f" id="dl_note" rows="2">${esc(d.note||'')}</textarea><div class="ft"><button class="btn" id="dlS">${t('save')}</button></div>`);
+ document.getElementById('dlS').onclick=()=>{const v=k=>document.getElementById('dl_'+k).value.trim(),ph=v('phone');
+  if(v('name').length<2){toast(t('needName'));return}if(ph&&!phone0(ph)){toast(t('ePhone'));return}const em=v('email');if(em&&!/^\S+@\S+\.\S+$/.test(em)){toast(t('cr_email'));return}
+  const o={name:v('name'),org:v('org'),phone:phone0(ph),email:em,v:Math.max(0,+toEn(v('v')).replace(/[^\d.]/g,'')||0),n:Math.max(0,+toEn(v('n'))||0),note:v('note'),upd:nowIso()};
+  if(d.id){Object.assign(keep(dealOf(d.id)||d),o)}else CRM.deals.push({id:rid(8),stage:'new',src:'man',at:nowIso(),...o});hide();toast(t('saved'));drawAdmin()}};
+const setStage=async(d,s)=>{d=keep(d);d.stage=s;d.upd=nowIso();CRM.acts.push({id:rid(8),ref:refOf('d',d.id),ty:'note',txt:`${t('cr_move')}: ${t('st_'+s)}`,at:nowIso(),by:ME&&ME.u});
+ if(d.lead){try{await api({a:'leadSet',id:d.lead,st:toWeb[s]});loadOps(true)}catch(e){}}};
+
+window.addEventListener('click',async e=>{if(app.hidden)return;const g=s=>e.target.closest(s),stop=()=>{e.stopImmediatePropagation();e.preventDefault()};let x;
+ if(g('#crNew')){stop();dealModal(null);return}
+ if((x=g('[data-crd]'))){stop();const d=dealOf(x.dataset.crd);if(d)fileModal(refOf('d',d.id));return}
+ if((x=g('[data-crf]'))&&!g('a,button:not([data-crf])')){stop();hide();fileModal(x.dataset.crf);return}
+ if((x=g('[data-fud]'))){stop();const f=CRM.fu.find(f=>f.id===x.dataset.fud);if(f){f.done=nowIso();CRM.acts.push({id:rid(8),ref:f.ref,ty:'note',txt:'✓ '+(f.txt||t('cr_fu')),at:nowIso(),by:ME&&ME.u})}toast(t('saved'));if(!mdl.hidden&&mdlB.dataset.ref)fileModal(mdlB.dataset.ref);else drawAdmin();return}
+ if((x=g('[data-acty]'))){stop();x.parentElement.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===x));return}
+ const ref=!mdl.hidden&&mdlB.dataset.ref;
+ if(g('#acAdd')&&ref){stop();const txt=document.getElementById('acT').value.trim();if(!txt){toast(t('cr_txt'));return}const ty=(mdlB.querySelector('#acTy .on')||{}).dataset?.acty||'note';
+  if(ref.startsWith('d:'))keep(dealOf(ref.slice(2)));const r2=ref.startsWith('d:')?refOf('d',(CRM.deals.find(d=>d.id===ref.slice(2)||d.lead===ref.slice(3))||{id:ref.slice(2)}).id):ref;
+  CRM.acts.push({id:rid(8),ref:r2,ty,txt:txt.slice(0,1000),at:nowIso(),by:ME&&ME.u});toast(t('saved'));fileModal(r2);return}
+ if(g('#fuAdd')&&ref){stop();const d=parseD(document.getElementById('fuD').value);if(!d){toast(t('badDate'));return}
+  if(ref.startsWith('d:'))keep(dealOf(ref.slice(2)));const r2=ref.startsWith('d:')?refOf('d',(CRM.deals.find(d=>d.id===ref.slice(2)||d.lead===ref.slice(3))||{id:ref.slice(2)}).id):ref;
+  CRM.fu.push({id:rid(8),ref:r2,d:isoD(d),txt:document.getElementById('fuT').value.trim().slice(0,300),by:ME&&ME.u});toast(t('saved'));fileModal(r2);return}
+ if((x=g('[data-crm2]'))&&ref){stop();const d=dealOf(ref.slice(2));if(!d)return;await setStage(d,x.dataset.crm2);fileModal(refOf('d',d.id));drawAdmin();return}
+ if(g('#crEd')&&ref){stop();dealModal(dealOf(ref.slice(2)));return}
+ if(g('#crDl')&&ref){stop();const d=dealOf(ref.slice(2));confirmM(t('cr_delQ'),t('cr_del'),()=>{const r=refOf('d',d.id);CRM.deals=CRM.deals.filter(x=>x.id!==d.id);CRM.acts=CRM.acts.filter(a=>a.ref!==r);CRM.fu=CRM.fu.filter(f=>f.ref!==r);if(d.lead)api({a:'leadSet',id:d.lead,st:'lost'}).then(()=>loadOps(true)).catch(()=>{});drawAdmin()});return}
+ if(g('#crConv')&&ref){stop();const d=keep(dealOf(ref.slice(2))),n0=clients.length;ctModal(null);
+  const set=(i,v)=>{const el=document.getElementById(i);if(el&&v!=null)el.value=v};set('kA',d.org||d.name);set('kP',d.name);set('kM',d.phone);set('kN',d.n||1);
+  const sv=document.getElementById('kSv'),o=sv.onclick;sv.onclick=()=>{o();if(clients.length>n0){const c=clients[clients.length-1];c.em=c.em||d.email;d.client=c.id;d.src=d.src||'man';CRM.acts.push({id:rid(8),ref:refOf('c',c.id),ty:'note',txt:`${t('cr_conv_ok')} — ${d.name}`,at:nowIso(),by:ME&&ME.u});toast(t('cr_conv_ok'))}};return}
+ if(g('#crCp')){stop();copyTxt(segment(F.crs||'all').filter(r=>r.ph).map(r=>r.ph).join('\n'));return}
+ if((x=g('[data-crw]'))){const r=segment(F.crs||'all')[+x.dataset.crw];if(r)CRM.acts.push({id:rid(8),ref:r.ref,ty:'wa',txt:(document.getElementById('crM').value||'').slice(0,300).replace(/\{name\}/g,r.n),at:nowIso(),by:ME&&ME.u});x.textContent='✓ '+t('cr_sent');x.classList.add('gh');return}
+},true);
+document.addEventListener('input',e=>{if(e.target.id==='crQ'){F.crq=e.target.value;const p=e.target.selectionStart;drawAdmin();const q=document.getElementById('crQ');q.focus();q.setSelectionRange(p,p)}if(e.target.id==='crM'){F.crm=e.target.value;const R=segment(F.crs||'all');document.querySelectorAll('[data-crw]').forEach(a=>{const r=R[+a.dataset.crw];if(r)a.href=waUrl(r.ph,F.crm.replace(/\{name\}/g,r.n))});const ml=document.getElementById('crMl');if(ml)ml.href=ml.href.replace(/&body=.*$/,'&body='+encodeURIComponent(F.crm.replace(/\{name\}/g,'')))}});
+// client e-mail on the client form (for group e-mails)
+{const o=ctModal;ctModal=id=>{o(id);const c=id==null?null:C2(id),sv=document.getElementById('kSv');if(!sv)return;
+ const after=document.getElementById('kM').closest('div');after.insertAdjacentHTML('afterend',`<div><label class="l" for="kEm">${t('cr_email')}</label><input class="f" id="kEm" dir="ltr" type="email" value="${esc(c&&c.em||'')}"></div>`);
+ const old=sv.onclick;sv.onclick=()=>{const em=document.getElementById('kEm').value.trim();if(em&&!/^\S+@\S+\.\S+$/.test(em)){toast(t('cr_email'));return}const n0=clients.length;old();const tgt=c||(clients.length>n0?clients[clients.length-1]:null);if(tgt)tgt.em=em}}}
+// the client card gets a «file» button
+{const o=clModal;clModal=id=>{o(id);const f=mdlB.querySelector('.ft');if(f)f.insertAdjacentHTML('afterbegin',`<button class="btn sm" data-crf="c:${id}">📁 ${t('cr_file')}</button>`)}}
 }
 
 }
