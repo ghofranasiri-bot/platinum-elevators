@@ -1,6 +1,8 @@
 const { read, loadUsers, sameOrigin } = require('./_auth');
 const { put } = require('@vercel/blob');
 const { day, loadState, saveState, ensureToday, pushTo, PARTS, SUPS, TECH_NAMES, loadBiz, saveBiz, tok } = require('./_ops');
+const ZT = require('./_zatca');
+const MNA = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
 const now = () => new Date().toISOString();
 const nm = (users, u) => { const x = users.find(y => y.u === u); return x ? x.n : (TECH_NAMES[u] || { ar: u, en: u }); };
 module.exports = async (req, res) => {
@@ -16,6 +18,15 @@ module.exports = async (req, res) => {
   if (req.method === 'GET') {
     const a = req.query.a;
     if (a === 'vapid') return res.json({ ok: true, key: process.env.VAPID_PUBLIC || '' });
+    if (a === 'zatca') { if (!admin) return res.status(403).json({ ok: false }); return res.json({ ok: true, z: ZT.pub(await ZT.loadZ()) }); }
+    if (a === 'zxml') {
+      if (!admin) return res.status(403).end();
+      const no = String(req.query.no || ''); if (!/^[A-Za-z0-9-]{3,30}$/.test(no)) return res.status(400).end();
+      const { list, get } = require('@vercel/blob'); const r = await list({ prefix: 'zatca/inv/' + no + '-' }); if (!r.blobs.length) return res.status(404).end();
+      const last = r.blobs.sort((x, y) => x.pathname < y.pathname ? 1 : -1)[0], g = await get(last.pathname, { access: 'private' });
+      res.setHeader('Content-Type', 'application/xml; charset=utf-8'); res.setHeader('Content-Disposition', `attachment; filename="${no}.xml"`);
+      return res.send(Buffer.from(await new Response(g.stream).arrayBuffer()));
+    }
     if (a === 'biz') { if (!admin) return res.status(403).json({ ok: false }); const bz = await loadBiz(); return res.json({ ok: true, ver: bz.ver || 0, doc: bz.doc || null }); }
     if (dirty) await saveState(st);
     const d = day();
@@ -32,6 +43,48 @@ module.exports = async (req, res) => {
   const who = nm(users, me);
   const bld = j => j.c.ar;
   switch (b.a) {
+    case 'zCfg': {
+      if (!admin) return res.status(403).json({ ok: false });
+      const c = b.cfg || {}, S = v => String(v || '').trim().slice(0, 120), d = v => String(v || '').replace(/[٠-٩]/g, x => '٠١٢٣٤٥٦٧٨٩'.indexOf(x)).replace(/\D/g, '');
+      const cfg = { name: S(c.name), vat: d(c.vat), crn: d(c.crn), street: S(c.street), bno: d(c.bno), district: S(c.district), city: S(c.city), zip: d(c.zip), branch: S(c.branch), cat: S(c.cat) };
+      const bad = [];
+      if (cfg.name.length < 3) bad.push('name'); if (!/^3\d{13}3$/.test(cfg.vat)) bad.push('vat'); if (!/^\d{10}$/.test(cfg.crn)) bad.push('crn');
+      if (!/^\d{4}$/.test(cfg.bno)) bad.push('bno'); if (!/^\d{5}$/.test(cfg.zip)) bad.push('zip'); if (!cfg.street) bad.push('street'); if (!cfg.district) bad.push('district'); if (!cfg.city) bad.push('city');
+      if (bad.length) return res.status(400).json({ ok: false, e: 'bad', bad });
+      const env = ['sandbox', 'simulation', 'production'].includes(b.env) ? b.env : 'sandbox';
+      const z = await ZT.loadZ();
+      if (z.env !== env || (z.cfg && z.cfg.vat && z.cfg.vat !== cfg.vat)) { delete z.key; delete z.prod; z.icv = 0; z.pih = ZT.PIH0; z.onboardedAt = null; z.steps = null; }
+      z.cfg = cfg; z.env = env; await ZT.saveZ(z);
+      return res.json({ ok: true, z: ZT.pub(z) });
+    }
+    case 'zOnboard': {
+      if (!admin) return res.status(403).json({ ok: false });
+      const otp = String(b.otp || '').replace(/\D/g, '');
+      if (!/^\d{6}$/.test(otp)) return res.status(400).json({ ok: false, e: 'otp' });
+      const z = await ZT.loadZ();
+      if (!z.cfg || !z.cfg.vat) return res.status(400).json({ ok: false, e: 'cfg' });
+      const r = await ZT.onboard(z, otp);
+      z.steps = r.steps; await ZT.saveZ(z);
+      return res.json({ ok: r.ok, steps: r.steps, z: ZT.pub(z) });
+    }
+    case 'zSend': {
+      if (!admin) return res.status(403).json({ ok: false });
+      const z = await ZT.loadZ();
+      if (!z.prod) return res.status(400).json({ ok: false, e: 'notready' });
+      const bz = await loadBiz(), doc = bz.doc; const inv = doc && (doc.invoices || []).find(i => i.no === b.no);
+      if (!inv) return res.status(404).json({ ok: false });
+      if (inv.z && inv.z.ok && inv.z.env === z.env) return res.status(409).json({ ok: false, e: 'sent', z: inv.z });
+      const c = (doc.clients || []).find(x => x.id === inv.c) || {}, n = (doc.elevators || []).filter(e => e.c === c.id).length || 1, m = new Date(inv.m);
+      const buyer = c.vat ? { name: c.legal || c.ar, vat: c.vat, crn: null, street: c.street, bno: c.bno, district: c.district, city: c.city || 'جدة', zip: c.zip } : null;
+      if (buyer && !(buyer.street && /^\d{4}$/.test(buyer.bno || '') && /^\d{5}$/.test(buyer.zip || '') && buyer.district)) return res.status(400).json({ ok: false, e: 'buyer' });
+      const r = await ZT.sendInvoice(z, { no: inv.no, supply: String(inv.m).slice(0, 10), buyer, lines: [{ name: `عقد صيانة مصاعد — ${MNA[m.getMonth()]} ${m.getFullYear()} (${n} مصعد)`, qty: 1, price: +inv.a }] });
+      const { put } = require('@vercel/blob');
+      await put(`zatca/inv/${inv.no}-${String(r.icv).padStart(8, '0')}.xml`, r.xml, { access: 'private', addRandomSuffix: false, contentType: 'application/xml' });
+      const qrm = r.xml.match(/<cbc:ID>QR<\/cbc:ID>\s*<cac:Attachment>\s*<cbc:EmbeddedDocumentBinaryObject[^>]*>([^<]+)</);
+      inv.z = { ok: r.ok, st: r.st, simp: r.simp, uuid: r.uuid, icv: r.icv, at: r.at, env: z.env, qr: qrm ? qrm[1] : r.qr, msgs: r.msgs.slice(0, 8) };
+      await saveBiz(bz); await ZT.saveZ(z);
+      return res.json({ ok: r.ok, z: inv.z, ver: bz.ver });
+    }
     case 'ask': {
       if (!admin) return res.status(403).json({ ok: false });
       if (!process.env.ANTHROPIC_API_KEY) return res.status(400).json({ ok: false, e: 'nokey' });
