@@ -28,6 +28,17 @@ module.exports = async (req, res) => {
       }
     }
   } catch (e) { }
+  // the 1st of the month: the owners' monthly reports are ready to send, and the month can be closed in the books
+  try {
+    if (d.slice(8, 10) === '01') {
+      const bz = await loadBiz();
+      if (bz.doc && !bz.doc.demo) {
+        const admins = (await loadUsers()).filter(x => (x.r || 'admin') === 'admin' && !x.off).map(x => x.u);
+        const n = (bz.doc.clients || []).filter(c => c.ph).length;
+        await pushTo(st, admins, { title: 'تقارير الشهر للملاك 📄', body: `${n} تقرير جاهز للإرسال · وسجّل مخصص الزكاة وأقفل الشهر الماضي`, url: '/admin#contracts' });
+      }
+    }
+  } catch (e) { }
   await saveState(st);
   res.json({ ok: true, techs: techs.length, renew: ren });
 };

@@ -726,7 +726,7 @@ const syncStatus=()=>{elevators.forEach(e=>e.st='ok');visits.forEach(v=>{if(dd(v
 syncStatus();
 
 /* ---------- combo (search + «+») ---------- */
-const comboHTML=(list,id,val)=>{const it=L[list].find(i=>i.v===val)||L[list][0];return `<button type="button" class="cbb" id="${id}" data-v="${esc(it.v)}"><span>${esc(N(it))}</span><span>▾</span></button>`};
+const comboHTML=(list,id,val)=>{const it=(L[list]||[]).find(i=>i.v===val)||(L[list]||[])[0]||{v:'',ar:'—',en:'—'};return `<button type="button" class="cbb" id="${id}" data-v="${esc(it.v)}"><span>${esc(N(it))}</span><span>▾</span></button>`};
 const fillCombos=root=>root.querySelectorAll('.cb[data-list]').forEach(el=>{const v=el.querySelector('.cbb')?.dataset.v;el.innerHTML=comboHTML(el.dataset.list,el.dataset.id,v)});
 document.addEventListener('click',ev=>{
  const b=ev.target.closest('.cbb');const open=document.querySelector('.cbp');
@@ -1153,7 +1153,7 @@ function opsView(){
 }
 const ojModal=id=>{const j=OPS.jobs.find(x=>x.id===id);if(!j)return;const P=OPS.parts.filter(p=>p.job===id);
  show(`<h3>${esc(N(j.c))}</h3><div class="row" style="display:flex;gap:6px;flex-wrap:wrap">${kB(j.kind)}${jB(j.status)}</div>${kv([[t('tech'),esc(tName(j.tech))],[t('timeL'),esc(j.time)+' · '+esc(j.date)],[t('elevs'),j.elev.map(esc).join(' · ')],[t('addr'),`${esc(N(j.addr))} · <a href="${mapUrl(j)}" target="_blank" rel="noopener">${t('map')}</a>`]])}${evList(j)}${phGrid(j)}${P.length?`<h3 style="font-size:17px;margin-top:14px">${t('opsParts')}</h3>`+P.map(p=>`<button class="it" data-pr="${esc(p.id)}"><span>${esc(N(p.part))} × ${p.qty}</span>${prSB(p.status)}</button>`).join(''):''}<div class="ft"><button class="btn sm rd" id="ojDel">${t('cDel')}</button></div>`);document.getElementById('ojDel').onclick=async()=>{try{await api({a:'jobDel',id});hide();toast(t('saved'));loadOps(true)}catch(e){toast(t('chErr'))}}};
-const prModal=id=>{const p=OPS.parts.find(x=>x.id===id);if(!p)return;const sup=p.sup!=null?OPS.sups[p.sup]:null;
+let prModal=id=>{const p=OPS.parts.find(x=>x.id===id);if(!p)return;const sup=p.sup!=null?OPS.sups[p.sup]:null;
  const msg=`السلام عليكم ${sup?sup.ar:''}،\nنرغب بتوريد: ${p.part.ar} — الكمية ${p.qty}${p.note?`\nملاحظة: ${p.note}`:''}\nلموقع: ${p.b.ar} (${(p.elev||[]).join('، ')})\nرقم الطلب: ${p.po||p.id}\nنرجو تأكيد السعر وموعد التوريد.\nPlatinumlift — المصاعد البلاتينية`;
  show(`<h3>${esc(p.id)} · ${esc(N(p.part))} × ${p.qty}</h3>${prSB(p.status)}${kv([[t('site2'),esc(N(p.b))],[t('tech'),esc(tName(p.by))],[t('noteL'),esc(p.note||'—')],[t('supplier'),sup?esc(N(sup)):'—'],[t('po'),esc(p.po||'—')]])}
  ${p.status==='requested'||p.status==='approved'?`<label class="l">${t('supplier')}</label><div class="cb" data-list="sups" data-id="prS"><button type="button" class="cbb" data-v="${p.sup??0}"></button></div>`:''}
@@ -1473,8 +1473,8 @@ let bizHyd=d=>{BIZ.demo=!!d.demo;BIZ.bank=d.bank||null;if(d.fee)Object.assign(FE
  ino=Math.max(1000,...invoices.map(i=>+String(i.no).replace(/\D/g,'')||0))+1;monthVisits();syncStatus()};
 const ensureKeys=()=>{elevators.forEach(e=>{if(!e.qr)e.qr=rid(8)})};
 const bizFlush=async()=>{if(!BIZ.on||BIZ.saving)return;ensureKeys();const doc=bizDoc(),s=JSON.stringify(doc);if(s===BIZ.last)return;BIZ.saving=true;
- try{const r=await fetch('/api/ops',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify({a:'bizSave',ver:BIZ.ver,doc})});const d=await r.json().catch(()=>({}));
-  if(r.status===409&&d.doc){BIZ.ver=d.ver;bizHyd(d.doc);BIZ.last=JSON.stringify(bizDoc());toast(t('bzSync'));if(mdl.hidden)drawAdmin()}
+ try{const r=await fetch('/api/ops',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify({a:'bizSave',ver:BIZ.ver,doc,unlock:BIZ.unlock||undefined})});const d=await r.json().catch(()=>({}));
+  if(r.status===409&&d.doc){BIZ.ver=d.ver;bizHyd(d.doc);BIZ.last=JSON.stringify(bizDoc());toast(d.e==='locked'&&t('ax_locked')?fill(t('ax_locked'),{a:String(d.lock||'').split('-').reverse().join('/')}):t('bzSync'));if(mdl.hidden)drawAdmin()}
   else if(r.ok&&d.ok){BIZ.ver=d.ver;BIZ.last=s}else toast(t('bzErr'))}catch(e){toast(t('bzErr'))}BIZ.saving=false};
 const bizLoad=async()=>{if(BIZ.loading)return;BIZ.loading=true;try{const r=await fetch('/api/ops?a=biz',{credentials:'same-origin'});if(!r.ok)throw 0;const d=await r.json();
  if(d.doc){bizHyd(d.doc);BIZ.ver=d.ver;ensureKeys();BIZ.last=JSON.stringify(bizDoc())}else{BIZ.ver=d.ver||0;BIZ.demo=true;BIZ.last=''}
@@ -1632,7 +1632,7 @@ const ptModal2=k=>{const isNew=k==null,p=isNew?{ar:'',en:'',sku:'',q:0,mn:2,cost
 
 /* ---------- invoices: issue month, bank, real ZATCA QR ---------- */
 const issueMonth=()=>{const m=new Date(today.getFullYear(),today.getMonth(),1);let n=0;
- clients.forEach(c=>{c.n=elevators.filter(e=>e.c===c.id).length;if(!c.n||c.end<m||c.start>addD(0))return;if(invoices.some(i=>i.c===c.id&&i.m.getTime()===m.getTime()))return;invoices.push({no:'INV-'+(ino++),c:c.id,m,a:FEE[c.ct]*c.n,st:'unpaid'});n++});
+ clients.forEach(c=>{c.n=elevators.filter(e=>e.c===c.id).length;if(!c.n||c.end<m||c.start>addD(0))return;const cov=i=>i.c===c.id&&!i.ra&&!i.void&&(+i.pre>1?(m>=i.m&&m<new Date(i.m.getFullYear(),i.m.getMonth()+(+i.pre),1)):i.m.getTime()===m.getTime());if(invoices.some(cov))return;const pre=c.bill==='y'?12:0;invoices.push({no:'INV-'+(ino++),c:c.id,m,a:FEE[c.ct]*c.n*(pre||1),st:'unpaid',...(pre?{pre}:{})});n++});
  toast(n?fill(t('issued'),{n}):t('issuedNone'));F.inv='unpaid';drawAdmin()};
 const bankModal=()=>{const b=BIZ.bank||{};show(`<h3>🏦 ${t('bank')}</h3><label class="l" for="bkN">${t('bankN')}</label><input class="f" id="bkN" value="${esc(b.n||'')}"><label class="l" for="bkA">${t('accN')}</label><input class="f" id="bkA" value="${esc(b.a||'')}"><label class="l" for="bkI">${t('iban')}</label><input class="f" id="bkI" dir="ltr" placeholder="SA00 0000 0000 0000 0000 0000" value="${esc(b.i||'')}"><div class="ft"><button class="btn" id="bkS">${t('save')}</button></div>`);
  document.getElementById('bkS').onclick=()=>{const v=i=>document.getElementById(i).value.trim();BIZ.bank={n:v('bkN'),a:v('bkA'),i:toEn(v('bkI')).toUpperCase()};hide();toast(t('saved'))}};
@@ -1753,7 +1753,7 @@ const rateModal=(k,info,after)=>{let s=0;const bx=info?`<p class="sample" style=
  document.getElementById('rtGo').onclick=async()=>{try{await pubPost({a:'rate',k,s,text:document.getElementById('rtT').value});show(`<h3 style="text-align:center">🙏</h3><p class="bd g" style="white-space:normal;padding:12px 14px;text-align:center;display:block">${t('rateOk')}</p>`);after&&after()}catch(e){toast(e.message==='done'?t('rateDone'):t('eNet'))}}};
 let PRT=null,PKEY='';
 const portalSrc=p=>'/api/photo?k='+encodeURIComponent(PKEY)+'&p='+encodeURIComponent(p);
-const drawPortal=()=>{let el=document.getElementById('portal');if(!el){el=document.createElement('div');el.id='portal';document.body.appendChild(el)}
+let drawPortal=()=>{let el=document.getElementById('portal');if(!el){el=document.createElement('div');el.id='portal';document.body.appendChild(el)}
  const P=PRT;if(!P){el.innerHTML=`<div class="pt"><img src="/img/logo.png" alt=""><span class="sp"></span></div><div class="pw"><div class="pnl"><p>${t('pNF')}</p><a class="btn" href="/">${t('pBack')}</a></div></div>`;return}
  const c=P.client,end=toD(c.end),un=P.invoices.filter(i=>i.st!=='paid'),due=un.reduce((s,i)=>s+i.a*1.15,0),mo=P.jobs.filter(j=>j.date.slice(0,7)===isoD(today).slice(0,7));
  const tn=j=>N(j.tech);
@@ -1957,12 +1957,15 @@ let JR=[],ZK={};
  bizHyd=d=>{oh(d);JR=Array.isArray(d.jr)?d.jr:[];ZK=d.zk&&typeof d.zk==='object'?d.zk:{}}}
 
 /* ----- the ledger: automatic entries from the business data + manual entries ----- */
-const ledger=()=>{const E=[];const add=(d,desc,src,ref,lines)=>E.push({d:iso(d),desc,src,ref,lines:lines.filter(l=>r2(l.dr)||r2(l.cr)).map(l=>({a:l.a,dr:r2(l.dr),cr:r2(l.cr)}))});
- invoices.forEach(i=>{const c=N(C(i.c)),net=r2(i.a),vat=r2(net*.15),tot=r2(net+vat),id=iso(i.zd||i.m);
-  add(id,`${t('ac_inv')} ${i.no} — ${c}`,'inv',i.no,[{a:'1200',dr:tot},{a:'4100',cr:net},{a:'2200',cr:vat}]);
-  if(i.void)add(i.void,`${t('ac_cn')} ${i.no} — ${c}`,'cn',i.no,[{a:'4100',dr:net},{a:'2200',dr:vat},{a:'1200',cr:tot}]);
+const ledger=()=>{const E=[];const add=(d,desc,src,ref,lines,x)=>E.push({d:iso(d),desc,src,ref,...(x||{}),lines:lines.filter(l=>r2(l.dr)||r2(l.cr)).map(l=>({a:l.a,dr:r2(l.dr),cr:r2(l.cr)}))});
+ const lim=isoD(today);
+ invoices.forEach(i=>{const c=N(C(i.c)),net=r2(i.a),vat=r2(net*.15),tot=r2(net+vat),id=iso(i.zd||i.m),pre=+i.pre>1?+i.pre:0,ra=i.ra||(pre?'2600':'4100');
+  add(id,`${t('ac_inv')} ${i.no} — ${c}`,'inv',i.no,[{a:'1200',dr:tot},{a:ra,cr:net},{a:'2200',cr:vat}],{net,vat});
+  let rec=0;// a prepaid contract is recognised month by month (IFRS 15), never past the cancellation
+  if(pre){const m0=toD(i.m),per=r2(net/pre),stop=i.void||lim;for(let k=0;k<pre;k++){const dm=isoD(new Date(m0.getFullYear(),m0.getMonth()+k,1));if(dm>stop)break;const amt=k===pre-1?r2(net-per*(pre-1)):per;rec=r2(rec+amt);add(dm,`${t('ax_recog')} ${i.no} (${k+1}/${pre}) — ${c}`,'rec',i.no,[{a:'2600',dr:amt},{a:'4100',cr:amt}])}}
+  if(i.void)add(i.void,`${t('ac_cn')} ${i.no} — ${c}`,'cn',i.no,pre?[{a:'4100',dr:rec},{a:'2600',dr:r2(net-rec)},{a:'2200',dr:vat},{a:'1200',cr:tot}]:[{a:ra,dr:net},{a:'2200',dr:vat},{a:'1200',cr:tot}],{net,vat});
   if(i.st==='paid')add(i.pd||(i.paidAt?String(i.paidAt).slice(0,10):id),`${t('ac_pay')} ${i.no} — ${c}`,'pay',i.no,[{a:'1100',dr:tot},{a:'1200',cr:tot}])});
- purchases.filter(p=>p.st!=='draft').forEach(p=>{const s=r2(p.sub),v=r2(s*.15);add(p.d,`${t('ac_po')} ${p.no} — ${N(sups[p.s])||''}`,'po',p.no,[{a:'5100',dr:s},{a:'1300',dr:v},{a:'2100',cr:r2(s+v)}])});
+ purchases.filter(p=>p.st!=='draft').forEach(p=>{const s=r2(p.sub),v=r2(s*.15);add(p.d,`${t('ac_po')} ${p.no} — ${p.desc||N(sups[p.s])||''}`,'po',p.no,[{a:p.acc||'5100',dr:s},{a:'1300',dr:v},{a:'2100',cr:r2(s+v)}],{net:s,vat:v})});
  JR.forEach((j,k)=>E.push({d:j.d,desc:j.desc,src:'man',ref:k,id:j.id,lines:j.lines.map(l=>({a:l.a,dr:r2(l.dr),cr:r2(l.cr)}))}));
  return E.sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0)};
 const balances=(E,from,to)=>{const B={};E.forEach(e=>{if((from&&e.d<from)||(to&&e.d>to))return;e.lines.forEach(l=>{const b=B[l.a]=B[l.a]||{dr:0,cr:0};b.dr+=l.dr;b.cr+=l.cr})});return B};
@@ -1976,7 +1979,7 @@ const yearFig=y=>{const E=ledger(),from=`${y}-01-01`,to=`${y}-12-31`,P=balances(
 
 
 /* ----- finance view ----- */
-const fHead=()=>tabs('ftab',[['i',t('invoices')],['c',t('collect')],['z',t('zatcaT')],['v',t('zk_vat')],['k',t('zkTab')],['a',t('accounting')]]);
+const fHead=()=>tabs('ftab',[['i',t('invoices')],['c',t('collect')],['z',t('zatcaT')],['r',t('ax_rec')],['v',t('zk_vat')],['k',t('zkTab')],['a',t('accounting')]]);
 const yChips=key=>chips(key,years().map(y=>[String(y),String(y)]));
 const vVat=()=>{const y=today.getFullYear(),q=Math.floor(today.getMonth()/3),Q=F.vq==null?q:+F.vq,yr=F.vy==null?y:+F.vy,qs=`${yr}-${String(Q*3+1).padStart(2,'0')}-01`,qe=isoD(new Date(yr,Q*3+3,0)),due=new Date(yr,Q*3+4,0);
  const E=ledger().filter(e=>e.d>=qs&&e.d<=qe),sum=(src,a,side)=>r2(E.filter(e=>e.src===src).reduce((s,e)=>s+e.lines.filter(l=>l.a===a).reduce((x,l)=>x+l[side],0),0));
@@ -2002,8 +2005,9 @@ const vZakat=()=>{const y=F.zy==null?today.getFullYear()-(today.getMonth()<4?1:0
  <div class="ft">${booked?`<span class="bd g">${t('zk_booked')}</span>`:`<button class="btn" id="zkBook" data-y="${y}" ${Z1.due>0?'':'disabled'}>${t('zk_book')}</button>`}</div></div></div>`};
 
 const vAcc=()=>{const at=F.atab||'j',y=F.ay==null?today.getFullYear():+F.ay,f=yearFig(y);
- const head=fHead()+`<div class="bar2">${chips('atab',[['j',t('ac_j')],['tb',t('ac_tb')],['is',t('ac_is')],['bs',t('ac_bs')],['coa',t('ac_coa')]])}${at==='coa'?'':yChips('ay')}<button class="btn sm" id="acNew" style="margin-inline-start:auto">+ ${t('ac_new')}</button></div>`;
+ const head=fHead()+`<div class="bar2">${chips('atab',[['j',t('ac_j')],['tb',t('ac_tb')],['is',t('ac_is')],['bs',t('ac_bs')],['coa',t('ac_coa')],['cl','🔒 '+t('ax_cl')]])}${at==='coa'?'':yChips('ay')}<button class="btn sm" id="acNew" style="margin-inline-start:auto">+ ${t('ac_new')}</button></div>`;
  const kp=`<div class="kp"><button data-k="atab:is" class="g"><span>${t('ac_rev')}</span><b style="font-size:22px">${sar(f.rev)}</b></button><button data-k="atab:is"><span>${t('ac_exp')}</span><b style="font-size:22px">${sar(f.exp)}</b></button><button data-k="atab:is" class="${f.np<0?'r':'g'}"><span>${t('ac_np')}</span><b style="font-size:22px">${sar(f.np)}</b><small>${f.rev?Math.round(f.np/f.rev*100):0}%</small></button><button data-k="atab:bs"><span>${t('ac_bs')}</span><b style="font-size:22px">${sar(sumTy(f.Bc,'a'))}</b><small>${t('ac_assets')}</small></button></div>`;
+ if(at==='cl')return head+vClose();
  if(at==='j'){const E=f.E.filter(e=>e.d>=f.from&&e.d<=f.to).slice().reverse();
   return head+kp+`<p class="sample">${t('ac_note')}</p>`+tbl([t('ac_date'),t('ac_desc'),t('ac_src'),t('ac_acct'),t('ac_dr'),t('ac_cr')],E.slice(0,300).map(e=>`<tr ${e.src==='man'?`data-jr="${e.ref}"`:e.src==='po'?`data-po="${esc(e.ref)}"`:`data-iv="${esc(e.ref)}"`}><td class="num">${e.d}</td><td><b>${esc(e.desc)}</b></td><td><span class="bd ${e.src==='man'?'b':'n'}">${e.src==='man'?t('ac_man'):t('ac_auto')}</span></td><td>${e.lines.map(l=>`<div>${AN(l.a)}</div>`).join('')}</td><td class="num">${e.lines.map(l=>`<div>${l.dr?n0c(l.dr):''}&nbsp;</div>`).join('')}</td><td class="num">${e.lines.map(l=>`<div>${l.cr?n0c(l.cr):''}&nbsp;</div>`).join('')}</td></tr>`))}
  if(at==='tb'){const B=balances(f.E,null,f.to),rows=Object.keys(B).sort().filter(a=>r2(B[a].dr)||r2(B[a].cr));let td=0,tc=0;
@@ -2037,15 +2041,222 @@ const jrModal=k=>{const j=k==null?{d:isoD(today),desc:'',lines:[{a:'5500',dr:'',
  mdlB.oninput=sum;sum();
  document.getElementById('jAdd').onclick=()=>{document.getElementById('jLs').insertAdjacentHTML('beforeend',line({a:'5900'},n));n++;fillCombos(mdlB)};
  document.getElementById('jSv').onclick=()=>{const d=parseD(document.getElementById('jDt').value),desc=document.getElementById('jDs').value.trim(),[a,b]=sum();
-  if(!d){toast(t('badDate'));return}if(desc.length<2){toast(t('needName'));return}if(Math.abs(a-b)>=.01||!a){toast(t('ac_unb'));return}
+  if(!d){toast(t('badDate'));return}if(lockGuard(d)||(k!=null&&lockGuard(j.d)))return;if(desc.length<2){toast(t('needName'));return}if(Math.abs(a-b)>=.01||!a){toast(t('ac_unb'));return}
   const lines=[];for(let i=0;i<n;i++){const el=document.getElementById('jA'+i);if(!el)continue;const dr=val('jD'+i),cr=val('jC'+i);if(dr||cr)lines.push({a:el.dataset.v,dr,cr})}
   const o={id:(j.id||rid(8)),d:isoD(d),desc,lines,by:ME&&ME.u};if(k==null)JR.push(o);else JR[k]=o;hide();toast(t('saved'));drawAdmin()};
- const dl=document.getElementById('jDl');if(dl)dl.onclick=()=>confirmM(t('ac_delQ'),t('ac_del'),()=>{JR.splice(k,1);drawAdmin()})};
+ const dl=document.getElementById('jDl');if(dl)dl.onclick=()=>{if(lockGuard(j.d))return;confirmM(t('ac_delQ'),t('ac_del'),()=>{JR.splice(k,1);drawAdmin()})}};
 
 /* ----- account statement ----- */
 const ledModal=a=>{const E=ledger();let bal=0;const ty=AC(a).ty;
  const rows=E.filter(e=>e.lines.some(l=>l.a===a)).map(e=>{const dr=e.lines.filter(l=>l.a===a).reduce((s,l)=>s+l.dr,0),cr=e.lines.filter(l=>l.a===a).reduce((s,l)=>s+l.cr,0);bal+=debitNat(ty)?dr-cr:cr-dr;return `<tr><td class="num">${e.d}</td><td>${esc(e.desc)}</td><td class="num">${dr?n0c(dr):''}</td><td class="num">${cr?n0c(cr):''}</td><td class="num"><b>${n0c(bal)}</b></td></tr>`});
  show(`<h3>${t('ac_led')} · ${AN(a)}</h3>`+tbl([t('ac_date'),t('ac_desc'),t('ac_dr'),t('ac_cr'),t('ac_bal')],rows.reverse()))};
+
+
+/* ===== Accounting+ (15 Dec 2026): ZATCA ↔ books reconciliation, the VAT return in the authority's boxes, deferred revenue for
+   prepaid contracts, a monthly zakat provision, supplier invoices read from their QR, closed periods with an audit trail and
+   an auditor pack, and smart collection with a doubtful-debts allowance ===== */
+const AX={ar:{ax_rec:'مطابقة الهيئة',ax_recog:'إثبات إيراد مقدم',ax_ready:'جاهز للإقرار ✓',ax_issues:'يحتاج تصحيح قبل الإقرار',ax_q:'الفترة',
+ ax_ns:'في الدفاتر وما انرسلت للهيئة',ax_env:'انرسلت لبيئة التجربة بس',ax_chg:'المبلغ تغيّر بعد الإرسال — ألغها بإشعار دائن وأصدر فاتورة جديدة',ax_vnc:'ملغاة بدون إشعار دائن مقبول',ax_cnr:'إشعار دائن مرفوض',ax_nsv:'مشتريات بدون رقم ضريبي للمورد (ضريبة المدخلات تحتاج فاتورة ضريبية)',
+ ax_books:'ضريبة المخرجات في الدفاتر',ax_zat:'المُبلّغ للهيئة',ax_diff:'الفرق',ax_send:'أرسل',ax_open:'افتح',ax_all_ok:'كل فواتير الفترة مطابقة للهيئة',ax_demo:'البيانات تجريبية — المطابقة تشتغل على البيانات الحقيقية.',
+ ax_box:'البند',ax_amt:'المبلغ (ر.س)',ax_adj:'التعديلات',ax_vatc:'الضريبة',ax_copy:'نسخ',ax_frm:'إقرار ضريبة القيمة المضافة — بنفس بنود نموذج الهيئة',ax_frmP:'انسخ كل رقم لنفس البند في بوابة الهيئة. البنود الفاضية صفر لأن نشاط الشركة كله خاضع للنسبة الأساسية.',
+ b1:'1. المبيعات الخاضعة للنسبة الأساسية',b2:'2. مبيعات للمواطنين (صحة/تعليم خاص)',b3:'3. المبيعات المحلية الخاضعة للنسبة الصفرية',b4:'4. الصادرات',b5:'5. المبيعات المعفاة',b6:'6. إجمالي المبيعات',
+ b7:'7. المشتريات الخاضعة للنسبة الأساسية',b8:'8. الاستيراد (ضريبة مدفوعة في الجمارك)',b9:'9. الاستيراد (احتساب عكسي)',b10:'10. المشتريات الخاضعة للنسبة الصفرية',b11:'11. المشتريات المعفاة',b12:'12. إجمالي المشتريات',
+ b13:'13. إجمالي الضريبة المستحقة للفترة',b14:'14. تصحيحات من فترات سابقة (±5,000 ر.س)',b15:'15. الرصيد الدائن المرحّل من فترات سابقة',b16:'16. صافي الضريبة المستحقة (أو المستردة)',
+ ax_bill:'الفوترة',ax_bm:'شهرية',ax_by:'سنوية مقدّمًا (12 شهر)',ax_def:'إيرادات مؤجلة',ax_defP:'العقود المدفوعة مقدّمًا تنثبت إيرادًا شهرًا بشهر (المعيار الدولي 15)، والضريبة على تاريخ الفاتورة.',
+ ax_zp:'مخصص الزكاة الشهري',ax_zpP:'زكاة وضع الشركة لو انتهت السنة اليوم (الوعاء من المركز المالي + ربح السنة حتى الآن). تجنيبها شهريًا يمنع مفاجأة نهاية السنة.',ax_zpNow:'الزكاة على الوضع الحالي',ax_zpBk:'المُجنّب هذي السنة',ax_zpDo:'سجّل مخصص الشهر',ax_zpOk:'انسجل مخصص الشهر',ax_zpNo:'ما فيه فرق يحتاج تسجيل',
+ ax_how:'كيف انحسبت',ax_h1:'المصادر: رأس المال {a} + الأرباح المبقاة {b} + صافي الربح المعدّل {c} + القروض طويلة الأجل {d} + جاري الشركاء {e} + أخرى {f} = {g}',ax_h2:'الحسميات: صافي الأصول الثابتة {a} + الاستثمارات {b} + الخسائر المرحّلة {c} + أخرى {d} = {e}',ax_h3:'الوعاء = الأعلى بين (المصادر − الحسميات = {a}) وصافي الربح المعدّل ({b}) = {c}',ax_h4:'الزكاة = الوعاء × 2.5% × 365/354 (سنة ميلادية) = {a}',
+ ax_qr:'فاتورة مورد بالـQR',ax_qrP:'صوّر رمز QR على فاتورة المورد الضريبية، أو الصق نصه. النظام يقرأ الرقم الضريبي والمبلغ والضريبة ويتحقق منها.',ax_cam:'افتح الكاميرا',ax_img:'من صورة',ax_paste:'أو الصق نص الرمز',ax_read:'اقرأ',ax_noDet:'متصفحك ما يدعم قراءة الرمز بالكاميرا — استخدم «من صورة» أو الصق النص (أي تطبيق قارئ QR ينسخه).',
+ ax_seller:'المورد',ax_svat:'الرقم الضريبي للمورد',ax_ts:'تاريخ الفاتورة',ax_tot:'الإجمالي شامل الضريبة',ax_tax:'الضريبة',ax_net:'قبل الضريبة',ax_acc:'نوع المصروف',ax_save:'سجّلها في المشتريات',ax_ok1:'الرقم الضريبي صحيح',ax_bad1:'الرقم الضريبي غير صحيح — ضريبتها ما تنخصم',ax_ok2:'الضريبة 15% مطابقة',ax_bad2:'الضريبة ما تساوي 15% من المبلغ — راجع الفاتورة',ax_dup:'هذي الفاتورة مسجلة من قبل',ax_badQr:'الرمز ما هو رمز فاتورة إلكترونية سعودية',ax_saved:'انسجلت فاتورة المورد',
+ ax_cl:'الإقفال والتدقيق',ax_lock:'إقفال الفترات',ax_lockP:'الشهر المقفول ما يتعدل فيه قيد ولا فاتورة ولا مشتريات — حتى لو أحد حاول من جهاز ثاني، النظام يرفض. الفتح يحتاج سبب وينسجل.',ax_lockTo:'مقفول حتى',ax_none:'ما فيه إقفال',ax_lockM:'أقفل حتى نهاية {a}',ax_unlock:'افتح فترة',ax_why:'سبب الفتح (ينسجل في سجل التدقيق)',ax_locked:'الفترة مقفولة — ما يصير التعديل بتاريخ {a} أو قبله',ax_lkOk:'انقفلت الفترة',ax_ulOk:'انفتحت الفترة وانسجل السبب',
+ ax_chk:'قائمة إقفال الشهر',ax_c1:'فواتير الشهر صادرة',ax_c2:'كلها مرسلة للهيئة',ax_c3:'مخصص الزكاة مسجل',ax_c4:'مطابقة الضريبة سليمة',ax_c5:'التحصيل محدّث (ما فيه إشعارات تحويل معلقة)',
+ ax_aud:'سجل التدقيق',ax_audP:'كل تعديل على الدفاتر: مين ومتى ووش.',ax_pack:'حزمة المدقق (Excel)',ax_packP:'ميزان المراجعة والقوائم والقيود وإقرارات الضريبة والزكاة وأعمار الذمم وسجل التدقيق — ملف واحد بشعار الشركة.',ax_dl:'تنزيل',
+ au_lock:'أقفل الفترة حتى {a}',au_unlock:'فتح الفترة من {a} إلى {b} — السبب: {c}','au_jr+':'قيد جديد {a}','au_jr~':'تعديل قيد {a}','au_jr-':'حذف قيد {a}','au_inv+':'فاتورة جديدة {a}','au_inv~':'تغيير مبلغ فاتورة {a}','au_inv$':'تحصيل فاتورة {a}','au_inv?':'تغيير حالة فاتورة {a}','au_inv-':'حذف فاتورة {a}','au_po+':'مشتريات جديدة {a}','au_po~':'تعديل مشتريات {a}','au_po-':'حذف مشتريات {a}',
+ ax_col:'التحصيل الذكي',ax_colP:'رسالة تناسب عمر الدين، فيها رابط بوابة العميل للدفع أونلاين أو التحويل.',ax_wa:'ذكّر',ax_waAll:'ذكّر الكل واحد واحد',ax_next:'التالي',ax_ecl:'مخصص الديون المشكوك في تحصيلها',ax_eclP:'نسب تقديرية حسب عمر الدين (عدّلها مع المحاسب).',ax_eclNeed:'المخصص المطلوب',ax_eclHave:'المخصص الحالي',ax_eclDo:'سجّل التسوية',ax_eclOk:'انسجلت تسوية المخصص',ax_rate:'النسبة',
+ m1:'السلام عليكم {p}،\nتذكير ودي بفاتورة {n} لـ {b} بمبلغ {a} ر.س. تقدرون تسددون أونلاين أو بالتحويل من بوابتكم:\n{l}\nشاكرين تعاونكم — المصاعد البلاتينية',
+ m2:'السلام عليكم {p}،\nنذكّركم بفواتير متأخرة لـ {b} مجموعها {a} ر.س (أقدمها {d} يوم). نرجو السداد خلال 7 أيام من البوابة:\n{l}\nالمصاعد البلاتينية',
+ m3:'السلام عليكم {p}،\nإشعار أخير: مستحقات {b} المتأخرة {a} ر.س تجاوزت {d} يوم. نرجو السداد خلال 3 أيام لتفادي إيقاف خدمة الصيانة الدورية:\n{l}\nالمصاعد البلاتينية'},
+en:{ax_rec:'ZATCA reconciliation',ax_recog:'Prepaid revenue recognised',ax_ready:'Ready to file ✓',ax_issues:'Fix before filing',ax_q:'Period',
+ ax_ns:'In the books but not sent to ZATCA',ax_env:'Sent to a test environment only',ax_chg:'Amount changed after sending — cancel it with a credit note and issue a new invoice',ax_vnc:'Cancelled without an accepted credit note',ax_cnr:'Credit note rejected',ax_nsv:'Purchases without the supplier VAT number (input VAT needs a tax invoice)',
+ ax_books:'Output VAT in the books',ax_zat:'Reported to ZATCA',ax_diff:'Difference',ax_send:'Send',ax_open:'Open',ax_all_ok:'Every invoice of the period matches ZATCA',ax_demo:'Sample data — reconciliation runs on live data.',
+ ax_box:'Box',ax_amt:'Amount (SAR)',ax_adj:'Adjustments',ax_vatc:'VAT',ax_copy:'Copy',ax_frm:'VAT return — in the authority’s boxes',ax_frmP:'Copy each figure into the same box on the ZATCA portal. Empty boxes are zero because all the company’s supplies are standard-rated.',
+ b1:'1. Standard-rated sales',b2:'2. Private health/education to citizens',b3:'3. Zero-rated domestic sales',b4:'4. Exports',b5:'5. Exempt sales',b6:'6. Total sales',
+ b7:'7. Standard-rated domestic purchases',b8:'8. Imports (VAT paid at customs)',b9:'9. Imports (reverse charge)',b10:'10. Zero-rated purchases',b11:'11. Exempt purchases',b12:'12. Total purchases',
+ b13:'13. Total VAT due for the period',b14:'14. Corrections from previous periods (±5,000 SAR)',b15:'15. VAT credit carried forward',b16:'16. Net VAT due (or claimed)',
+ ax_bill:'Billing',ax_bm:'Monthly',ax_by:'Yearly in advance (12 months)',ax_def:'Deferred revenue',ax_defP:'Prepaid contracts are recognised month by month (IFRS 15); VAT on the invoice date.',
+ ax_zp:'Monthly zakat provision',ax_zpP:'The zakat if the year ended today (base from the balance sheet + this year’s profit so far). Setting it aside monthly avoids a year-end surprise.',ax_zpNow:'Zakat on the current position',ax_zpBk:'Provided this year',ax_zpDo:'Book this month’s provision',ax_zpOk:'Monthly provision booked',ax_zpNo:'Nothing to book',
+ ax_how:'How it was calculated',ax_h1:'Sources: capital {a} + retained earnings {b} + adjusted net profit {c} + long-term loans {d} + partners’ current {e} + other {f} = {g}',ax_h2:'Deductions: net fixed assets {a} + investments {b} + carried-forward losses {c} + other {d} = {e}',ax_h3:'Base = the higher of (sources − deductions = {a}) and adjusted net profit ({b}) = {c}',ax_h4:'Zakat = base × 2.5% × 365/354 (Gregorian year) = {a}',
+ ax_qr:'Supplier invoice by QR',ax_qrP:'Scan the QR on the supplier’s tax invoice, or paste its text. The VAT number, amount and VAT are read and checked.',ax_cam:'Open camera',ax_img:'From a photo',ax_paste:'or paste the QR text',ax_read:'Read',ax_noDet:'This browser cannot read QR codes from the camera — use «From a photo» or paste the text (any QR reader app copies it).',
+ ax_seller:'Supplier',ax_svat:'Supplier VAT number',ax_ts:'Invoice date',ax_tot:'Total incl. VAT',ax_tax:'VAT',ax_net:'Before VAT',ax_acc:'Expense type',ax_save:'Record as a purchase',ax_ok1:'Valid VAT number',ax_bad1:'Invalid VAT number — its VAT is not deductible',ax_ok2:'VAT is 15% ✔',ax_bad2:'VAT is not 15% of the amount — check the invoice',ax_dup:'This invoice is already recorded',ax_badQr:'Not a Saudi e-invoice QR',ax_saved:'Supplier invoice recorded',
+ ax_cl:'Closing & audit',ax_lock:'Closed periods',ax_lockP:'Nothing dated in a closed month can change — not an entry, an invoice or a purchase, even from another device. Reopening needs a reason and is logged.',ax_lockTo:'Closed up to',ax_none:'No closed period',ax_lockM:'Close up to the end of {a}',ax_unlock:'Reopen',ax_why:'Reason (logged in the audit trail)',ax_locked:'The period is closed — nothing dated {a} or earlier can change',ax_lkOk:'Period closed',ax_ulOk:'Period reopened and the reason logged',
+ ax_chk:'Month-end checklist',ax_c1:'The month’s invoices issued',ax_c2:'All sent to ZATCA',ax_c3:'Zakat provision booked',ax_c4:'VAT reconciliation clean',ax_c5:'Collections up to date (no pending transfer notices)',
+ ax_aud:'Audit trail',ax_audP:'Every change to the books: who, when and what.',ax_pack:'Auditor pack (Excel)',ax_packP:'Trial balance, statements, journal, VAT and zakat returns, receivables ageing and the audit trail — one workbook with the company logo.',ax_dl:'Download',
+ au_lock:'Closed the period up to {a}',au_unlock:'Reopened from {a} to {b} — reason: {c}','au_jr+':'New entry {a}','au_jr~':'Edited entry {a}','au_jr-':'Deleted entry {a}','au_inv+':'New invoice {a}','au_inv~':'Invoice amount changed {a}','au_inv$':'Invoice collected {a}','au_inv?':'Invoice status changed {a}','au_inv-':'Deleted invoice {a}','au_po+':'New purchase {a}','au_po~':'Edited purchase {a}','au_po-':'Deleted purchase {a}',
+ ax_col:'Smart collection',ax_colP:'A message that fits the age of the debt, with the client portal link to pay online or by transfer.',ax_wa:'Remind',ax_waAll:'Remind all, one by one',ax_next:'Next',ax_ecl:'Allowance for doubtful debts',ax_eclP:'Estimated rates by age (adjust with the accountant).',ax_eclNeed:'Required allowance',ax_eclHave:'Current allowance',ax_eclDo:'Book the adjustment',ax_eclOk:'Allowance adjustment booked',ax_rate:'Rate',
+ m1:'Hello {p},\nA friendly reminder of invoice {n} for {b}: SAR {a}. You can pay online or by transfer from your portal:\n{l}\nThank you — Platinumlift',
+ m2:'Hello {p},\nA reminder of overdue invoices for {b} totalling SAR {a} (oldest {d} days). Please settle within 7 days from your portal:\n{l}\nPlatinumlift',
+ m3:'Hello {p},\nFinal notice: the overdue balance for {b}, SAR {a}, is past {d} days. Please settle within 3 days to avoid suspension of routine maintenance:\n{l}\nPlatinumlift'}};
+for(const l of ['ar','en'])Object.assign(D[l],AX[l]);
+// more accounts: deferred revenue, parts revenue, the doubtful-debts allowance and its expense
+[['1210','مخصص الديون المشكوك في تحصيلها','Allowance for doubtful debts','a'],['2600','إيرادات مؤجلة','Deferred revenue','l'],['4300','إيرادات قطع الغيار','Parts revenue','r'],['5800','مصروف الديون المشكوك فيها','Doubtful debts expense','x']]
+ .forEach(a=>{if(!L.accts.some(x=>x.v===a[0]))L.accts.push({v:a[0],ar:a[0]+' · '+a[1],en:a[0]+' · '+a[2],nar:a[1],nen:a[2],ty:a[3]})});
+L.accts.sort((a,b)=>a.v<b.v?-1:1);
+const XP=[['5100','قطع غيار ومشتريات','Parts & purchases'],['5300','إيجار','Rent'],['5400','وقود ومواصلات','Fuel & transport'],['5500','عمومية وإدارية','General & admin'],['5900','أخرى','Other']];
+// the period lock, VAT-return corrections and allowance rates live in the business document
+let LK={},VR={},ECL={b0:1,b1:5,b2:15,b3:40};
+{const od=bizDoc,oh=bizHyd;bizDoc=()=>({...od(),lk:LK,vr:VR,ecl:ECL});bizHyd=d=>{oh(d);LK=d.lk&&typeof d.lk==='object'?d.lk:{};VR=d.vr&&typeof d.vr==='object'?d.vr:{};ECL={b0:1,b1:5,b2:15,b3:40,...(d.ecl||{})}}}
+const locked=d=>!!(LK.to&&iso(d)<=LK.to);
+const lockGuard=d=>{if(locked(d)){toast(fill(t('ax_locked'),{a:fmt(toD(LK.to))}));return true}return false};
+const qRange=()=>{const y=F.vy==null?today.getFullYear():+F.vy,Q=F.vq==null?Math.floor(today.getMonth()/3):+F.vq;return {y,Q,qs:`${y}-${String(Q*3+1).padStart(2,'0')}-01`,qe:isoD(new Date(y,Q*3+3,0)),due:new Date(y,Q*3+4,0)}};
+const qChips=()=>{const qs2=[];for(let k=0;k<4;k++)qs2.push([String(k),'Q'+(k+1)]);return `<div class="bar2">${chips('vy',years().map(v=>[String(v),String(v)]))}${chips('vq',qs2)}</div>`};
+const inQ=(d,R)=>d>=R.qs&&d<=R.qe;
+const vatFig=R=>{const E=ledger().filter(e=>inQ(e.d,R)),S=(src,k)=>r2(E.filter(e=>e.src===src).reduce((s,e)=>s+(+e[k]||0),0));
+ const man=r2(E.filter(e=>e.src==='man').reduce((s,e)=>s+e.lines.filter(l=>l.a==='2200').reduce((x,l)=>x+l.cr-l.dr,0)-e.lines.filter(l=>l.a==='1300').reduce((x,l)=>x+l.dr-l.cr,0),0));
+ return {sales:S('inv','net'),cn:S('cn','net'),vo:r2(S('inv','vat')-S('cn','vat')),pur:S('po','net'),vi:S('po','vat'),man}};
+const cpB=v=>`<button class="btn sm gh" data-cp="${r2(v).toFixed(2)}" style="padding:2px 8px">${t('ax_copy')}</button>`;
+
+/* 1) ZATCA ↔ books reconciliation */
+const vRec=()=>{const R=qRange(),I=invoices.filter(i=>inQ(iso(i.zd||i.m),R)),env=ZST&&ZST.env,live=ZST&&ZST.ready;
+ const issue=(i,k,lvl)=>({i,k,lvl});const L1=[];
+ I.forEach(i=>{if(i.void&&!(i.cn&&i.cn.ok))L1.push(issue(i,'ax_vnc','r'));if(i.cn&&!i.cn.ok)L1.push(issue(i,'ax_cnr','r'));
+  if(!i.z||!i.z.ok){if(!i.void)L1.push(issue(i,'ax_ns','r'))}else{if(env&&i.z.env&&i.z.env!==env)L1.push(issue(i,'ax_env','a'));if(i.z.a!=null&&+i.z.a!==+i.a&&!i.void)L1.push(issue(i,'ax_chg','r'))}});
+ const P=purchases.filter(p=>p.st!=='draft'&&inQ(iso(p.d),R)&&!/^3\d{13}3$/.test(p.sv||''));
+ const f=vatFig(R),rep=r2(I.filter(i=>i.z&&i.z.ok).reduce((s,i)=>s+r2(+i.a*.15),0)-I.filter(i=>i.cn&&i.cn.ok).reduce((s,i)=>s+r2(+i.a*.15),0)),diff=r2(f.vo-rep);
+ const red=L1.some(x=>x.lvl==='r')||Math.abs(diff)>=.01;
+ return fHead()+qChips()+(BIZ.demo?`<p class="sample">${t('ax_demo')}</p>`:'')+`<div class="kp"><button class="${red?'r':'g'}"><span>${red?t('ax_issues'):t('ax_ready')}</span><b style="font-size:22px">${L1.length}</b><small>Q${R.Q+1} ${R.y}</small></button><button data-k="ftab:v"><span>${t('ax_books')}</span><b style="font-size:22px">${sar(f.vo)}</b></button><button data-k="ftab:z"><span>${t('ax_zat')}</span><b style="font-size:22px">${sar(rep)}</b></button><button class="${Math.abs(diff)<.01?'g':'r'}"><span>${t('ax_diff')}</span><b style="font-size:22px">${sar(diff)}</b></button></div>`
+ +(L1.length?tbl([t('inv'),t('client'),t('total'),t('status'),''],L1.map(x=>`<tr data-iv="${esc(x.i.no)}"><td class="num"><b>${esc(x.i.no)}</b></td><td>${esc(N(C(x.i.c)))}</td><td class="num">${sar(x.i.a*1.15)}</td><td><span class="bd ${x.lvl}">${t(x.k)}</span></td><td>${x.k==='ax_ns'&&live?`<button class="btn sm" data-zs="${esc(x.i.no)}">${t('ax_send')}</button>`:''}</td></tr>`)):`<div class="pnl"><span class="bd g">${t('ax_all_ok')} ✓</span></div>`)
+ +(P.length?`<div class="pnl" style="margin-top:14px"><h3>⚠ ${t('ax_nsv')}</h3>${tbl([t('po'),t('supplier'),t('ac_date'),t('ax_tax')],P.map(p=>`<tr><td class="num">${esc(p.no)}</td><td>${esc(N(sups[p.s])||'—')}</td><td class="num">${fmt(toD(p.d))}</td><td class="num">${sar(r2(p.sub*.15))}</td></tr>`))}</div>`:'')};
+
+/* 2) VAT return in the authority's boxes */
+const vVatBox=()=>{const R=qRange(),f=vatFig(R),key=`${R.y}-${R.Q}`,vr=VR[key]||{};
+ const prevKey=R.Q?`${R.y}-${R.Q-1}`:`${R.y-1}-3`,pq=R.Q?{y:R.y,Q:R.Q-1}:{y:R.y-1,Q:3};
+ const pR={y:pq.y,Q:pq.Q,qs:`${pq.y}-${String(pq.Q*3+1).padStart(2,'0')}-01`,qe:isoD(new Date(pq.y,pq.Q*3+3,0))},pf=vatFig(pR),pv=VR[prevKey]||{},pNet=r2(pf.vo-pf.vi+pf.man+(+pv.c||0)-(+pv.cf||0));
+ const b14=vr.c!=null?+vr.c:0,b15=vr.cf!=null?+vr.cf:(pNet<0?-pNet:0),b13=r2(f.vo-f.vi+f.man),b16=r2(b13+b14-b15);
+ const row=(k,a,adj,v,ed)=>`<tr><td><b>${t(k)}</b>${ed?` <button class="ed" data-vre="${ed}" aria-label="edit">${pen}</button>`:''}</td><td class="num">${a==null?'':n0c(a)+' '+cpB(a)}</td><td class="num">${adj==null?'':n0c(adj)+' '+cpB(adj)}</td><td class="num">${v==null?'':'<b>'+n0c(v)+'</b> '+cpB(v)}</td></tr>`;
+ const z=k=>row(k,0,0,0);
+ return fHead()+qChips()+`<div class="kp"><button data-k="ftab:i,inv:all" class="g"><span>${t('vt_s')}</span><b style="font-size:22px">${sar(f.sales-f.cn)}</b></button><button><span>${t('vt_o')}</span><b style="font-size:22px">${sar(f.vo)}</b></button><button data-go="stock" data-k="stab:o"><span>${t('vt_i')}</span><b style="font-size:22px">${sar(f.vi)}</b></button><button class="${b16>0?'a':'g'}" data-k="ftab:r"><span>${t('b16').replace(/^16\. /,'')}</span><b style="font-size:22px">${sar(b16)}</b><small>${t('vt_due')} ${fmt(R.due)}</small></button></div>
+ <div class="bar2"><button class="btn sm" id="axQr">📷 ${t('ax_qr')}</button><button class="btn sm gh" data-tb="ftab" data-fv="r">🔎 ${t('ax_rec')}</button></div>
+ <div class="pnl"><h3>${t('ax_frm')} · Q${R.Q+1} ${R.y}</h3><p class="sample" style="margin-top:0">${t('ax_frmP')}</p>${tbl([t('ax_box'),t('ax_amt'),t('ax_adj'),t('ax_vatc')],[row('b1',f.sales,-f.cn,f.vo),z('b2'),z('b3'),z('b4'),z('b5'),row('b6',f.sales,-f.cn,f.vo),row('b7',f.pur,0,f.vi),z('b8'),z('b9'),z('b10'),z('b11'),row('b12',f.pur,0,f.vi),row('b13',null,null,b13),row('b14',null,null,b14,'c'),row('b15',null,null,b15,'cf'),row('b16',null,null,b16)])}
+ <p class="sample">${t('vt_due')}: <span class="num">${fmt(R.due)}</span> ${dayB(R.due)} · ${t('vt_note')}</p></div>`};
+
+/* 4) zakat: monthly provision + how it was calculated */
+const zkAccrued=y=>r2(JR.filter(j=>j.zka===y||j.zk===y).reduce((s,j)=>s+j.lines.filter(l=>l.a==='5700').reduce((x,l)=>x+(+l.dr||0)-(+l.cr||0),0),0));
+const zkExtra=y=>{const Z1=zakat(y),acc=zkAccrued(y),cur=y===today.getFullYear(),M=today.getMonth()+1,f=v=>sar(v);
+ const months=[];for(let m=1;m<=12;m++){const k=`${y}-${String(m).padStart(2,'0')}`;months.push([m,r2(JR.filter(j=>j.zka===y&&String(j.zkm||'')<=k).reduce((s,j)=>s+j.lines.filter(l=>l.a==='5700').reduce((x,l)=>x+(+l.dr||0)-(+l.cr||0),0),0))])}
+ const mx=Math.max(1,...months.map(x=>x[1]),Z1.due);
+ return `<div class="gd" style="margin-top:14px"><div class="pnl"><h3>${t('ax_zp')} · ${y}</h3><p class="sample" style="margin-top:0">${t('ax_zpP')}</p>${kv([[t('ax_zpNow'),`<b>${f(Z1.due)}</b>`],[t('ax_zpBk'),f(acc)],[`<b>${t('ax_diff')}</b>`,`<b>${f(r2(Z1.due-acc))}</b>`]])}
+ <div style="display:flex;align-items:flex-end;gap:4px;height:70px;margin:12px 0 4px">${months.map(([m,v])=>`<i title="${m}: ${n0c(v)}" style="flex:1;height:${Math.max(2,v/mx*66)}px;border-radius:4px 4px 0 0;background:${cur&&m===M?'var(--ac)':'color-mix(in srgb,var(--ac) 45%,transparent)'}"></i>`).join('')}</div>
+ <div class="ft">${cur?`<button class="btn" id="zkAcc" data-y="${y}" ${Math.abs(Z1.due-acc)<1?'disabled':''}>${t('ax_zpDo')}</button>`:''}</div></div>
+ <div class="pnl"><h3>${t('ax_how')}</h3><ol class="sample" style="margin:0;padding-inline-start:20px;line-height:1.9">
+ <li>${fill(t('ax_h1'),{a:f(Z1.cap),b:f(Math.max(0,Z1.re)),c:f(Math.max(0,Z1.npAdj)),d:f(Z1.ltl),e:f(Z1.pc),f:f(+Z1.z.oth||0),g:f(Z1.src)})}</li>
+ <li>${fill(t('ax_h2'),{a:f(Z1.fa),b:f(Z1.inv),c:f(Z1.loss),d:f(+Z1.z.odd||0),e:f(Z1.ded)})}</li>
+ <li>${fill(t('ax_h3'),{a:f(r2(Z1.src-Z1.ded)),b:f(Z1.npAdj),c:f(Z1.base)})}</li>
+ <li>${fill(t('ax_h4'),{a:f(Z1.due)})}</li></ol></div></div>`};
+
+/* 6) closing & audit */
+let AUD=null;
+const audLoad=async()=>{try{const r=await fetch('/api/ops?a=audit',{credentials:'same-origin'});const d=await r.json();if(d.ok){AUD=d.audit;if(view==='finance'&&F.ftab==='a'&&F.atab==='cl'&&mdl.hidden)drawAdmin()}}catch(e){}};
+const audTxt=x=>fill(t('au_'+x.k)||x.k,x.k==='unlock'?{a:x.from,b:x.to||'—',c:x.why||''}:x.k==='lock'?{a:x.to}:{a:x.no||x.desc||x.id||''});
+const vClose=()=>{const pm=new Date(today.getFullYear(),today.getMonth(),0),pmIso=isoD(pm),ms=new Date(pm.getFullYear(),pm.getMonth(),1),mIso=isoD(ms).slice(0,7);
+ const ML=lang==='ar'?MN.ar:MN.en,mName=`${ML[pm.getMonth()]} ${pm.getFullYear()}`;
+ const minv=invoices.filter(i=>iso(i.m).slice(0,7)===mIso),R={qs:isoD(ms),qe:pmIso},rec=invoices.filter(i=>inQ(iso(i.zd||i.m),R));
+ const C=[[t('ax_c1'),minv.length>0],[t('ax_c2'),!BIZ.demo&&rec.length>0&&rec.every(i=>i.void?(i.cn&&i.cn.ok):(i.z&&i.z.ok))],[t('ax_c3'),JR.some(j=>j.zka===pm.getFullYear()&&j.zkm===mIso)],[t('ax_c4'),rec.every(i=>!(i.z&&i.z.ok&&i.z.a!=null&&+i.z.a!==+i.a))],[t('ax_c5'),!invoices.some(i=>i.claim&&i.st!=='paid')]];
+ if(AUD==null)audLoad();
+ return `<div class="gd"><div class="pnl"><h3>🔒 ${t('ax_lock')}</h3><p class="sample" style="margin-top:0">${t('ax_lockP')}</p>${kv([[t('ax_lockTo'),LK.to?`<b class="num">${fmt(toD(LK.to))}</b>`:t('ax_none')]])}
+ <div class="ft" style="flex-wrap:wrap">${!LK.to||LK.to<pmIso?`<button class="btn" id="axLock" data-to="${pmIso}">${fill(t('ax_lockM'),{a:mName})}</button>`:''}${LK.to?`<button class="btn gh" id="axUnlock">${t('ax_unlock')}</button>`:''}</div></div>
+ <div class="pnl"><h3>✅ ${t('ax_chk')} · ${mName}</h3>${C.map(c=>`<div class="it" style="cursor:default"><span>${c[0]}</span><span class="bd ${c[1]?'g':'a'}">${c[1]?'✓':'—'}</span></div>`).join('')}</div></div>
+ <div class="pnl" style="margin-top:14px"><h3>📦 ${t('ax_pack')}</h3><p class="sample" style="margin-top:0">${t('ax_packP')}</p><div class="ft"><button class="btn" id="axPack">${t('ax_dl')} · ${F.ay}</button></div></div>
+ <div class="pnl" style="margin-top:14px"><h3>🧾 ${t('ax_aud')}</h3><p class="sample" style="margin-top:0">${t('ax_audP')}</p>${AUD==null?'<p class="sample">…</p>':tbl([t('ac_date'),t('tech'),t('ac_desc')],AUD.slice(0,120).map(x=>`<tr><td class="num">${esc(String(x.at).slice(0,16).replace('T',' '))}</td><td>${esc(x.by||'')}</td><td>${esc(audTxt(x))}</td></tr>`))}</div>`};
+
+/* 7) smart collection + doubtful-debts allowance */
+const ageB=a=>a<=30?0:a<=60?1:a<=90?2:3;
+const colRows=()=>{const un=invoices.filter(i=>i.st==='unpaid'&&!i.void),age=i=>Math.max(0,-dd(i.m));
+ return clients.map(c=>{const u=un.filter(i=>i.c===c.id);if(!u.length)return null;const old=Math.max(...u.map(age));return {c,u,sum:r2(u.reduce((s,i)=>s+i.a*1.15,0)),old,b:ageB(old)}}).filter(Boolean).sort((a,b)=>b.old-a.old)};
+const colMsg=async r=>{const c=r.c;if(!c.tok){c.tok=rid(22);await bizFlush()}const l=location.origin+'/p/'+c.tok;
+ return fill(t(r.b===0?'m1':r.b===1?'m2':'m3'),{p:c.cp||'',b:N(c),a:n0c(r.sum),n:r.u[0].no,d:r.old,l})};
+const eclFig=()=>{const B=[0,0,0,0];colRows().forEach(r=>r.u.forEach(i=>{B[ageB(Math.max(0,-dd(i.m)))]+=i.a*1.15}));const rt=[ECL.b0,ECL.b1,ECL.b2,ECL.b3].map(x=>(+x||0)/100);
+ const need=r2(B.reduce((s,v,k)=>s+v*rt[k],0)),have=r2(-net(balances(ledger()),'1210'));return {B,rt,need,have}};
+const vColl=()=>{const R1=colRows(),E1=eclFig(),BL=[t('ag0'),t('ag1'),t('ag2'),t('ag3')];
+ return `<div class="pnl" style="margin-top:14px"><h3>📲 ${t('ax_col')}</h3><p class="sample" style="margin-top:0">${t('ax_colP')}</p>
+ ${R1.length?`<div class="ft" style="margin:0 0 8px"><button class="btn sm" id="axWaAll">${t('ax_waAll')} (${R1.filter(r=>r.c.ph).length})</button></div>`+tbl([t('client'),t('outst'),t('oldest'),''],R1.map((r,k)=>`<tr data-cl="${r.c.id}"><td><b>${esc(N(r.c))}</b></td><td class="num">${sar(r.sum)}</td><td><span class="bd ${['g','a','r','r'][r.b]}">${r.old} ${t('days')}</span></td><td><button class="btn sm" data-axwa="${k}">${t('ax_wa')}</button></td></tr>`)):''}</div>
+ <div class="pnl" style="margin-top:14px"><h3>${t('ax_ecl')}</h3><p class="sample" style="margin-top:0">${t('ax_eclP')}</p>${tbl([t('oldest'),t('outst'),t('ax_rate'),t('ax_eclNeed')],E1.B.map((v,k)=>`<tr><td>${BL[k]||k}</td><td class="num">${sar(v)}</td><td class="num">${(E1.rt[k]*100).toFixed(0)}% <button class="ed" data-ecl="b${k}" aria-label="edit">${pen}</button></td><td class="num">${sar(v*E1.rt[k])}</td></tr>`))}
+ ${kv([[t('ax_eclNeed'),`<b>${sar(E1.need)}</b>`],[t('ax_eclHave'),sar(E1.have)],[t('ax_diff'),sar(r2(E1.need-E1.have))]])}<div class="ft"><button class="btn" id="axEcl" ${Math.abs(E1.need-E1.have)<1||BIZ.demo?'disabled':''}>${t('ax_eclDo')}</button></div></div>`};
+
+/* 5) supplier invoice from its QR (TLV, base64) */
+const tlvRead=s=>{try{const b=Uint8Array.from(atob(String(s).trim().replace(/\s+/g,'')),c=>c.charCodeAt(0)),o={};let i=0;const dec=new TextDecoder();
+ while(i+1<b.length){const tg=b[i],ln=b[i+1];if(i+2+ln>b.length)break;o[tg]=dec.decode(b.slice(i+2,i+2+ln));i+=2+ln}
+ return o[1]&&o[2]&&o[4]?{name:o[1],vat:toEn(o[2]).trim(),ts:o[3]||'',tot:r2(o[4]),tax:r2(o[5]||0)}:null}catch(e){return null}};
+const qrForm=(raw,q)=>{const vOk=/^3\d{13}3$/.test(q.vat),net=r2(q.tot-q.tax),tOk=Math.abs(r2(net*.15)-q.tax)<=.05,dup=purchases.some(p=>p.qr===raw||(p.sv===q.vat&&r2(+p.sub*1.15)===q.tot&&p.ts===q.ts)),d=toD(q.ts.slice(0,10));
+ L.xacc=XP.map(x=>({v:x[0],ar:x[1],en:x[2]}));
+ show(`<h3>📷 ${t('ax_qr')}</h3>${kv([[t('ax_seller'),esc(q.name)],[t('ax_svat'),`<span class="num">${esc(q.vat)}</span> <span class="bd ${vOk?'g':'r'}">${vOk?t('ax_ok1'):t('ax_bad1')}</span>`],[t('ax_ts'),`<span class="num">${esc(q.ts.replace('T',' ').slice(0,16))}</span>`],[t('ax_net'),sar(net)],[t('ax_tax'),`${sar(q.tax)} <span class="bd ${tOk?'g':'a'}">${tOk?t('ax_ok2'):t('ax_bad2')}</span>`],[`<b>${t('ax_tot')}</b>`,`<b>${sar(q.tot)}</b>`]])}
+ ${dup?`<p class="bd r" style="display:block;white-space:normal;padding:10px">${t('ax_dup')}</p>`:''}<label class="l">${t('ax_acc')}</label><div class="cb" data-list="xacc" data-id="axA"><button type="button" class="cbb" data-v="5100"></button></div>
+ <label class="l" for="axD">${t('ac_desc')}</label><input class="f" id="axD" value="${esc(q.name)}"><div class="ft"><button class="btn" id="axSv" ${dup?'disabled':''}>${t('ax_save')}</button></div>`);
+ document.getElementById('axSv').onclick=()=>{if(lockGuard(d))return;let s=sups.findIndex(x=>x.vat===q.vat||x.ar===q.name);if(s<0){sups.push({ar:q.name,en:q.name,vat:vOk?q.vat:''});s=sups.length-1}
+  const no='SI-'+(q.ts.replace(/\D/g,'').slice(2,12)||rid(6));purchases.push({no,s,d,n:1,sub:net,st:'received',sv:vOk?q.vat:'',qr:raw,ts:q.ts,acc:document.getElementById('axA').dataset.v||'5100',desc:document.getElementById('axD').value.trim().slice(0,120),src:'qr',vw:tOk?0:1});
+  purchases.sort((a,b)=>a.d-b.d);hide();toast(t('ax_saved'));drawAdmin()}};
+const qrModal=()=>{const det='BarcodeDetector' in window;
+ show(`<h3>📷 ${t('ax_qr')}</h3><p class="sample" style="margin-top:0">${t('ax_qrP')}</p>${det?'':`<p class="sample" style="color:var(--am,#b7791f)">${t('ax_noDet')}</p>`}
+ <div class="ft" style="flex-wrap:wrap">${det?`<button class="btn" id="axCam">${t('ax_cam')}</button>`:''}<label class="btn gh" style="cursor:pointer">${t('ax_img')}<input type="file" accept="image/*" id="axFile" hidden></label></div>
+ <video id="axV" playsinline muted style="width:100%;border-radius:12px;display:none;margin-top:8px"></video>
+ <label class="l" for="axT">${t('ax_paste')}</label><textarea class="f" id="axT" rows="3" dir="ltr"></textarea><div class="ft"><button class="btn gh" id="axGo">${t('ax_read')}</button></div>`);
+ let stream=null;const stop=()=>{if(stream){stream.getTracks().forEach(x=>x.stop());stream=null}};
+ const got=raw=>{const q=tlvRead(raw);stop();if(!q){toast(t('ax_badQr'));return}qrForm(raw,q)};
+ document.getElementById('axGo').onclick=()=>got(document.getElementById('axT').value);
+ const fi=document.getElementById('axFile');fi.onchange=async()=>{const f=fi.files[0];if(!f)return;if(!det){toast(t('ax_noDet'));return}try{const bm=await createImageBitmap(f),r=await new BarcodeDetector({formats:['qr_code']}).detect(bm);if(r[0])got(r[0].rawValue);else toast(t('ax_badQr'))}catch(e){toast(t('ax_badQr'))}};
+ const cam=document.getElementById('axCam');if(cam)cam.onclick=async()=>{try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});const v=document.getElementById('axV');v.srcObject=stream;v.style.display='block';await v.play();const bd=new BarcodeDetector({formats:['qr_code']});
+  const tick=async()=>{if(!stream||mdl.hidden){stop();return}try{const r=await bd.detect(v);if(r[0]){got(r[0].rawValue);return}}catch(e){}requestAnimationFrame(tick)};tick()}catch(e){toast(t('ax_noDet'))}}};
+
+/* 6b) the auditor pack */
+const auditorPack=async()=>{const y=+F.ay||today.getFullYear(),f=yearFig(y),ar=lang==='ar';globalThis.__nxBrand=()=>({logo:'/img/logo.png',name:ar?'المصاعد البلاتينية':'Platinumlift'});
+ let X;try{X=await import('/xlsx-pro.js');await X.brandReady()}catch(e){toast(t('eNet'));return}
+ const co=ar?'المصاعد البلاتينية — Platinumlift':'Platinumlift',per=`${y}`,head=(title)=>[[title],[co],[`${ar?'الفترة':'Period'}: ${per}`],[]];
+ const B=balances(f.E,null,f.to),tb=Object.keys(B).sort().filter(a=>r2(B[a].dr)||r2(B[a].cr)).map(a=>{const d=r2(B[a].dr-B[a].cr);return [a,ar?AC(a).nar:AC(a).nen,r2(B[a].dr),r2(B[a].cr),d>0?d:0,d<0?-d:0]});
+ const nm=a=>ar?AC(a).nar:AC(a).nen,sec=(Bx,ty)=>Object.keys(Bx).filter(a=>AC(a).ty===ty&&net(Bx,a)).sort().map(a=>[a,nm(a),net(Bx,a)]);
+ const vq=[0,1,2,3].map(Q=>{const R={qs:`${y}-${String(Q*3+1).padStart(2,'0')}-01`,qe:isoD(new Date(y,Q*3+3,0))},v=vatFig(R);return ['Q'+(Q+1),v.sales,v.cn,v.vo,v.pur,v.vi,r2(v.vo-v.vi+v.man)]});
+ const Z1=zakat(y),ag=colRows().map(r=>[N(r.c),r.u.length,r.sum,r.old]);
+ const sheets=[
+  {name:ar?'ميزان المراجعة':'Trial balance',rows:[...head(ar?'ميزان المراجعة':'Trial balance'),[ar?'الحساب':'Code',ar?'الاسم':'Account',ar?'مدين':'Debit',ar?'دائن':'Credit',ar?'رصيد مدين':'Dr balance',ar?'رصيد دائن':'Cr balance'],...tb,[ar?'الإجمالي':'Total','',r2(tb.reduce((s,x)=>s+x[2],0)),r2(tb.reduce((s,x)=>s+x[3],0)),r2(tb.reduce((s,x)=>s+x[4],0)),r2(tb.reduce((s,x)=>s+x[5],0))]]},
+  {name:ar?'قائمة الدخل':'Income statement',rows:[...head(ar?'قائمة الدخل':'Income statement'),[ar?'الحساب':'Code',ar?'الاسم':'Account',ar?'المبلغ':'Amount'],...sec(f.P,'r'),[ar?'إجمالي الإيرادات':'Total revenue','',f.rev],...sec(f.P,'x'),[ar?'إجمالي المصروفات':'Total expenses','',f.exp],[ar?'صافي الربح':'Net profit','',f.np]]},
+  {name:ar?'المركز المالي':'Balance sheet',rows:[...head(ar?'المركز المالي':'Balance sheet'),[ar?'الحساب':'Code',ar?'الاسم':'Account',ar?'الرصيد':'Balance'],...sec(f.Bc,'a'),...sec(f.Bc,'l'),...sec(f.Bc,'e').filter(x=>x[0]!=='3200'),['3200',nm('3200'),r2(net(f.Bc,'3200')+f.priorNp)],['',ar?'ربح السنة':'Profit for the year',f.np]]},
+  {name:ar?'دفتر القيود':'Journal',rows:[...head(ar?'دفتر القيود':'Journal'),[ar?'التاريخ':'Date',ar?'البيان':'Description',ar?'الحساب':'Account',ar?'مدين':'Debit',ar?'دائن':'Credit'],...f.E.filter(e=>e.d>=f.from&&e.d<=f.to).flatMap(e=>e.lines.map(l=>[e.d,e.desc,l.a+' '+nm(l.a),l.dr||'',l.cr||'']))]},
+  {name:ar?'إقرارات الضريبة':'VAT returns',rows:[...head(ar?'ضريبة القيمة المضافة حسب الربع':'VAT by quarter'),[ar?'الربع':'Quarter',ar?'المبيعات':'Sales',ar?'إشعارات دائنة':'Credit notes',ar?'ضريبة المخرجات':'Output VAT',ar?'المشتريات':'Purchases',ar?'ضريبة المدخلات':'Input VAT',ar?'الصافي':'Net due'],...vq]},
+  {name:ar?'الزكاة':'Zakat',rows:[...head(ar?'احتساب الزكاة':'Zakat computation'),[ar?'البند':'Item',ar?'المبلغ':'Amount'],[ar?'رأس المال':'Capital',Z1.cap],[ar?'الأرباح المبقاة':'Retained earnings',Math.max(0,Z1.re)],[ar?'صافي الربح المعدّل':'Adjusted net profit',Z1.npAdj],[ar?'قروض طويلة الأجل':'Long-term loans',Z1.ltl],[ar?'جاري الشركاء':'Partners’ current',Z1.pc],[ar?'إجمالي المصادر':'Total sources',Z1.src],[ar?'إجمالي الحسميات':'Total deductions',Z1.ded],[ar?'الوعاء الزكوي':'Zakat base',Z1.base],[ar?'الزكاة المستحقة':'Zakat due',Z1.due]]},
+  {name:ar?'أعمار الذمم':'Receivables ageing',rows:[...head(ar?'أعمار الذمم':'Receivables ageing'),[ar?'العميل':'Client',ar?'عدد الفواتير':'Invoices',ar?'المستحق':'Outstanding',ar?'أقدم (يوم)':'Oldest (days)'],...ag]},
+  {name:ar?'سجل التدقيق':'Audit trail',rows:[...head(ar?'سجل التدقيق':'Audit trail'),[ar?'الوقت':'Time',ar?'المستخدم':'User',ar?'العملية':'Change'],...(AUD||[]).map(x=>[String(x.at).slice(0,16).replace('T',' '),x.by||'',audTxt(x)])]}];
+ const bytes=X.buildWorkbook(sheets,{rtl:ar}),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([bytes],{type:X.XLSX_MIME}));a.download=`Platinumlift-auditor-pack-${y}.xlsx`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000)};
+
+/* the finance tabs: «مطابقة الهيئة», the VAT boxes, the zakat provision, closing & audit, smart collection */
+{const o=V.finance;V.finance=function(){const tb=F.ftab;if(tb==='r')return vRec();if(tb==='v')return vVatBox();
+ let h=o.apply(this,arguments);
+ if(tb==='k'){const y=F.zy==null?today.getFullYear()-(today.getMonth()<4?1:0):+F.zy;h+=zkExtra(y)}
+if(tb==='a')h=h.replace(/(<button class="btn sm" id="acNew")/,`<button class="btn sm gh" id="axQr2">📷 QR</button>$1`);
+ if(tb==='c')h+=vColl();
+ return h}}
+
+/* clicks */
+window.addEventListener('click',async e=>{if(app.hidden)return;const g=s=>e.target.closest(s),stop=()=>{e.stopImmediatePropagation();e.preventDefault()};let x;
+ if(g('#axQr')||g('#axQr2')){stop();qrModal();return}
+ if((x=g('[data-cp]'))){stop();copyTxt(x.dataset.cp);return}
+ if((x=g('[data-vre]'))){stop();const R=qRange(),key=`${R.y}-${R.Q}`,k=x.dataset.vre,cur=(VR[key]||{})[k];
+  show(`<h3>${t(k==='c'?'b14':'b15')} · Q${R.Q+1} ${R.y}</h3><input class="f" id="vrV" inputmode="decimal" value="${cur==null?'':cur}"><div class="ft"><button class="btn" id="vrS">${t('save')}</button></div>`);
+  document.getElementById('vrS').onclick=()=>{const v=toEn(document.getElementById('vrV').value).trim();VR[key]={...(VR[key]||{})};if(v==='')delete VR[key][k];else VR[key][k]=r2(v.replace(/[^\d.-]/g,''));hide();drawAdmin()};return}
+ if((x=g('#zkAcc'))){stop();const y=+x.dataset.y,Z1=zakat(y),dlt=r2(Z1.due-zkAccrued(y)),m=isoD(today).slice(0,7);if(Math.abs(dlt)<1){toast(t('ax_zpNo'));return}if(lockGuard(today))return;
+  JR.push({id:rid(8),d:isoD(today),desc:`${t('ax_zp')} — ${m}`,zka:y,zkm:m,lines:dlt>0?[{a:'5700',dr:dlt,cr:0},{a:'2400',dr:0,cr:dlt}]:[{a:'2400',dr:-dlt,cr:0},{a:'5700',dr:0,cr:-dlt}],by:ME&&ME.u});toast(t('ax_zpOk'));drawAdmin();return}
+ if((x=g('#axLock'))){stop();LK={to:x.dataset.to,at:new Date().toISOString(),by:ME&&ME.u};await bizFlush();toast(t('ax_lkOk'));AUD=null;drawAdmin();return}
+ if(g('#axUnlock')){stop();const opts=[];for(let k=1;k<=12;k++){const d=new Date(today.getFullYear(),today.getMonth()-k,0);if(LK.to&&isoD(d)>=LK.to)continue;opts.push(isoD(d))}
+  show(`<h3>🔓 ${t('ax_unlock')}</h3><p class="sample">${t('ax_lockTo')}: <span class="num">${fmt(toD(LK.to))}</span></p><label class="l">${t('ax_lockTo')}</label><div class="chips" id="ulTo"><button type="button" data-v="" class="on">${t('ax_none')}</button>${opts.slice(0,6).map(v=>`<button type="button" data-v="${v}">${fmt(toD(v))}</button>`).join('')}</div>
+  <label class="l" for="ulW">${t('ax_why')}</label><input class="f" id="ulW"><div class="ft"><button class="btn rd" id="ulGo">${t('ax_unlock')}</button></div>`);
+  let to='';mdlB.querySelectorAll('#ulTo button').forEach(b=>b.onclick=()=>{to=b.dataset.v;mdlB.querySelectorAll('#ulTo button').forEach(y=>y.classList.toggle('on',y===b))});
+  document.getElementById('ulGo').onclick=async()=>{const w=document.getElementById('ulW').value.trim();if(w.length<3){toast(t('ax_why'));return}BIZ.unlock=w;LK=to?{to,at:new Date().toISOString(),by:ME&&ME.u}:{};await bizFlush();BIZ.unlock='';hide();toast(t('ax_ulOk'));AUD=null;drawAdmin()};return}
+ if(g('#axPack')){stop();if(AUD==null)await audLoad();auditorPack();return}
+ if((x=g('[data-axwa]'))){stop();const r=colRows()[+x.dataset.axwa];if(!r)return;if(!r.c.ph){toast(t('noPh'));ctModal(r.c.id);return}open(waUrl(r.c.ph,await colMsg(r)),'_blank','noopener');return}
+ if(g('#axWaAll')){stop();const R1=colRows().filter(r=>r.c.ph);let k=0;const step=async()=>{const r=R1[k];if(!r){hide();return}
+  show(`<h3>📲 ${t('ax_col')} · ${k+1}/${R1.length}</h3>${kv([[t('client'),esc(N(r.c))],[t('outst'),sar(r.sum)],[t('oldest'),r.old+' '+t('days')]])}<div class="ft"><a class="btn" id="waGo" target="_blank" rel="noopener" href="${esc(waUrl(r.c.ph,await colMsg(r)))}">${t('ax_wa')} ↗</a><button class="btn gh" id="waNx">${t('ax_next')}</button></div>`);
+  document.getElementById('waGo').addEventListener('click',()=>{k++;setTimeout(step,400)});document.getElementById('waNx').onclick=()=>{k++;step()}};step();return}
+ if((x=g('[data-ecl]'))){stop();const k=x.dataset.ecl;show(`<h3>${t('ax_rate')} %</h3><input class="f" id="ecV" inputmode="decimal" value="${ECL[k]}"><div class="ft"><button class="btn" id="ecS">${t('save')}</button></div>`);
+  document.getElementById('ecS').onclick=()=>{const v=+toEn(document.getElementById('ecV').value).replace(/[^\d.]/g,'');if(v>=0&&v<=100)ECL[k]=v;hide();drawAdmin()};return}
+ if(g('#axEcl')){stop();const E1=eclFig(),dlt=r2(E1.need-E1.have);if(Math.abs(dlt)<1||lockGuard(today))return;
+  JR.push({id:rid(8),d:isoD(today),desc:t('ax_ecl'),ecl:1,lines:dlt>0?[{a:'5800',dr:dlt,cr:0},{a:'1210',dr:0,cr:dlt}]:[{a:'1210',dr:-dlt,cr:0},{a:'5800',dr:0,cr:-dlt}],by:ME&&ME.u});toast(t('ax_eclOk'));drawAdmin();return}
+},true);
 
 /* ----- clicks (window capture: runs before the row handlers) ----- */
 window.addEventListener('click',async e=>{if(app.hidden)return;const g=s=>e.target.closest(s),stop=()=>{e.stopImmediatePropagation();e.preventDefault()};let x;
@@ -2055,7 +2266,7 @@ window.addEventListener('click',async e=>{if(app.hidden)return;const g=s=>e.targ
  if((x=g('[data-zke]'))){stop();const y=F.zy==null?today.getFullYear()-(today.getMonth()<4?1:0):+F.zy,k=x.dataset.zke,cur=(ZK[y]||{})[k]||'';
   show(`<h3>${t('zk_edit')} · ${y}</h3><label class="l" for="zkV">${t({add:'zk_add',oth:'zk_oth',odd:'zk_odd'}[k])}</label><input class="f" id="zkV" inputmode="decimal" value="${cur}"><div class="ft"><button class="btn" id="zkS">${t('save')}</button></div>`);
   document.getElementById('zkS').onclick=()=>{ZK[y]={...(ZK[y]||{}),[k]:r2(toEn(document.getElementById('zkV').value).replace(/[^\d.-]/g,''))};hide();drawAdmin()};return}
- if((x=g('#zkBook'))){stop();const y=+x.dataset.y,Z1=zakat(y);confirmM(`${t('zk_bookQ')} — ${sar(Z1.due)}`,t('zk_book'),()=>{JR.push({id:rid(8),d:`${y}-12-31`,desc:`${t('zk_t')} ${y}`,zk:y,lines:[{a:'5700',dr:Z1.due,cr:0},{a:'2400',dr:0,cr:Z1.due}],by:ME&&ME.u});toast(t('zk_booked'));drawAdmin()});return}
+ if((x=g('#zkBook'))){stop();const y=+x.dataset.y,Z1=zakat(y);confirmM(`${t('zk_bookQ')} — ${sar(Z1.due)}`,t('zk_book'),()=>{{const rem=r2(Z1.due-JR.filter(j=>j.zka===y).reduce((s,j)=>s+j.lines.filter(l=>l.a==='5700').reduce((x,l)=>x+(+l.dr||0)-(+l.cr||0),0),0));JR.push({id:rid(8),d:`${y}-12-31`,desc:`${t('zk_t')} ${y}`,zk:y,lines:rem>=0?[{a:'5700',dr:rem,cr:0},{a:'2400',dr:0,cr:rem}]:[{a:'2400',dr:-rem,cr:0},{a:'5700',dr:0,cr:-rem}],by:ME&&ME.u})};toast(t('zk_booked'));drawAdmin()});return}
 },true);
 }
 
@@ -2175,6 +2386,114 @@ document.addEventListener('input',e=>{if(e.target.id==='crQ'){F.crq=e.target.val
  const old=sv.onclick;sv.onclick=()=>{const em=document.getElementById('kEm').value.trim();if(em&&!/^\S+@\S+\.\S+$/.test(em)){toast(t('cr_email'));return}const n0=clients.length;old();const tgt=c||(clients.length>n0?clients[clients.length-1]:null);if(tgt)tgt.em=em}}}
 // the client card gets a «file» button
 {const o=clModal;clModal=id=>{o(id);const f=mdlB.querySelector('.ft');if(f)f.insertAdjacentHTML('afterbegin',`<button class="btn sm" data-crf="c:${id}">📁 ${t('cr_file')}</button>`)}}
+
+/* ===== Platform+ (15 Dec 2026): predictive maintenance, parts approved by the client from his portal, contract profitability,
+   the owners' compliance score and monthly report ===== */
+const PX={ar:{px_risk:'🔮 معرّضة للعطل',px_riskT:'الصيانة التنبؤية',px_riskP:'درجة الخطر لكل مصعد من بلاغات آخر 6 شهور (المحتجز أثقل)، وقربها، والزيارات المتأخرة، والقطع المطلوبة، وحالة الشهادة. الأعلى أول.',px_score:'الخطر',px_why:'السبب',px_hi:'عالي',px_md:'متوسط',px_lo:'منخفض',
+ px_f:'{a} بلاغ خلال 6 شهور',px_t:'{a} احتجاز',px_r:'آخر عطل قبل {a} يوم',px_o:'زيارة متأخرة',px_p:'{a} قطعة مطلوبة',px_c:'الشهادة منتهية',px_cs:'الشهادة تنتهي خلال 30 يوم',
+ px_mod:'عرض تحديث',px_modT:'عرض تحديث المصعد',px_modV:'قيمة العرض التقريبية (ر.س)',px_modOk:'انضاف للصفقات بمرحلة «عرض سعر»',px_modMsg:'السلام عليكم {p}،\nلاحظنا من سجل الصيانة إن المصعد {e} في {b} تكررت أعطاله ({w}).\nنقترح تحديثه لرفع السلامة وتقليل التوقفات، وجاهزين نزوركم لمعاينة مجانية وعرض سعر.\nالمصاعد البلاتينية',
+ px_noRisk:'ما فيه مصاعد عالية الخطر حاليًا ✓',px_prof:'الربحية',px_profP:'آخر 12 شهر: إيراد العقد مقابل القطع (بسعر التكلفة) ووقت الفنيين. العقد الخاسر يبان قبل التجديد.',px_rev:'الإيراد',px_parts:'القطع',px_hrs:'ساعات الفنيين',px_lab:'تكلفة العمل',px_mg:'الهامش',px_sug:'المقترح عند التجديد',
+ px_rate:'تكلفة ساعة الفني (ر.س)',px_rateNo:'حدد تكلفة ساعة الفني (راتب + سكن + مواصلات ÷ ساعات العمل) عشان الربحية تكون دقيقة',px_tgt:'هامش مستهدف 30%',px_load:'…',
+ px_rep:'تقارير الملاك',px_repP:'تقرير شهري لكل مالك: درجة الالتزام، الزيارات، البلاغات، الشهادات والفواتير — يفتح من بوابته ويتحفظ PDF.',px_send:'أرسل',px_comp:'درجة الالتزام',
+ px_q:'قطع تنتظر موافقتك',px_qOk:'أوافق',px_qNo:'ما أوافق',px_qA:'وافقت',px_qD:'رفضت',px_qDone:'انحفظ ردك ووصل للإدارة',px_qHint:'الفني يحتاج هذي القطعة — شوف الصورة والسعر ووافق عشان تنركب بنفس الزيارة.',
+ px_ask:'اطلب موافقة العميل',px_unit:'سعر الوحدة قبل الضريبة',px_askOk:'جاهز — أرسل الرابط للعميل',px_askMsg:'السلام عليكم {p}،\nالفني يحتاج {n} لـ {b}، السعر {a} ر.س + الضريبة. تقدرون توافقون من بوابتكم:\n{l}\nالمصاعد البلاتينية',px_cst:'رد العميل',px_inv:'أصدر فاتورة القطعة',px_invOk:'انصدرت فاتورة القطعة',px_pend:'بانتظار العميل',
+ px_month:'تقرير شهر',px_vis:'الزيارات',px_flt:'البلاغات',px_cert:'الشهادات',px_due:'المستحق',px_print:'طباعة / PDF'},
+en:{px_risk:'🔮 At risk',px_riskT:'Predictive maintenance',px_riskP:'A risk score per elevator from the last 6 months of faults (entrapments weigh more), how recent they are, overdue visits, parts requested and the certificate. Highest first.',px_score:'Risk',px_why:'Why',px_hi:'High',px_md:'Medium',px_lo:'Low',
+ px_f:'{a} faults in 6 months',px_t:'{a} entrapments',px_r:'last fault {a} days ago',px_o:'overdue visit',px_p:'{a} parts requested',px_c:'certificate expired',px_cs:'certificate expires within 30 days',
+ px_mod:'Modernisation offer',px_modT:'Modernisation offer',px_modV:'Approximate offer value (SAR)',px_modOk:'Added to deals at the «Quote» stage',px_modMsg:'Hello {p},\nOur maintenance records show elevator {e} at {b} keeps failing ({w}).\nWe recommend modernising it for safety and fewer breakdowns, and would be glad to visit for a free survey and quote.\nPlatinumlift',
+ px_noRisk:'No high-risk elevators right now ✓',px_prof:'Profitability',px_profP:'Last 12 months: contract revenue against parts (at cost) and technician time. A losing contract shows before renewal.',px_rev:'Revenue',px_parts:'Parts',px_hrs:'Technician hours',px_lab:'Labour cost',px_mg:'Margin',px_sug:'Suggested at renewal',
+ px_rate:'Technician cost per hour (SAR)',px_rateNo:'Set the technician cost per hour (salary + housing + transport ÷ working hours) for an exact margin',px_tgt:'30% target margin',px_load:'…',
+ px_rep:'Owners’ reports',px_repP:'A monthly report per owner: compliance score, visits, faults, certificates and invoices — it opens from his portal and saves as PDF.',px_send:'Send',px_comp:'Compliance score',
+ px_q:'Parts awaiting your approval',px_qOk:'Approve',px_qNo:'Decline',px_qA:'Approved',px_qD:'Declined',px_qDone:'Your answer was saved and sent to management',px_qHint:'The technician needs this part — see the photo and price and approve so it is fitted on the same visit.',
+ px_ask:'Ask the client to approve',px_unit:'Unit price before VAT',px_askOk:'Ready — send the link to the client',px_askMsg:'Hello {p},\nThe technician needs {n} for {b}, at SAR {a} + VAT. You can approve it from your portal:\n{l}\nPlatinumlift',px_cst:'Client answer',px_inv:'Invoice the part',px_invOk:'Part invoice issued',px_pend:'Waiting for the client',
+ px_month:'Report for',px_vis:'Visits',px_flt:'Faults',px_cert:'Certificates',px_due:'Amount due',px_print:'Print / PDF'}};
+for(const l of ['ar','en'])Object.assign(D[l],PX[l]);
+let PRC={h:0};const r2=x=>Math.round((+x||0)*100)/100;
+{const od=bizDoc,oh=bizHyd;bizDoc=()=>({...od(),prc:PRC});bizHyd=d=>{oh(d);PRC={h:0,...(d.prc||{})}}}
+
+/* 3) predictive maintenance */
+const riskOf=e=>{const W={trap:3,stop:2,door:1,noise:1,btn:1},T=tickets.filter(x=>x.e===e.id&&(x.mins||0)<=180*1440),why=[];let s=0;
+ const f=T.reduce((a,x)=>a+(W[x.ty]||1),0);if(T.length){s+=f*9;why.push(fill(t('px_f'),{a:T.length}))}
+ const tr=T.filter(x=>x.ty==='trap').length;if(tr)why.push(fill(t('px_t'),{a:tr}));
+ const last=T.length?Math.min(...T.map(x=>x.mins||0))/1440:null;if(last!=null&&last<=30){s+=15;why.push(fill(t('px_r'),{a:Math.round(last)}))}
+ if(visits.some(v=>v.e===e.id&&v.st==='overdue')){s+=12;why.push(t('px_o'))}
+ const pr=(OPS&&OPS.parts||[]).filter(p=>(p.elev||[]).includes(e.id)&&p.status!=='rejected').length;if(pr){s+=pr*6;why.push(fill(t('px_p'),{a:pr}))}
+ const cd=dd(e.cert);if(cd<0){s+=20;why.push(t('px_c'))}else if(cd<=30){s+=8;why.push(t('px_cs'))}
+ if(e.st==='down')s+=10;
+ return {e,s:Math.min(100,Math.round(s)),why}};
+const vRisk=()=>{const R=elevators.map(riskOf).filter(r=>r.s>0).sort((a,b)=>b.s-a.s),lv=s=>s>=60?['r','px_hi']:s>=30?['a','px_md']:['g','px_lo'];
+ return `<div class="pnl" style="margin-bottom:12px"><h3>${t('px_riskT')}</h3><p class="sample" style="margin:0">${t('px_riskP')}</p></div>`
+ +(R.length?tbl([t('id'),t('client'),t('px_score'),t('px_why'),''],R.slice(0,60).map(r=>{const [c,k]=lv(r.s);return `<tr data-el="${r.e.id}"><td class="num"><b>${r.e.id}</b></td><td>${esc(N(C(r.e.c)))}</td><td><span class="bd ${c}">${r.s} · ${t(k)}</span></td><td class="sample">${esc(r.why.join(' · '))}</td><td>${r.s>=30?`<button class="btn sm" data-mod="${r.e.id}">${t('px_mod')}</button>`:''}</td></tr>`})):`<div class="pnl"><span class="bd g">${t('px_noRisk')}</span></div>`)};
+{const o=V.elev;V.elev=function(){if(F.el==='risk'){const h=o.apply(this,arguments),bar=(h.match(/<div class="bar2">[\s\S]*?<\/div><\/div>/)||[''])[0];return addRiskChip(bar)+vRisk()}return addRiskChip(o.apply(this,arguments))}}
+const addRiskChip=h=>h.replace(/(<div class="chips">[\s\S]*?)(<\/div>)/,`$1<button data-f="el" data-fv="risk" class="${F.el==='risk'?'on':''}">${t('px_risk')}</button>$2`);
+const modOffer=id=>{const r=riskOf(E(id)),c=C2(r.e.c);if(!c)return;
+ show(`<h3>${t('px_modT')} · <span class="num">${esc(id)}</span></h3>${kv([[t('client'),esc(N(c))],[t('px_why'),esc(r.why.join(' · '))]])}<label class="l" for="mdV">${t('px_modV')}</label><input class="f" id="mdV" inputmode="numeric"><label class="l" for="mdM">WhatsApp</label><textarea class="f" id="mdM" rows="6">${esc(fill(t('px_modMsg'),{p:c.cp||'',e:id,b:N(c),w:r.why.slice(0,2).join('، ')}))}</textarea>
+ <div class="ft"><button class="btn" id="mdS">${t('save')}</button>${c.ph?`<a class="btn gh" target="_blank" rel="noopener" id="mdW" href="#">WhatsApp ↗</a>`:''}</div>`);
+ const w=document.getElementById('mdW');if(w)w.onclick=()=>{w.href=waUrl(c.ph,document.getElementById('mdM').value)};
+ document.getElementById('mdS').onclick=()=>{const v=+toEn(document.getElementById('mdV').value).replace(/\D/g,'')||0;CRM.deals.push({id:rid(8),name:N(c),phone:c.ph||'',org:`${t('px_modT')} ${id}`,n:1,stage:'quote',src:'pm',at:nowIso(),note:r.why.join(' · '),v});hide();toast(t('px_modOk'));drawAdmin()}};
+
+/* 5) parts approved by the client */
+{const o=prModal;prModal=id=>{o(id);const p=OPS&&OPS.parts.find(x=>x.id===id);if(!p)return;const c=clients.find(x=>x.ar===(p.b&&p.b.ar))||null,q=p.q,cat=parts.find(x=>x.ar===(p.part&&p.part.ar));
+ const qs=q?`<span class="bd ${q.st==='approved'?'g':q.st==='declined'?'r':'a'}">${q.st==='approved'?t('px_qA'):q.st==='declined'?t('px_qD'):t('px_pend')}</span>`:'';
+ let h=`<div class="pnl" style="margin-top:12px"><h3>👤 ${t('px_ask')}</h3>`;
+ if(q)h+=kv([[t('px_cst'),qs+(q.why?` <span class="sample">${esc(q.why)}</span>`:'')],[t('px_unit'),sar(q.unit)],[t('total'),sar(q.net*1.15)]]);
+ if(!q||q.st==='declined')h+=`<label class="l" for="pqU">${t('px_unit')}</label><input class="f" id="pqU" inputmode="decimal" value="${q?q.unit:cat?cat.pr:''}"><div class="ft"><button class="btn" id="pqGo">${t('px_ask')}</button></div>`;
+ else if(q.st==='pending'&&c)h+=`<div class="ft"><button class="btn gh" id="pqWa">WhatsApp ↗</button></div>`;
+ else if(q.st==='approved'&&!q.inv&&c)h+=`<div class="ft"><button class="btn" id="pqInv">${t('px_inv')}</button></div>`;
+ else if(q.inv)h+=`<p class="sample">${t('inv')} <b class="num">${esc(q.inv)}</b></p>`;
+ mdlB.insertAdjacentHTML('beforeend',h+'</div>');
+ const send=async()=>{if(!c)return;if(!c.tok){c.tok=rid(22);await bizFlush()}if(!c.ph){toast(t('noPh'));return}const pq=(OPS.parts.find(x=>x.id===id)||{}).q||{};open(waUrl(c.ph,fill(t('px_askMsg'),{p:c.cp||'',n:`${N(p.part)} × ${p.qty}`,b:N(c),a:n0(pq.net||0),l:location.origin+'/p/'+c.tok})),'_blank','noopener')};
+ const go=document.getElementById('pqGo');if(go)go.onclick=async()=>{const u=+toEn(document.getElementById('pqU').value).replace(/[^\d.]/g,'');if(!u){toast(t('px_unit'));return}try{await api({a:'partQuote',id,unit:u});await loadOps(true);toast(t('px_askOk'));prModal(id);send()}catch(e){toast(t('chErr'))}};
+ const wa=document.getElementById('pqWa');if(wa)wa.onclick=send;
+ const iv=document.getElementById('pqInv');if(iv)iv.onclick=async()=>{const no='INV-'+(ino++),m=new Date(today);invoices.push({no,c:c.id,m,a:q.net,st:'unpaid',ra:'4300',kind:'parts',desc:`قطع غيار: ${p.part.ar} × ${p.qty}${(p.elev||[]).length?' — '+p.elev.join('، '):''}`,pq:id});await bizFlush();try{await api({a:'partInv',id,no})}catch(e){}await loadOps(true);toast(t('px_invOk'));prModal(id)}}}
+
+/* 6) contract profitability */
+let PROF=null;
+const profLoad=async()=>{try{const r=await fetch('/api/ops?a=prof',{credentials:'same-origin'});const d=await r.json();if(d.ok){PROF=d.by;if(view==='contracts'&&F.ctab==='p'&&mdl.hidden)drawAdmin()}}catch(e){PROF={}}};
+const vProf=()=>{if(PROF==null){profLoad();return `<p class="sample">${t('px_load')}</p>`}
+ const y0=isoD(addD(-365)),rows=clients.map(c=>{const rev=r2(invoices.filter(i=>i.c===c.id&&!i.void&&!i.ra&&isoD(i.m)>=y0).reduce((s,i)=>s+(+i.pre>1?+i.a/(+i.pre)*Math.min(+i.pre,12):+i.a),0));
+  const P=PROF[c.ar]||{jobs:0,mins:0,parts:[]},pc=r2(P.parts.filter(x=>!x.billed).reduce((s,x)=>{const k=parts.find(y=>y.ar===(x.part&&x.part.ar));return s+(k?k.cost:0)*x.qty},0)),hrs=r2(P.mins/60),lab=r2(hrs*(+PRC.h||0)),cost=r2(pc+lab),mg=rev?Math.round((rev-cost)/rev*100):null;
+  const need=c.n?Math.ceil(cost/0.7/12/c.n/10)*10:0,fee=FEE[c.ct]||0;return {c,rev,pc,hrs,lab,mg,need,fee}}).sort((a,b)=>(a.mg??999)-(b.mg??999));
+ return `<div class="pnl" style="margin-bottom:12px"><h3>${t('px_prof')}</h3><p class="sample" style="margin:0">${t('px_profP')}</p><div class="bar2" style="margin-top:8px"><span>${t('px_rate')}: <b class="num">${+PRC.h||0}</b></span><button class="ed" id="pxRate" aria-label="edit">${pen}</button>${+PRC.h?'':`<span class="bd a" style="white-space:normal">${t('px_rateNo')}</span>`}</div></div>`
+ +tbl([t('client'),t('px_rev'),t('px_parts'),t('px_hrs'),t('px_lab'),t('px_mg'),t('px_sug')+` <small>(${t('px_tgt')})</small>`,t('end')],rows.map(r=>`<tr data-cl="${r.c.id}"><td><b>${esc(N(r.c))}</b></td><td class="num">${sar(r.rev)}</td><td class="num">${sar(r.pc)}</td><td class="num">${r.hrs}</td><td class="num">${sar(r.lab)}</td><td>${r.mg==null?'—':`<span class="bd ${r.mg<0?'r':r.mg<20?'a':'g'}">${r.mg}%</span>`}</td><td class="num">${r.need>r.fee?`<b>${sar(r.need)}</b> <small class="sample">/ ${lang==='ar'?'مصعد':'elev.'} (${sar(r.fee)})</small>`:'—'}</td><td>${dayB(r.c.end)}</td></tr>`))};
+
+/* 4) owners: compliance score + monthly report */
+const compOf=(els,jobs,mo)=>{if(!els.length)return 0;const cert=els.reduce((s,e)=>s+(dd(toD(e.cert))<0?0:dd(toD(e.cert))<=30?60:100),0)/els.length,up=els.filter(e=>e.st!=='down').length/els.length*100,vis=Math.min(1,(jobs.filter(j=>j.date.slice(0,7)===mo&&j.status==='done').length)/Math.max(1,els.length))*100;return Math.round(cert*.45+vis*.35+up*.2)};
+const vOwners=()=>{const mo=isoD(today).slice(0,7);
+ return `<div class="pnl" style="margin-bottom:12px"><h3>${t('px_rep')}</h3><p class="sample" style="margin:0">${t('px_repP')}</p></div>`+tbl([t('client'),t('elev'),t('cPhone'),''],clients.map(c=>`<tr data-cl="${c.id}"><td><b>${esc(N(c))}</b></td><td class="num">${elevators.filter(e=>e.c===c.id).length}</td><td class="num">${esc(c.ph||'—')}</td><td><button class="btn sm" data-orep="${c.id}">${t('px_send')}</button></td></tr>`))};
+{const o=V.contracts;V.contracts=function(){const tb=F.ctab;const head=tabs('ctab',[['c',lang==='ar'?'العقود':'Contracts'],['s',t('certs')],['p',t('px_prof')],['o',t('px_rep')]]);
+ if(tb==='p')return head+vProf();if(tb==='o')return head+vOwners();return o.apply(this,arguments).replace(/<div class="tabs">[\s\S]*?<\/div>/,head)}}
+
+/* the portal: compliance ring, parts to approve, monthly report */
+const portalRep=()=>{const P=PRT;if(!P)return;const mo=isoD(today).slice(0,7),ML=lang==='ar'?MN.ar:MN.en,m=today;const J=P.jobs.filter(j=>j.date.slice(0,7)===mo),sc=compOf(P.elevators,P.jobs,mo),un=P.invoices.filter(i=>i.st!=='paid');
+ const w=open('','_blank');if(!w){toast(t('eNet'));return}
+ w.document.write(`<!doctype html><html dir="${lang==='ar'?'rtl':'ltr'}"><head><meta charset="utf-8"><title>${esc(N(P.client))} — ${ML[m.getMonth()]} ${m.getFullYear()}</title><style>body{font-family:Tahoma,Arial,sans-serif;color:#1b2a4a;margin:28px}h1{font-size:20px;margin:0}h2{font-size:15px;border-bottom:2px solid #b8913d;padding-bottom:4px;margin:22px 0 8px}table{width:100%;border-collapse:collapse;font-size:12px}td,th{border:1px solid #ddd;padding:6px;text-align:start}th{background:#1b2a4a;color:#fff}.sc{font-size:34px;font-weight:700;color:${sc>=80?'#15803d':sc>=60?'#b7791f':'#b91c1c'}}.top{display:flex;justify-content:space-between;align-items:center}img{height:46px}</style></head><body>
+ <div class="top"><div><h1>${t('px_month')} ${ML[m.getMonth()]} ${m.getFullYear()}</h1><div>${esc(N(P.client))}</div></div><img src="/img/logo.png" alt=""></div>
+ <h2>${t('px_comp')}</h2><div class="sc">${sc}%</div>
+ <h2>${t('px_cert')}</h2><table><tr><th>${t('elevator')}</th><th>${t('cert')}</th><th>${t('status')}</th></tr>${P.elevators.map(e=>`<tr><td>${esc(e.id)}</td><td>${fmt(toD(e.cert))}</td><td>${dd(toD(e.cert))<0?t('expired'):dd(toD(e.cert))+' '+t('days')}</td></tr>`).join('')}</table>
+ <h2>${t('px_vis')} (${J.length})</h2><table><tr><th>${t('ac_date')}</th><th>${t('type')}</th><th>${t('tech')}</th></tr>${J.map(j=>`<tr><td>${esc(j.date)}</td><td>${j.kind==='fault'?t('kFault'):t('kPm')}</td><td>${esc(N(j.tech))}</td></tr>`).join('')}</table>
+ <h2>${t('px_due')}</h2><table><tr><th>${t('inv')}</th><th>${t('total')}</th></tr>${un.map(i=>`<tr><td>${esc(i.no)}</td><td>${n0(i.a*1.15)}</td></tr>`).join('')||`<tr><td colspan="2">—</td></tr>`}</table>
+ <p style="margin-top:26px;font-size:11px;color:#6b7280">Platinumlift — ${location.origin}</p><script>setTimeout(()=>print(),400)<\/script></body></html>`);w.document.close()};
+{const o=drawPortal;drawPortal=()=>{o();const P=PRT,el=document.getElementById('portal');if(!P||!el)return;const mo=isoD(today).slice(0,7),sc=compOf(P.elevators,P.jobs,mo),Q=(P.quotes||[]).filter(q=>q.st==='pending'),A=(P.quotes||[]).filter(q=>q.st!=='pending').slice(0,6);
+ const kp=el.querySelector('.kp');if(kp)kp.insertAdjacentHTML('afterbegin',`<button data-ptrep="1" class="${sc>=80?'g':sc>=60?'a':'r'}"><span>${t('px_comp')}</span><b style="font-size:22px">${sc}%</b><small>📄 ${t('px_month')}</small></button>`);
+ const bar=el.querySelector('.bar2');if(bar&&(Q.length||A.length))bar.insertAdjacentHTML('afterend',`<div class="pnl" id="pgQ"><h3>🧩 ${t('px_q')} ${Q.length?`<span class="bd a">${Q.length}</span>`:''}</h3>${Q.length?`<p class="sample" style="margin-top:0">${t('px_qHint')}</p>`:''}
+  ${Q.concat(A).map(q=>`<div class="it" style="cursor:default;flex-wrap:wrap;gap:8px">${q.photo?`<img src="${portalSrc(q.photo)}" alt="" style="width:64px;height:64px;object-fit:cover;border-radius:10px">`:''}<span style="flex:1;min-width:150px"><b>${esc(N(q.part))}</b> × ${q.qty}<br><small class="sample">${(q.elev||[]).join('، ')} · ${sar(q.net)} + ${t('vat')} = <b>${sar(q.net*1.15)}</b></small></span>${q.st==='pending'?`<span style="display:flex;gap:6px"><button class="btn sm" data-pq="${esc(q.id)}" data-ok="1">${t('px_qOk')}</button><button class="btn sm gh" data-pq="${esc(q.id)}" data-ok="0">${t('px_qNo')}</button></span>`:`<span class="bd ${q.st==='approved'?'g':'r'}">${q.st==='approved'?t('px_qA'):t('px_qD')}</span>`}</div>`).join('')}</div>`)}}
+window.addEventListener('click',async e=>{const pt=e.target.closest&&e.target.closest('#portal');let x;
+ if(pt){if(e.target.closest('[data-ptrep]')){e.stopImmediatePropagation();portalRep();return}
+  if((x=e.target.closest('[data-pq]'))){e.stopImmediatePropagation();x.disabled=true;try{await pubPost({a:'pq',k:PKEY,id:x.dataset.pq,ok:x.dataset.ok==='1'});toast(t('px_qDone'));PRT=await pubGet('a=portal&k='+encodeURIComponent(PKEY));drawPortal()}catch(er){toast(t('eNet'));x.disabled=false}return}
+  return}
+ if(app.hidden)return;
+ if((x=e.target.closest('[data-mod]'))){e.stopImmediatePropagation();e.preventDefault();modOffer(x.dataset.mod);return}
+ if(e.target.closest('#pxRate')){e.stopImmediatePropagation();show(`<h3>${t('px_rate')}</h3><input class="f" id="prH" inputmode="decimal" value="${+PRC.h||''}"><div class="ft"><button class="btn" id="prHs">${t('save')}</button></div>`);document.getElementById('prHs').onclick=()=>{PRC.h=+toEn(document.getElementById('prH').value).replace(/[^\d.]/g,'')||0;hide();drawAdmin()};return}
+ if((x=e.target.closest('[data-orep]'))){e.stopImmediatePropagation();e.preventDefault();const c=C2(+x.dataset.orep);if(!c)return;if(!c.tok){c.tok=rid(22);await bizFlush()}if(!c.ph){toast(t('noPh'));ctModal(c.id);return}
+  const ML=lang==='ar'?MN.ar:MN.en;open(waUrl(c.ph,`${lang==='ar'?'السلام عليكم':'Hello'} ${c.cp||''}\n${lang==='ar'?'تقرير صيانة مصاعد':'Elevator maintenance report for'} ${N(c)} — ${ML[today.getMonth()]} ${today.getFullYear()} (${t('px_comp')}, ${t('px_vis')}, ${t('px_cert')}):\n${location.origin}/p/${c.tok}\n${lang==='ar'?'اضغط «درجة الالتزام» لعرض التقرير وحفظه PDF':'Tap «Compliance score» to open and save the report'}\nPlatinumlift`),'_blank','noopener');return}
+},true);
+// the client form: monthly or yearly-in-advance billing
+{const o=ctModal;ctModal=id=>{o(id);const c=id==null?null:C2(id),sv=document.getElementById('kSv'),kt=document.getElementById('kT');if(!sv||!kt)return;let bill=c&&c.bill==='y'?'y':'m';
+ kt.closest('div').insertAdjacentHTML('afterend',`<div><label class="l">${t('ax_bill')}</label><div class="chips" id="kBill"><button type="button" data-v="m" class="${bill==='m'?'on':''}">${t('ax_bm')}</button><button type="button" data-v="y" class="${bill==='y'?'on':''}">${t('ax_by')}</button></div></div>`);
+ document.querySelectorAll('#kBill button').forEach(b=>b.onclick=()=>{bill=b.dataset.v;document.querySelectorAll('#kBill button').forEach(y=>y.classList.toggle('on',y===b))});
+ const old=sv.onclick;sv.onclick=()=>{const n0=clients.length;old();const tg=c||(clients.length>n0?clients[clients.length-1]:null);if(tg)tg.bill=bill}}}
+
 }
 
 }

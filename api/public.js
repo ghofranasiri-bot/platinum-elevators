@@ -58,7 +58,13 @@ module.exports = async (req, res) => {
     const J = jobsOf(bz, st, c).slice(-60).reverse().map(j => ({ id: j.id, date: j.date, time: j.time, kind: j.kind, status: j.status, elev: j.elev, tech: tn(j.tech), ev: j.ev.filter(e => e.t !== 'note' || e.text).map(e => ({ t: e.t, at: e.at, text: e.text || '', sn: e.sn || '' })), photos: j.photos.map(p => ({ k: p.k, p: p.p })), rt: j.status === 'done' ? j.rt || null : null, rating: j.rating || null }));
     const inv = (bz.doc.invoices || []).filter(i => i.c === c.id).slice(-24).reverse().map(i => ({ no: i.no, m: i.m, a: i.a, st: i.st, claim: i.claim || null }));
     const el = (bz.doc.elevators || []).filter(e => e.c === c.id).map(e => ({ id: e.id, brand: e.brand, floors: e.floors, cert: e.cert, st: e.st, qr: e.qr || null }));
-    return res.json({ ok: true, client: { ar: c.ar, en: c.en, ct: c.ct, n: c.n, start: c.start, end: c.end, fee: c.fee || null }, fees: bz.doc.fee || null, elevators: el, jobs: J, invoices: inv, pay: !!process.env.MOYASAR_SECRET, bank: bz.doc.bank || null });
+    // parts waiting for the client's approval (and the ones he already answered), with the technician's photo when there is one
+    const ids = new Set(el.map(e => e.id));
+    const Q = (st.parts || []).filter(p => p.q && ((p.b && p.b.ar === c.ar) || (p.elev || []).some(x => ids.has(x)))).slice(-30).reverse().map(p => {
+      const j = st.jobs.find(x => x.id === p.job), ph = j && (j.photos || []).filter(x => x.k === 'before').slice(-1)[0];
+      return { id: p.id, part: p.part, qty: p.qty, unit: p.q.unit, net: p.q.net, note: p.q.note || '', st: p.q.st, at: p.q.at, dec: p.q.dec || null, elev: p.elev || [], photo: ph ? ph.p : null, tech: j ? tn(j.tech) : null, inv: p.q.inv || null };
+    });
+    return res.json({ ok: true, client: { ar: c.ar, en: c.en, ct: c.ct, n: c.n, start: c.start, end: c.end, fee: c.fee || null }, fees: bz.doc.fee || null, elevators: el, jobs: J, invoices: inv, quotes: Q, pay: !!process.env.MOYASAR_SECRET, bank: bz.doc.bank || null });
   }
   if (req.method !== 'POST') return res.status(405).json({ ok: false });
   if (req.query.a === 'paycb') { // Moyasar callback: never trusted, the invoice is re-read from Moyasar with the secret key
@@ -74,6 +80,23 @@ module.exports = async (req, res) => {
   const nowMs = Date.now();
   for (const k in st.rl) { st.rl[k] = st.rl[k].filter(t => nowMs - t < 3600e3); if (!st.rl[k].length) delete st.rl[k]; }
   if ((st.rl[ip] || []).length >= 8) return res.status(429).json({ ok: false, e: 'rate' });
+  if (b.a === 'pq') { // the client approves or declines a part from his portal
+    st.rl[ip] = (st.rl[ip] || []).concat([nowMs]);
+    const bz = await loadBiz(), c = clientOf(bz, String(b.k || ''));
+    if (!c) return res.status(404).json({ ok: false });
+    const ids = new Set((bz.doc.elevators || []).filter(e => e.c === c.id).map(e => e.id));
+    const pr = (st.parts || []).find(p => p.id === b.id && p.q && ((p.b && p.b.ar === c.ar) || (p.elev || []).some(x => ids.has(x))));
+    if (!pr) return res.status(404).json({ ok: false });
+    if (pr.q.st !== 'pending') return res.status(409).json({ ok: false, e: 'done', st: pr.q.st });
+    const ok = b.ok === true, at = new Date().toISOString();
+    pr.q.st = ok ? 'approved' : 'declined'; pr.q.dec = at; pr.q.why = clean(b.note, 300);
+    if (ok && pr.status === 'requested') { pr.status = 'approved'; }
+    pr.log.push({ s: ok ? 'client_ok' : 'client_no', at, by: 'client' });
+    const body = `${c.ar}: ${ok ? 'وافق على' : 'رفض'} ${pr.part.ar} × ${pr.qty} (${pr.q.net} ر.س + الضريبة)${pr.q.why ? ' — ' + pr.q.why : ''}`;
+    await pushTo(st, (await admList()).concat(pr.by ? [pr.by] : []), { title: ok ? 'العميل وافق على القطعة ✔' : 'العميل رفض القطعة', body, url: '/admin#ops' });
+    await saveState(st);
+    return res.json({ ok: true, st: pr.q.st });
+  }
   if (['rate', 'pay', 'paid', 'paycheck'].includes(b.a)) {
     st.rl[ip] = (st.rl[ip] || []).concat([nowMs]);
     if (b.a === 'rate') {

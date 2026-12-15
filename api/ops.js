@@ -4,6 +4,8 @@ const { day, loadState, saveState, ensureToday, pushTo, PARTS, SUPS, TECH_NAMES,
 const ZT = require('./_zatca');
 const MNA = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
 const now = () => new Date().toISOString();
+// the invoice line ZATCA receives: a parts invoice keeps its own text, a prepaid invoice names its months
+const lineName = (inv, n, pre) => { if (inv.desc) return ((pre || '') + String(inv.desc)).slice(0, 200); const m = new Date(inv.m); return `${pre || ''}عقد صيانة مصاعد — ${+inv.pre > 1 ? `${+inv.pre} شهر من ${MNA[m.getMonth()]} ${m.getFullYear()}` : `${MNA[m.getMonth()]} ${m.getFullYear()}`} (${n} مصعد)`; };
 const nm = (users, u) => { const x = users.find(y => y.u === u); return x ? x.n : (TECH_NAMES[u] || { ar: u, en: u }); };
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
@@ -27,6 +29,22 @@ module.exports = async (req, res) => {
       res.setHeader('Content-Type', 'application/xml; charset=utf-8'); res.setHeader('Content-Disposition', `attachment; filename="${no}.xml"`);
       return res.send(Buffer.from(await new Response(g.stream).arrayBuffer()));
     }
+    // contract profitability: field time and parts per site over the last 12 months (jobs keep the whole history; the
+    // regular feed only sends the last week)
+    if (a === 'prof') {
+      if (!admin) return res.status(403).json({ ok: false });
+      const from = day(-365), by = {};
+      const site = k => (by[k] = by[k] || { jobs: 0, mins: 0, pm: 0, fault: 0, parts: [] });
+      for (const j of st.jobs) {
+        if (j.date < from || !j.c) continue;
+        const r = site(j.c.ar); r.jobs++; if (j.kind === 'fault') r.fault++; else r.pm++;
+        const t0 = (j.ev || []).find(e => e.t === 'start' || e.t === 'checkin'), t1 = (j.ev || []).slice().reverse().find(e => e.t === 'finish');
+        if (t0 && t1) { const m = (new Date(t1.at) - new Date(t0.at)) / 6e4; if (m > 0 && m < 720) r.mins += Math.round(m); }
+      }
+      for (const p of st.parts) if (p.at >= from && p.b && p.status !== 'rejected') site(p.b.ar).parts.push({ part: p.part, qty: p.qty, billed: !!(p.q && p.q.inv) });
+      return res.json({ ok: true, by });
+    }
+    if (a === 'audit') { if (!admin) return res.status(403).json({ ok: false }); const bz = await loadBiz(); return res.json({ ok: true, audit: (bz.audit || []).slice(-400).reverse() }); }
     if (a === 'biz') { if (!admin) return res.status(403).json({ ok: false }); const bz = await loadBiz(); return res.json({ ok: true, ver: bz.ver || 0, doc: bz.doc || null }); }
     if (dirty) await saveState(st);
     const d = day();
@@ -77,11 +95,11 @@ module.exports = async (req, res) => {
       const c = (doc.clients || []).find(x => x.id === inv.c) || {}, n = (doc.elevators || []).filter(e => e.c === c.id).length || 1, m = new Date(inv.m);
       const buyer = c.vat ? { name: c.legal || c.ar, vat: c.vat, crn: null, street: c.street, bno: c.bno, district: c.district, city: c.city || 'جدة', zip: c.zip } : null;
       if (buyer && !(buyer.street && /^\d{4}$/.test(buyer.bno || '') && /^\d{5}$/.test(buyer.zip || '') && buyer.district)) return res.status(400).json({ ok: false, e: 'buyer' });
-      const r = await ZT.sendInvoice(z, { no: inv.no, supply: String(inv.m).slice(0, 10), buyer, lines: [{ name: `عقد صيانة مصاعد — ${MNA[m.getMonth()]} ${m.getFullYear()} (${n} مصعد)`, qty: 1, price: +inv.a }] });
+      const r = await ZT.sendInvoice(z, { no: inv.no, supply: String(inv.m).slice(0, 10), buyer, lines: [{ name: lineName(inv, n), qty: 1, price: +inv.a }] });
       const { put } = require('@vercel/blob');
       await put(`zatca/inv/${inv.no}-${String(r.icv).padStart(8, '0')}.xml`, r.xml, { access: 'private', addRandomSuffix: false, contentType: 'application/xml' });
       const qrm = r.xml.match(/<cbc:ID>QR<\/cbc:ID>\s*<cac:Attachment>\s*<cbc:EmbeddedDocumentBinaryObject[^>]*>([^<]+)</);
-      inv.z = { ok: r.ok, st: r.st, simp: r.simp, uuid: r.uuid, icv: r.icv, at: r.at, env: z.env, qr: qrm ? qrm[1] : r.qr, msgs: r.msgs.slice(0, 8) };
+      inv.z = { ok: r.ok, st: r.st, simp: r.simp, uuid: r.uuid, icv: r.icv, a: +inv.a, at: r.at, env: z.env, qr: qrm ? qrm[1] : r.qr, msgs: r.msgs.slice(0, 8) };
       await saveBiz(bz); await ZT.saveZ(z);
       return res.json({ ok: r.ok, z: inv.z, ver: bz.ver });
     }
@@ -101,7 +119,7 @@ module.exports = async (req, res) => {
       const buyer = inv.z.simp ? null : { name: c.legal || c.ar, vat: c.vat, crn: null, street: c.street, bno: c.bno, district: c.district, city: c.city || 'جدة', zip: c.zip };
       if (buyer && !(buyer.vat && buyer.street && /^\d{4}$/.test(buyer.bno || '') && /^\d{5}$/.test(buyer.zip || '') && c.district)) return res.status(400).json({ ok: false, e: 'buyer' });
       const cno = 'CN-' + inv.no;
-      const r = await ZT.sendInvoice(z, { no: cno, kind: '381', ref: inv.no, reason, supply: String(inv.m).slice(0, 10), buyer, lines: [{ name: `إشعار دائن — عقد صيانة مصاعد ${MNA[m.getMonth()]} ${m.getFullYear()} (${n} مصعد)`, qty: 1, price: +inv.a }] });
+      const r = await ZT.sendInvoice(z, { no: cno, kind: '381', ref: inv.no, reason, supply: String(inv.m).slice(0, 10), buyer, lines: [{ name: lineName(inv, n, 'إشعار دائن — '), qty: 1, price: +inv.a }] });
       const { put } = require('@vercel/blob');
       await put(`zatca/inv/${cno}-${String(r.icv).padStart(8, '0')}.xml`, r.xml, { access: 'private', addRandomSuffix: false, contentType: 'application/xml' });
       inv.cn = { no: cno, ok: r.ok, st: r.st, simp: r.simp, uuid: r.uuid, icv: r.icv, at: r.at, env: z.env, reason, by: me, msgs: r.msgs.slice(0, 8) };
@@ -127,6 +145,33 @@ module.exports = async (req, res) => {
       if (!b.doc || txt.length > 2e6) return res.status(413).json({ ok: false });
       const bz = await loadBiz();
       if ((bz.ver || 0) !== (+b.ver || 0)) return res.status(409).json({ ok: false, e: 'ver', ver: bz.ver || 0, doc: bz.doc });
+      // closed periods: nothing dated on or before the lock may change (amounts, dates, entries); only an explicit unlock with
+      // a reason moves the lock back — and every change to the books is written to an audit trail the browser cannot rewrite
+      const od = bz.doc || {}, nd = b.doc, d10 = v => String(v || '').slice(0, 10);
+      const lockOf = d => (d && d.lk && /^\d{4}-\d{2}-\d{2}$/.test(d.lk.to || '') ? d.lk.to : '');
+      const oldLock = lockOf(od), newLock = lockOf(nd), A = [];
+      const sig = (d, L) => [
+        (d.invoices || []).filter(i => d10(i.m) <= L).map(i => [i.no, i.c, +i.a, d10(i.m), +i.pre || 0, i.ra || ''].join('|')).sort().join(';'),
+        (d.jr || []).filter(j => d10(j.d) <= L).map(j => JSON.stringify([j.id, d10(j.d), j.lines])).sort().join(';'),
+        (d.purchases || []).filter(p => p.st !== 'draft' && d10(p.d) <= L).map(p => [p.no, +p.sub, d10(p.d)].join('|')).sort().join(';')].join('#');
+      if (oldLock && newLock < oldLock) {
+        const why = String(b.unlock || '').trim().slice(0, 200);
+        if (why.length < 3) return res.status(409).json({ ok: false, e: 'locked', lock: oldLock, ver: bz.ver || 0, doc: bz.doc });
+        A.push({ k: 'unlock', from: oldLock, to: newLock || null, why });
+      } else if (oldLock && sig(od, oldLock) !== sig(nd, oldLock)) return res.status(409).json({ ok: false, e: 'locked', lock: oldLock, ver: bz.ver || 0, doc: bz.doc });
+      if (newLock && newLock > oldLock) A.push({ k: 'lock', to: newLock });
+      const byId = (arr, key) => new Map((arr || []).map(x => [String(x[key]), x]));
+      const oj = byId(od.jr, 'id'), nj = byId(nd.jr, 'id');
+      for (const [id, j] of nj) { const o = oj.get(id); if (!o) A.push({ k: 'jr+', id, d: d10(j.d), desc: String(j.desc || '').slice(0, 80) }); else if (JSON.stringify([o.d, o.lines, o.desc]) !== JSON.stringify([j.d, j.lines, j.desc])) A.push({ k: 'jr~', id, d: d10(j.d), desc: String(j.desc || '').slice(0, 80) }); }
+      for (const [id, j] of oj) if (!nj.has(id)) A.push({ k: 'jr-', id, d: d10(j.d), desc: String(j.desc || '').slice(0, 80) });
+      const oi = byId(od.invoices, 'no'), ni = byId(nd.invoices, 'no');
+      for (const [no, i] of ni) { const o = oi.get(no); if (!o) A.push({ k: 'inv+', no, a: +i.a }); else if (+o.a !== +i.a || d10(o.m) !== d10(i.m)) A.push({ k: 'inv~', no, from: +o.a, a: +i.a }); else if (o.st !== i.st) A.push({ k: 'inv' + (i.st === 'paid' ? '$' : '?'), no, st: i.st }); }
+      for (const [no] of oi) if (!ni.has(no)) A.push({ k: 'inv-', no });
+      const op = byId(od.purchases, 'no'), np = byId(nd.purchases, 'no');
+      for (const [no, p] of np) { const o = op.get(no); if (!o) A.push({ k: 'po+', no, a: +p.sub }); else if (+o.sub !== +p.sub || d10(o.d) !== d10(p.d)) A.push({ k: 'po~', no, a: +p.sub }); }
+      for (const [no] of op) if (!np.has(no)) A.push({ k: 'po-', no });
+      const at = now();
+      if (A.length && !od.demo && !nd.demo) bz.audit = (bz.audit || []).concat(A.slice(0, 80).map(x => ({ ...x, at, by: me }))).slice(-800);
       bz.doc = b.doc; bz.by = me;
       const ver = await saveBiz(bz);
       return res.json({ ok: true, ver });
@@ -183,6 +228,26 @@ module.exports = async (req, res) => {
       pr.log.push({ s: b.status, at: now(), by: me });
       const t = { approved: 'تمت الموافقة على طلب', ordered: 'تم طلب', received: 'وصلت', rejected: 'تم رفض طلب' }[b.status];
       await pushTo(st, [pr.by], { title: 'قطع الغيار', body: `${t} ${pr.part.ar} × ${pr.qty}`, url: '/admin' });
+      await saveState(st);
+      return res.json({ ok: true, pr });
+    }
+    case 'partQuote': {
+      // the client approves (or declines) a part from his portal before it is fitted
+      if (!admin) return res.status(403).json({ ok: false });
+      const pr = st.parts.find(p => p.id === b.id);
+      if (!pr || pr.status === 'rejected') return res.status(400).json({ ok: false });
+      const unit = Math.round(Math.max(0, +b.unit || 0) * 100) / 100;
+      if (!unit) return res.status(400).json({ ok: false, e: 'price' });
+      pr.q = { unit, qty: pr.qty, net: Math.round(unit * pr.qty * 100) / 100, note: String(b.note || '').slice(0, 300), at: now(), by: me, st: 'pending' };
+      pr.log.push({ s: 'quote', at: now(), by: me });
+      await saveState(st);
+      return res.json({ ok: true, pr });
+    }
+    case 'partInv': {
+      if (!admin) return res.status(403).json({ ok: false });
+      const pr = st.parts.find(p => p.id === b.id);
+      if (!pr || !pr.q || pr.q.st !== 'approved') return res.status(400).json({ ok: false });
+      pr.q.inv = String(b.no || '').slice(0, 30); pr.log.push({ s: 'invoiced', at: now(), by: me });
       await saveState(st);
       return res.json({ ok: true, pr });
     }
