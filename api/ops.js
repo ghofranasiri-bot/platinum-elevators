@@ -85,6 +85,32 @@ module.exports = async (req, res) => {
       await saveBiz(bz); await ZT.saveZ(z);
       return res.json({ ok: r.ok, z: inv.z, ver: bz.ver });
     }
+    case 'zCredit': {
+      // credit note (إشعار دائن، 381) cancelling an invoice already cleared/reported at ZATCA — the only lawful way to undo it
+      if (!admin) return res.status(403).json({ ok: false });
+      const z = await ZT.loadZ();
+      if (!z.prod) return res.status(400).json({ ok: false, e: 'notready' });
+      const reason = String(b.reason || '').trim().slice(0, 200);
+      if (reason.length < 3) return res.status(400).json({ ok: false, e: 'reason' });
+      const bz = await loadBiz(), doc = bz.doc; const inv = doc && (doc.invoices || []).find(i => i.no === b.no);
+      if (!inv) return res.status(404).json({ ok: false });
+      if (!(inv.z && inv.z.ok)) return res.status(400).json({ ok: false, e: 'notsent' });
+      if (inv.cn && inv.cn.ok) return res.status(409).json({ ok: false, e: 'credited', cn: inv.cn });
+      const c = (doc.clients || []).find(x => x.id === inv.c) || {}, n = (doc.elevators || []).filter(e => e.c === c.id).length || 1, m = new Date(inv.m);
+      // the buyer exactly as on the original: a B2B (cleared) invoice needs a B2B credit note
+      const buyer = inv.z.simp ? null : { name: c.legal || c.ar, vat: c.vat, crn: null, street: c.street, bno: c.bno, district: c.district, city: c.city || 'جدة', zip: c.zip };
+      if (buyer && !(buyer.vat && buyer.street && /^\d{4}$/.test(buyer.bno || '') && /^\d{5}$/.test(buyer.zip || '') && c.district)) return res.status(400).json({ ok: false, e: 'buyer' });
+      const cno = 'CN-' + inv.no;
+      const r = await ZT.sendInvoice(z, { no: cno, kind: '381', ref: inv.no, reason, supply: String(inv.m).slice(0, 10), buyer, lines: [{ name: `إشعار دائن — عقد صيانة مصاعد ${MNA[m.getMonth()]} ${m.getFullYear()} (${n} مصعد)`, qty: 1, price: +inv.a }] });
+      const { put } = require('@vercel/blob');
+      await put(`zatca/inv/${cno}-${String(r.icv).padStart(8, '0')}.xml`, r.xml, { access: 'private', addRandomSuffix: false, contentType: 'application/xml' });
+      inv.cn = { no: cno, ok: r.ok, st: r.st, simp: r.simp, uuid: r.uuid, icv: r.icv, at: r.at, env: z.env, reason, by: me, msgs: r.msgs.slice(0, 8) };
+      // accepted by ZATCA = the invoice is cancelled: the ledger reverses revenue, VAT and the receivable on this date
+      // an unpaid invoice leaves collections; a paid one keeps its receipt and the client is owed a refund
+      if (r.ok) { inv.void = r.at.slice(0, 10); if (inv.st !== 'paid') inv.st = 'void'; }
+      await saveBiz(bz); await ZT.saveZ(z);
+      return res.json({ ok: r.ok, cn: inv.cn, void: inv.void || null, ver: bz.ver });
+    }
     case 'ask': {
       if (!admin) return res.status(403).json({ ok: false });
       if (!process.env.ANTHROPIC_API_KEY) return res.status(400).json({ ok: false, e: 'nokey' });

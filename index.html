@@ -1643,6 +1643,10 @@ let ivModal2=no=>{ivModalOld(no);const i=invoices.find(x=>x.no===no);if(!i)retur
  if(old){const box=old.parentElement;box.innerHTML=`<div data-qrt="${esc(T)}" data-qpx="130"></div><span class="sample">${lang==='ar'?'رمز QR بصيغة الهيئة — يصير معتمد بعد الإرسال':'ZATCA-format QR — official after sending'}</span>`;fillQR(box)}
  if(i.z&&i.z.qr&&old){const bx=mdlB.querySelector('[data-qrt]');if(bx){bx.dataset.qrt=i.z.qr;fillQR(bx.parentElement);const sp=bx.parentElement.querySelector('.sample');if(sp)sp.textContent=lang==='ar'?'رمز QR المعتمد من الهيئة':'ZATCA QR'}}
  mdlB.querySelector('h3').insertAdjacentHTML('afterend',`<div style="margin:6px 0">${t('zatca')}: ${zB(i)}${i.z?` <span class="sample">${t('zSentAt')}: <span class="num">${esc(i.z.at.slice(0,16).replace('T',' '))}</span> · ICV ${i.z.icv}</span>`:''}${i.z&&i.z.msgs&&i.z.msgs.length?`<details><summary class="sample">${t('zErrs')}</summary><small dir="ltr" style="display:block;white-space:pre-wrap">${esc(i.z.msgs.join('\n'))}</small></details>`:''}${ZST&&ZST.ready&&!(i.z&&i.z.ok)?` <button class="btn sm" data-zs="${i.no}">${t('zSend')}</button>`:''}</div>`);
+ {const ar=lang==='ar';let h='';
+  if(i.cn)h=`<div class="pnl" style="margin-top:12px"><b>${ar?'إشعار دائن':'Credit note'} <span class="num">${esc(i.cn.no)}</span></b> ${i.cn.ok?`<span class="bd g">${i.cn.simp?t('zReported'):t('zCleared')}</span>`:`<span class="bd r">${t('zRej')}</span>`}<p class="sample" style="margin:6px 0 0">${ar?'السبب':'Reason'}: ${esc(i.cn.reason||'')} · <span class="num">${esc(String(i.cn.at||'').slice(0,16).replace('T',' '))}</span></p>${i.cn.msgs&&i.cn.msgs.length?`<details><summary class="sample">${t('zErrs')}</summary><small dir="ltr" style="display:block;white-space:pre-wrap">${esc(i.cn.msgs.join('\n'))}</small></details>`:''}<a class="btn gh sm" style="margin-top:8px" href="/api/ops?a=zxml&no=${encodeURIComponent(i.cn.no)}" download>XML</a></div>`;
+  if(!(i.cn&&i.cn.ok)&&i.z&&i.z.ok&&!BIZ.demo&&ZST&&ZST.ready)h+=`<div class="ft" style="margin-top:12px"><button class="btn rd" data-zcn="${esc(i.no)}">${ar?(i.cn?'أعد إرسال إشعار الدائن':'إلغاء بإشعار دائن'):(i.cn?'Resend credit note':'Cancel with a credit note')}</button></div><p class="sample" style="margin:4px 0 0">${ar?'الفاتورة المرسلة للهيئة ما تنحذف ولا تتعدل — تتلغى نظاميًا بإشعار دائن ينرسل للهيئة، وتنعكس في القيود والإقرار تلقائيًا.':'A sent invoice cannot be deleted or edited — it is cancelled lawfully with a credit note sent to ZATCA, and reversed in the books and the VAT return automatically.'}</p>`;
+  if(h)mdlB.insertAdjacentHTML('beforeend',h)}
  if(i.claim&&i.st!=='paid')mdlB.querySelector('h3').insertAdjacentHTML('afterend',`<span class="bd b">🏦 ${t('claimB')} · ${esc(i.claim.slice(0,10))}</span>`);
  if(i.payBy==='online')mdlB.querySelector('h3').insertAdjacentHTML('afterend',`<span class="bd g">💳 ${t('online')}</span>`)};
 
@@ -1838,7 +1842,7 @@ Object.assign(D.en,{zT:'ZATCA e-invoicing integration (Fatoora)',zReady:'Connect
 let ZST=null,ZBUSY=false;
 const zLoad=async()=>{try{const r=await fetch('/api/ops?a=zatca',{credentials:'same-origin'});const d=await r.json();if(d.ok){ZST=d.z;if(view==='finance'&&F.ftab==='z'&&mdl.hidden)drawAdmin()}}catch(e){}};
 const zPost=async b=>{const r=await fetch('/api/ops',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify(b)});const d=await r.json().catch(()=>({}));return{status:r.status,...d}};
-const zB=i=>!i.z?`<span class="bd">${t('zNotSent')}</span>`:i.z.ok?`<span class="bd g">${i.z.simp?t('zReported'):t('zCleared')}</span>`:`<span class="bd r">${t('zRej')}</span>`;
+const zB=i=>i.void&&i.cn&&i.cn.ok?`<span class="bd n">${lang==='ar'?'ملغاة بإشعار دائن':'Cancelled (credit note)'}</span>`:!i.z?`<span class="bd">${t('zNotSent')}</span>`:i.z.ok?`<span class="bd g">${i.z.simp?t('zReported'):t('zCleared')}</span>`:`<span class="bd r">${t('zRej')}</span>`;
 const zView=()=>{if(!ZST){zLoad();return `<div class="pnl"><p class="sample">…</p></div>`}const Z=ZST,c=Z.cfg||{},ready=Z.ready;
  const stepL=s=>`${s.ok?'✅':'⛔'} ${t('zStep_'+s.k)}${s.t?' · '+({B388:'ضريبية',B381:'إشعار دائن ضريبي',B383:'إشعار مدين ضريبي',S388:'مبسطة',S381:'إشعار دائن مبسط',S383:'إشعار مدين مبسط'}[s.t]||s.t):''}${s.m?`<br><small class="sample" dir="ltr" style="word-break:break-word">${esc(typeof s.m==='string'?s.m:JSON.stringify(s.m))}</small>`:''}`;
  const inv=invoices.slice().reverse().slice(0,60),uns=invoices.filter(i=>!(i.z&&i.z.ok&&i.z.env===Z.env));
@@ -1868,6 +1872,17 @@ document.addEventListener('click',async e=>{if(app.hidden)return;let x;
  if(e.target.closest('#zGo')){e.stopImmediatePropagation();const otp=toEn(document.getElementById('zOtp').value).replace(/\D/g,'');if(otp.length!==6){toast(t('zNeedOtp'));return}ZBUSY=true;drawAdmin();
   const d=await zPost({a:'zOnboard',otp});ZBUSY=false;if(d.z)ZST=d.z;if(d.steps&&ZST)ZST.steps=d.steps;toast(d.ok?t('zOk'):d.e==='otp'?t('zNeedOtp'):d.e==='cfg'?t('zNeedCfg'):t('zFail'));drawAdmin();return}
  if((x=e.target.closest('[data-zs]'))){e.stopImmediatePropagation();x.disabled=true;x.textContent=t('zSending');const ok=await zSendOne(x.dataset.zs);if(ok)toast('✅ '+x.dataset.zs);drawAdmin();return}
+ if((x=e.target.closest('[data-zcn]'))){e.stopImmediatePropagation();const no=x.dataset.zcn,ar=lang==='ar',R=ar?['خطأ في المبلغ أو بيانات الفاتورة','إلغاء الخدمة أو العقد','فاتورة مكررة','خصم أو تسوية متفق عليها مع العميل']:['Wrong amount or invoice details','Service or contract cancelled','Duplicate invoice','Discount or settlement agreed with the client'];
+  show(`<h3>${ar?'إلغاء الفاتورة بإشعار دائن':'Cancel with a credit note'} · <span class="num">${esc(no)}</span></h3><p class="sample">${ar?'ينرسل إشعار دائن بكامل مبلغ الفاتورة للهيئة، وبعد قبوله تنعكس الإيرادات والضريبة والذمة في القيود. ما يتراجع.':'A credit note for the full amount is sent to ZATCA; once accepted, revenue, VAT and the receivable are reversed in the books. This cannot be undone.'}</p>
+   <label class="l">${ar?'السبب (يظهر للهيئة)':'Reason (sent to ZATCA)'}</label><div class="chips" id="cnR">${R.map(r=>`<button type="button" data-r="${esc(r)}">${esc(r)}</button>`).join('')}</div>
+   <input class="f" id="cnT" placeholder="${ar?'أو اكتب السبب':'or type the reason'}" style="margin-top:8px"><div class="ft"><button class="btn rd" id="cnGo">${ar?'أرسل إشعار الدائن':'Send the credit note'}</button><button class="btn gh" id="cnNo">${t('cancel')||(ar?'إلغاء':'Cancel')}</button></div>`);
+  mdlB.querySelectorAll('#cnR button').forEach(b=>b.onclick=()=>{document.getElementById('cnT').value=b.dataset.r;mdlB.querySelectorAll('#cnR button').forEach(y=>y.classList.toggle('on',y===b))});
+  document.getElementById('cnNo').onclick=hide;
+  document.getElementById('cnGo').onclick=async ev=>{const reason=document.getElementById('cnT').value.trim();if(reason.length<3){toast(ar?'اكتب السبب':'Enter the reason');return}ev.target.disabled=true;ev.target.textContent=t('zSending');
+   await bizFlush();const d=await zPost({a:'zCredit',no,reason});const i=invoices.find(y=>y.no===no);
+   if(i&&d.cn){i.cn=d.cn;if(d.void){i.void=d.void;if(i.st!=='paid')i.st='void'}if(d.ver){BIZ.ver=d.ver;BIZ.last=JSON.stringify(bizDoc())}}
+   hide();toast(d.ok?(ar?'✅ انقبل إشعار الدائن والفاتورة انلغت':'✅ Credit note accepted, invoice cancelled'):d.e==='buyer'?t('zNeedBuyer'):d.e==='notready'?t('zNot'):d.e==='credited'?(ar?'الفاتورة ملغاة من قبل':'Already cancelled'):(d.cn&&d.cn.msgs&&d.cn.msgs[0])||t('eNet'));drawAdmin();if(i)ivModal2(no)}
+  return}
  if(e.target.closest('#zAll')){e.stopImmediatePropagation();const b=e.target.closest('#zAll');b.disabled=true;let n=0;for(const i of invoices.filter(i=>!(i.z&&i.z.ok&&i.z.env===ZST.env)).sort((a,b)=>a.m-b.m)){b.textContent=t('zSending')+' '+i.no;if(await zSendOne(i.no))n++;else break}toast(fill(t('zDone'),{n}));drawAdmin();return}
 },true);
 
@@ -1946,7 +1961,7 @@ const ledger=()=>{const E=[];const add=(d,desc,src,ref,lines)=>E.push({d:iso(d),
  invoices.forEach(i=>{const c=N(C(i.c)),net=r2(i.a),vat=r2(net*.15),tot=r2(net+vat),id=iso(i.zd||i.m);
   add(id,`${t('ac_inv')} ${i.no} — ${c}`,'inv',i.no,[{a:'1200',dr:tot},{a:'4100',cr:net},{a:'2200',cr:vat}]);
   if(i.void)add(i.void,`${t('ac_cn')} ${i.no} — ${c}`,'cn',i.no,[{a:'4100',dr:net},{a:'2200',dr:vat},{a:'1200',cr:tot}]);
-  else if(i.st==='paid')add(i.pd||(i.paidAt?String(i.paidAt).slice(0,10):id),`${t('ac_pay')} ${i.no} — ${c}`,'pay',i.no,[{a:'1100',dr:tot},{a:'1200',cr:tot}])});
+  if(i.st==='paid')add(i.pd||(i.paidAt?String(i.paidAt).slice(0,10):id),`${t('ac_pay')} ${i.no} — ${c}`,'pay',i.no,[{a:'1100',dr:tot},{a:'1200',cr:tot}])});
  purchases.filter(p=>p.st!=='draft').forEach(p=>{const s=r2(p.sub),v=r2(s*.15);add(p.d,`${t('ac_po')} ${p.no} — ${N(sups[p.s])||''}`,'po',p.no,[{a:'5100',dr:s},{a:'1300',dr:v},{a:'2100',cr:r2(s+v)}])});
  JR.forEach((j,k)=>E.push({d:j.d,desc:j.desc,src:'man',ref:k,id:j.id,lines:j.lines.map(l=>({a:l.a,dr:r2(l.dr),cr:r2(l.cr)}))}));
  return E.sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0)};
