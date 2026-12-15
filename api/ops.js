@@ -32,6 +32,16 @@ module.exports = async (req, res) => {
   const who = nm(users, me);
   const bld = j => j.c.ar;
   switch (b.a) {
+    case 'ask': {
+      if (!admin) return res.status(403).json({ ok: false });
+      if (!process.env.ANTHROPIC_API_KEY) return res.status(400).json({ ok: false, e: 'nokey' });
+      const q = String(b.q || '').slice(0, 600), ctx = JSON.stringify(b.ctx || {}).slice(0, 60000), ar = b.lang !== 'en';
+      const r = await fetch('https://api.anthropic.com/v1/messages', { method: 'POST', headers: { 'x-api-key': process.env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
+        body: JSON.stringify({ model: process.env.AI_MODEL || 'claude-haiku-5-5', max_tokens: 900, system: `أنت محلل بيانات لشركة صيانة وتركيب مصاعد في جدة («المصاعد البلاتينية»). أجب ${ar ? 'بالعربية' : 'in English'} بإيجاز وبنقاط عملية، واعتمد فقط على البيانات المرفقة، وإذا البيانات ما تكفي قل ذلك بوضوح. المبالغ بالريال السعودي.`, messages: [{ role: 'user', content: `البيانات (JSON):\n${ctx}\n\nالسؤال: ${q}` }] }) });
+      const m = await r.json().catch(() => ({}));
+      if (!r.ok) return res.status(502).json({ ok: false, e: 'ai' });
+      return res.json({ ok: true, text: (m.content || []).filter(x => x.type === 'text').map(x => x.text).join('\n') });
+    }
     case 'bizSave': {
       if (!admin) return res.status(403).json({ ok: false });
       const txt = JSON.stringify(b.doc || null);
