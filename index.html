@@ -771,7 +771,7 @@ const SV=[['maint','صيانة دورية','Preventive maintenance','زيارة 
 const PK=[['basic',['زيارة شهرية وتقرير','بلاغات الأعطال في أوقات الدوام','قطع الغيار على العميل'],['Monthly visit & report','Breakdown calls in working hours','Parts charged separately']],['semi',['زيارة شهرية وتقرير','طوارئ 24/7','القطع الصغيرة مشمولة'],['Monthly visit & report','24/7 emergencies','Small parts included']],['full',['زيارتان شهرياً','طوارئ 24/7 باستجابة 30 دقيقة','جميع القطع مشمولة','تجهيز الفحص الدوري'],['Two visits a month','24/7 emergencies, 30-min response','All parts included','Periodic inspection preparation']]];
 let rType='stop';
 const drawSite=()=>{
- drawGal();drawSales();
+ drawGal();drawSales();if(typeof BRO!=='undefined'&&BRO.draw)BRO.draw();
  document.getElementById('svcL').innerHTML=SV.map((s,i)=>`<button data-sv="${i}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="${s[5]}"/></svg><h3>${lang==='ar'?s[1]:s[2]}</h3><p>${lang==='ar'?s[3]:s[4]}</p></button>`).join('');
  document.getElementById('pkL').innerHTML=PK.map(p=>`<div class="${p[0]==='full'?'top':''}" data-pk="${p[0]}" tabindex="0"><h3>${t('c_'+p[0])}</h3><div><b class="pr num">${n0(FEE[p[0]])}</b> ${lang==='ar'?'ر.س / مصعد / شهرياً':'SAR / elevator / month'}</div><ul>${(lang==='ar'?p[1]:p[2]).map(x=>`<li>${x}</li>`).join('')}</ul><span class="btn ${p[0]==='full'?'':'gh'}">${t('reqThis')}</span></div>`).join('');
  document.getElementById('rTypes').innerHTML=L.fType.map(f=>`<button type="button" class="${f.v==='trap'?'trap ':''}${f.v===rType?'on':''}" data-rt="${esc(f.v)}">${esc(N(f))}</button>`).join('');
@@ -1289,10 +1289,11 @@ const cmsDef=()=>({hero:{t:{ar:D.ar.heroT,en:D.en.heroT},p:{ar:D.ar.heroP,en:D.e
 const getP=(o,p)=>p.split('.').reduce((a,k)=>a==null?a:a[k],o),setP=(o,p,v)=>{const ks=p.split('.');let a=o;ks.slice(0,-1).forEach(k=>{if(a[k]==null)a[k]={};a=a[k]});a[ks[ks.length-1]]=v};
 const fld=(p,lbl,opt={})=>`<label class="l">${lbl}</label>${opt.area?`<textarea class="f" rows="3" data-cm="${p}" ${opt.dir?`dir="${opt.dir}"`:''}>${esc(getP(CW,p)||'')}</textarea>`:`<input class="f" data-cm="${p}" value="${esc(getP(CW,p)||'')}" ${opt.dir?`dir="${opt.dir}"`:''}>`}`;
 function cmsView(){if(!CW)CW=JSON.parse(JSON.stringify(Object.keys(CMS).length?{...cmsDef(),...CMS}:cmsDef()));F.cms=F.cms||'h';
- const head=`<div class="bar2">${tabs('cms',[['h',t('cHero')],['o',t('cOffers')],['w',t('cWorks')],['c',t('cContact')],['s',t('cSet')]])}<span style="margin-inline-start:auto;display:flex;gap:8px;align-items:center">${CDIRTY?`<span class="bd a">${t('cUnsaved')}</span>`:''}<button class="btn" id="cPubB">${t('cPub')}</button></span></div>`;
+ const head=`<div class="bar2">${tabs('cms',[['h',t('cHero')],['o',t('cOffers')],['w',t('cWorks')],['c',t('cContact')],['k',t('cCat')],['s',t('cSet')]])}<span style="margin-inline-start:auto;display:flex;gap:8px;align-items:center">${CDIRTY?`<span class="bd a">${t('cUnsaved')}</span>`:''}<button class="btn" id="cPubB">${t('cPub')}</button></span></div>`;
  if(F.cms==='h')return head+`<div class="gd"><div class="pnl"><h3>${t('cAr')}</h3>${fld('hero.t.ar',t('cTitle'))}${fld('hero.p.ar',t('cSub'),{area:1})}</div><div class="pnl"><h3>${t('cEn')}</h3>${fld('hero.t.en',t('cTitle'),{dir:'ltr'})}${fld('hero.p.en',t('cSub'),{area:1,dir:'ltr'})}</div></div>`;
  if(F.cms==='o')return head+`<div class="bar2"><button class="btn gh" id="cAddO">+ ${t('cAddOffer')}</button></div><div class="offs">${CW.offers.map((o,k)=>`<button data-co="${k}" style="${o.img?`--bgi:url('${mediaUrl(o.img)}')`:''}${o.on===false?';opacity:.45':''}">${T2(o.badge)?`<span class="bd">${esc(T2(o.badge))}</span>`:''}<h3>${esc(T2(o.t))||'—'}</h3><p>${esc(T2(o.p))}</p></button>`).join('')||`<p class="sample">${t('cNoItems')}</p>`}</div>`;
  if(F.cms==='w')return head+`<div class="bar2"><label class="btn gh">📷 ${t('cAddWork')}<input type="file" accept="image/*" multiple id="cWkU" hidden></label></div><div class="wks">${CW.works.map((w,k)=>`<figure><img src="${mediaUrl(w.img)}" alt=""><figcaption><input class="f" data-cm="works.${k}.cap.ar" value="${esc(getP(CW,'works.'+k+'.cap.ar')||'')}" placeholder="${t('cCap')}"><button class="btn sm rd" data-cwd="${k}" style="margin-top:6px">${t('cDel')}</button></figcaption></figure>`).join('')||`<p class="sample">${t('cNoItems')}</p>`}</div>`;
+ if(F.cms==='k')return head+BRO.cms();
  if(F.cms==='c')return head+`<div class="pnl" style="max-width:640px">${fld('contact.phone',t('phone'),{dir:'ltr'})}${fld('contact.wa',t('cWa'),{dir:'ltr'})}${fld('contact.email','Email',{dir:'ltr'})}</div>`;
  return head+`<div class="pnl" style="max-width:640px"><label class="rem"><input type="checkbox" id="cDemoC" ${CW.demo!==false?'checked':''}> ${t('cDemo')}</label></div><div class="pnl" style="max-width:640px;margin-top:14px"><h3>${t('prSet')}</h3><div class="twocol" style="gap:0 12px">${['villa','res','com','hosp','pano','cargo'].map(k=>{if(getP(CW,'price.base.'+k)==null)setP(CW,'price.base.'+k,String(PR_DEF.base[k]));return `<div>${fld('price.base.'+k,t('pt_'+k)+' — '+t('prBase'),{dir:'ltr'})}</div>`}).join('')}<div>${(getP(CW,'price.stop')==null&&setP(CW,'price.stop',String(PR_DEF.stop)),fld('price.stop',t('prStop'),{dir:'ltr'}))}</div></div><p class="sample">${t('prNote')}</p></div>`}
 const upImg=async file=>{const data=await compress(file);const r=await fetch('/api/content',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify({a:'img',data})});const d=await r.json();if(!r.ok||!d.ok)throw 0;return d.p};
@@ -1885,6 +1886,294 @@ document.addEventListener('click',async e=>{if(app.hidden)return;let x;
   return}
  if(e.target.closest('#zAll')){e.stopImmediatePropagation();const b=e.target.closest('#zAll');b.disabled=true;let n=0;for(const i of invoices.filter(i=>!(i.z&&i.z.ok&&i.z.env===ZST.env)).sort((a,b)=>a.m-b.m)){b.textContent=t('zSending')+' '+i.no;if(await zSendOne(i.no))n++;else break}toast(fill(t('zDone'),{n}));drawAdmin();return}
 },true);
+
+const BRO={};
+{
+/* ============ BROCHURE HOME (16 Dec 2026): about, vision, why, departments, elevator types, full catalogue + design builder ============ */
+Object.assign(D.ar,{nAbout:'من نحن',nTypes:'أنواع المصاعد',nCat:'الكتالوج',
+ abT:'نبذة عن المصاعد البلاتينية',abP:'المصاعد البلاتينية شركة سعودية متخصصة في توريد وتركيب وصيانة المصاعد والسلالم المتحركة في جدة ومنطقة مكة. نعمل وفق أعلى معايير الجودة والسلامة، ونقدّم حلولاً متكاملة للمشاريع السكنية والتجارية والطبية، مع فريق فني مؤهل واستجابة سريعة على مدار الساعة.',
+ ab1:'فنيون معتمدون',ab2:'طوارئ 24/7',ab3:'قطع غيار أصلية',ab4:'تقارير بالصور',
+ viT:'رؤيتنا',viP:'انطلاقاً من رؤية المملكة 2030، نطمح أن نكون الخيار الأول في المملكة لحلول المصاعد الآمنة والذكية، وأن نساهم في تطوير البنية التحتية ونهضة العمران.',
+ msT:'رسالتنا',msP:'نلتزم بتقديم خدمات مصاعد متطورة وآمنة تعتمد على أحدث التقنيات، مع تطوير الكفاءات الوطنية ورفع معايير السلامة والكفاءة التشغيلية، لراحة كل من يستخدم مصاعدنا.',
+ whT:'لماذا تختار المصاعد البلاتينية؟',whI:'تركيب المصاعد',whM:'صيانة المصاعد',
+ wi1:'خبرة في تركيب كل أنواع المصاعد: سكنية، تجارية، مستشفيات، بضائع وطعام',wi2:'معاينة ودراسة هندسية دقيقة للموقع لاختيار الحل الأنسب للمبنى',wi3:'الالتزام بمعايير السلامة المعتمدة في كل مراحل التركيب والتشغيل',wi4:'معدات وتقنيات حديثة تضمن أداءً هادئاً وعمراً تشغيلياً أطول',wi5:'تنفيذ المشروع حسب الجدول الزمني المتفق عليه دون تأخير',wi6:'إشراف كامل من مهندسين مؤهلين حتى التسليم النهائي',
+ wm1:'برامج صيانة دورية ووقائية تقلل الأعطال وترفع الكفاءة',wm2:'استجابة سريعة للأعطال الطارئة على مدار الساعة',wm3:'فحص شامل لأنظمة الأمان والتحكم بشكل منتظم',wm4:'قطع غيار أصلية ومعتمدة للحفاظ على أداء المصعد',wm5:'تقرير بعد كل زيارة بالصور يوضح حالة المصعد والإجراءات',wm6:'بوابة إلكترونية للعميل يتابع منها عقده وزياراته وفواتيره',
+ dpT:'أقسامنا',dsT:'قسم المبيعات',dmT:'قسم الصيانة',
+ ds1:'استشارة فنية متخصصة',ds1p:'نخبة من المستشارين يحللون موقعك ويقترحون النظام المناسب لاحتياجك وميزانيتك',ds2:'تنوع الحلول والتصاميم',ds2p:'خيارات تصميم واسعة للكبائن والأبواب والأسقف والأرضيات تناسب ذوقك',ds3:'الشفافية والوضوح',ds3p:'عروض أسعار تفصيلية وجداول زمنية دقيقة قبل التوقيع',ds4:'متابعة حتى الاستلام',ds4p:'فريق يتابع طلبك من أول تواصل حتى تشغيل المصعد',
+ dm1:'استجابة فورية 24/7',dm1p:'خط بلاغات على مدار الساعة وتوجيه ذكي لأقرب فني',dm2:'زيارات وقائية مجدولة',dm2p:'جداول صيانة منتظمة تمنع الأعطال قبل حدوثها',dm3:'فنيون مدربون',dm3p:'كوادر مؤهلة لتشخيص وإصلاح كل أنواع المصاعد بدقة',dm4:'الدقة والجودة',dm4p:'متابعة رقمية لكل زيارة مع صور قبل وبعد وتوقيع العميل',
+ tyT:'أنواع المصاعد',tyP:'اضغط على النوع لمعرفة التفاصيل',
+ ty_pass:'مصاعد الركاب',typ_pass:'لنقل الأشخاص في المباني السكنية والإدارية والتجارية بأعلى درجات الراحة والأمان',
+ ty_home:'مصاعد منزلية (هوم ليفت)',typ_home:'مصاعد صغيرة أنيقة للفلل والمنازل، تركيب سريع وبدون حفرة عميقة',
+ ty_hosp:'مصاعد المستشفيات',typ_hosp:'كبائن واسعة لنقل الأسرّة والمرضى والطواقم الطبية بحركة ناعمة',
+ ty_car:'مصاعد السيارات',typ_car:'لنقل السيارات بين المواقف والطوابق في المباني والفلل',
+ ty_dumb:'مصاعد الطعام',typ_dumb:'مصاعد صغيرة لنقل الطعام والمستلزمات حمولة من 50 إلى 300 كجم',
+ ty_pano:'مصاعد بانورامية',typ_pano:'كبائن زجاجية بإطلالة كاملة للمولات والفنادق والواجهات',
+ ty_esc:'سلالم متحركة',typ_esc:'لنقل الأفراد بين الطوابق في المولات والمطارات والمراكز التجارية',
+ ty_stair:'كرسي الدرج',typ_stair:'حل مريح لكبار السن وذوي الاحتياجات الخاصة للصعود والنزول بأمان',
+ caT:'الكتالوج',caP:'اختر تصميمك من الكتالوج — اضغط على أي قطعة وأضفها لتصميمك، وبنرسل لك عرض سعر عليه',
+ k_vip:'كبائن VIP',k_std:'كبائن ستاندرد',k_doors:'أبواب المصاعد',k_ddec:'ديكورات الأبواب',k_ceil:'ديكورات الأسقف',k_hand:'المقابض',k_floor:'أرضيات رخام',k_cop:'لوحات الطلب',k_mech:'الماكينات وأجهزة التحكم',k_spare:'قطع الغيار',
+ addD:'أضف إلى تصميمي',inD:'في تصميمي ✓',myD:'تصميمي',sendD:'أرسل التصميم لعرض سعر',clrD:'مسح',reqP:'اطلب عرض سعر لهذه القطعة',dsgnAtt:'تصميم مختار: ',
+ cCat:'الكتالوج',cCatP:'غيّر صور الكتالوج بصور منتجاتكم الحقيقية، أو عدّل الأسماء والأكواد، أو أضف قطع جديدة',cAddI:'قطعة جديدة',cHide:'إخفاء',cShow:'إظهار',cCode:'الكود',cRestore:'استرجاع الافتراضي'});
+Object.assign(D.en,{nAbout:'About',nTypes:'Elevator types',nCat:'Catalogue',
+ abT:'About Platinumlift',abP:'Platinumlift is a Saudi company specialised in the supply, installation and maintenance of elevators and escalators in Jeddah and the Makkah region. We work to the highest quality and safety standards and deliver complete solutions for residential, commercial and medical projects, with a qualified technical team and round-the-clock response.',
+ ab1:'Certified technicians',ab2:'24/7 emergency',ab3:'Genuine parts',ab4:'Photo reports',
+ viT:'Our vision',viP:'In line with Saudi Vision 2030, we aim to be the Kingdom\'s first choice for safe and smart elevator solutions, contributing to the development of infrastructure and urban growth.',
+ msT:'Our mission',msP:'We are committed to advanced and safe elevator services built on the latest technologies, developing national talent and raising safety and operational standards for everyone who rides our elevators.',
+ whT:'Why choose Platinumlift?',whI:'Elevator installation',whM:'Elevator maintenance',
+ wi1:'Experience installing every type: residential, commercial, hospital, freight and dumbwaiter',wi2:'Precise site survey and engineering study to choose the right solution',wi3:'Certified safety standards at every stage of installation and operation',wi4:'Modern equipment for quiet performance and a longer service life',wi5:'Delivery on the agreed schedule without delays',wi6:'Full supervision by qualified engineers until final handover',
+ wm1:'Preventive maintenance programmes that reduce breakdowns',wm2:'Fast emergency response around the clock',wm3:'Regular full inspection of safety and control systems',wm4:'Genuine certified spare parts to keep performance high',wm5:'A photo report after every visit showing status and actions',wm6:'An online client portal for contract, visits and invoices',
+ dpT:'Our departments',dsT:'Sales department',dmT:'Maintenance department',
+ ds1:'Specialist technical advice',ds1p:'Consultants who study your site and propose the right system for your needs and budget',ds2:'Wide range of solutions',ds2p:'Broad design options for cabins, doors, ceilings and floors',ds3:'Transparency',ds3p:'Detailed quotations and precise schedules before signing',ds4:'Follow-up to handover',ds4p:'A team that follows your order from first contact until the elevator runs',
+ dm1:'Instant 24/7 response',dm1p:'A round-the-clock hotline with smart dispatch to the nearest technician',dm2:'Scheduled preventive visits',dm2p:'Regular maintenance plans that prevent faults before they happen',dm3:'Trained technicians',dm3p:'Qualified teams who diagnose and repair every type of elevator',dm4:'Precision & quality',dm4p:'Digital tracking of every visit with before/after photos and client signature',
+ tyT:'Types of elevators',tyP:'Tap a type for details',
+ ty_pass:'Passenger elevators',typ_pass:'For moving people in residential, office and commercial buildings with comfort and safety',
+ ty_home:'Home lifts',typ_home:'Compact, elegant lifts for villas and homes — quick to install, no deep pit',
+ ty_hosp:'Hospital elevators',typ_hosp:'Spacious cabins for beds, patients and medical staff with smooth travel',
+ ty_car:'Car elevators',typ_car:'For moving cars between parking levels in buildings and villas',
+ ty_dumb:'Dumbwaiters',typ_dumb:'Small lifts for food and supplies, 50 to 300 kg',
+ ty_pano:'Panoramic elevators',typ_pano:'Glass cabins with full views for malls, hotels and façades',
+ ty_esc:'Escalators',typ_esc:'For moving people between floors in malls, airports and shopping centres',
+ ty_stair:'Stair lifts',typ_stair:'A comfortable solution for seniors and people of determination',
+ caT:'Catalogue',caP:'Pick your design — tap any item and add it to your design, and we will send you a quotation for it',
+ k_vip:'VIP cabins',k_std:'Standard cabins',k_doors:'Elevator doors',k_ddec:'Door decorations',k_ceil:'Ceiling panels',k_hand:'Handrails',k_floor:'Marble floors',k_cop:'Call panels',k_mech:'Machines & controls',k_spare:'Spare parts',
+ addD:'Add to my design',inD:'In my design ✓',myD:'My design',sendD:'Send design for a quote',clrD:'Clear',reqP:'Request a quote for this part',dsgnAtt:'Selected design: ',
+ cCat:'Catalogue',cCatP:'Replace catalogue pictures with your real product photos, edit names and codes, or add new items',cAddI:'New item',cHide:'Hide',cShow:'Show',cCode:'Code',cRestore:'Restore default'});
+
+/* ---------- procedural catalogue art (own drawings — replaceable by real photos from the CMS) ---------- */
+const rnd=s=>{let x=s*9301+49297;return()=>(x=(x*9301+49297)%233280)/233280};
+const MAT={steel:['#eef1f4','#9aa3ad','#d7dce1'],gold:['#f6e3a9','#b98a2c','#e9c873'],rose:['#f1cdb8','#9e6a4f','#e2ab8e'],black:['#4b525a','#121519','#2c3137'],wood:['#b07a4c','#5a3720','#8b5a34'],walnut:['#8a5a3a','#3b2416','#6b4329'],white:['#ffffff','#cfd5db','#eceff2'],champ:['#efe2c6','#a58f63','#d8c49c'],marble:['#f4f1ec','#c9c1b4','#e8e2d8']};
+const lg=(id,m,v)=>`<linearGradient id="${id}" x1="0" y1="0" x2="${v?0:1}" y2="${v?1:0}"><stop offset="0" stop-color="${m[0]}"/><stop offset=".55" stop-color="${m[2]}"/><stop offset="1" stop-color="${m[1]}"/></linearGradient>`;
+const star=(cx,cy,r1,r2,n,rot=0)=>{let p='';for(let i=0;i<n*2;i++){const r=i%2?r2:r1,a=rot+Math.PI*i/n;p+=(i?'L':'M')+(cx+r*Math.sin(a)).toFixed(1)+' '+(cy-r*Math.cos(a)).toFixed(1)}return p+'Z'};
+const rosette=(cx,cy,R,n,st,sw)=>{let o=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="${st}" stroke-width="${sw}"/><circle cx="${cx}" cy="${cy}" r="${R*.28}" fill="none" stroke="${st}" stroke-width="${sw}"/>`;
+ for(let i=0;i<n;i++){const a=360*i/n;o+=`<path transform="rotate(${a} ${cx} ${cy})" d="M${cx} ${cy-R*.3} C${cx+R*.32} ${cy-R*.55},${cx+R*.18} ${cy-R*.9},${cx} ${cy-R*.97} C${cx-R*.18} ${cy-R*.9},${cx-R*.32} ${cy-R*.55},${cx} ${cy-R*.3}Z" fill="none" stroke="${st}" stroke-width="${sw}"/>`}return o};
+const marbleDefs=(id,base,vein,f,seed)=>`<filter id="${id}" x="0" y="0" width="100%" height="100%"><feTurbulence type="turbulence" baseFrequency="${(f*.5).toFixed(4)} ${(f*2.2).toFixed(4)}" numOctaves="5" seed="${seed}" result="t"/><feColorMatrix in="t" values="0 0 0 0 ${vein[0]} 0 0 0 0 ${vein[1]} 0 0 0 0 ${vein[2]} -5 0 0 0 1.15"/><feComposite in2="SourceGraphic" operator="in"/></filter><filter id="${id}c" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="${f*1.4}" numOctaves="3" seed="${seed+3}"/><feColorMatrix values="0 0 0 0 ${vein[0]} 0 0 0 0 ${vein[1]} 0 0 0 0 ${vein[2]} 0 0 0 .35 -.05"/><feComposite in2="SourceGraphic" operator="in"/></filter>`;
+const hex2=h=>[1,3,5].map(i=>(parseInt(h.substr(i,2),16)/255).toFixed(2));
+function artCabin(seed,vip){const r=rnd(seed+(vip?50:0)),pick=a=>a[Math.floor(r()*a.length)],id='cb'+(vip?'v':'s')+seed;
+ const wall=vip?pick(['wood','walnut','champ','black','white','marble','gold']):pick(['steel','gold','rose','black','steel','champ']),side=vip&&r()>.5?pick(['wood','walnut','black','champ']):wall,m=MAT[wall],ms=MAT[side];
+ const pat=vip?pick(['panels','strip','mirror','vgroove','frame','slats']):pick(['lattice','etch','mirror','panels','arabesque','bands']);
+ const lt=pick(['spots','ring','panel','grid','strip']),fl=pick(['medal','plain','stripe','star']),flc=pick([['#f2ede4','#b9ab94'],['#e8e0d2','#8d7a5f'],['#3a3f45','#c9c2b4'],['#efe6dc','#a0522d'],['#d9d4cc','#6c6258']]);
+ let back=`<polygon points="50,40 150,40 150,200 50,200" fill="url(#${id}b)"/>`;
+ if(pat==='panels'||pat==='frame')back+=[0,1,2].map(k=>`<rect x="${54+k*32.7}" y="${pat==='frame'?60:46}" width="28" height="${pat==='frame'?120:148}" rx="1.5" fill="none" stroke="${vip?'#d9b45a':'#00000033'}" stroke-width="1.4"/>`).join('');
+ if(pat==='strip')back+=`<rect x="96" y="40" width="8" height="160" fill="#fff4d6" opacity=".95"/><rect x="92" y="40" width="16" height="160" fill="#ffe9b0" opacity=".25"/>`;
+ if(pat==='mirror')back+=`<rect x="64" y="52" width="72" height="126" rx="3" fill="url(#${id}m)" stroke="${vip?'#c89a32':'#ffffff88'}" stroke-width="2"/><path d="M72 56 L92 56 L74 172 L66 172Z" fill="#fff" opacity=".18"/>`;
+ if(pat==='vgroove'||pat==='slats')back+=Array.from({length:pat==='slats'?14:7},(_,k)=>`<line x1="${50+(k+1)*100/(pat==='slats'?15:8)}" y1="40" x2="${50+(k+1)*100/(pat==='slats'?15:8)}" y2="200" stroke="${pat==='slats'?'#00000040':'#e7c27a'}" stroke-width="${pat==='slats'?2:1}"/>`).join('');
+ if(pat==='lattice')back+=`<rect x="50" y="40" width="100" height="160" fill="url(#${id}p)" opacity=".55"/>`;
+ if(pat==='arabesque')back+=rosette(100,104,30,8,'#ffffffaa',1.2)+rosette(100,104,18,12,'#ffffff77',.8);
+ if(pat==='etch')back+=`<path d="M60 190 C80 150,70 110,100 70 C130 110,120 150,140 190" fill="none" stroke="#ffffffaa" stroke-width="1.3"/><path d="M75 190 C90 160,85 130,100 100 C115 130,110 160,125 190" fill="none" stroke="#ffffff77"/>`;
+ if(pat==='bands')back+=`<rect x="50" y="118" width="100" height="14" fill="url(#${id}m)" stroke="#00000022"/>`;
+ back+=`<rect x="52" y="140" width="96" height="3" rx="1.5" fill="${vip?'#d9b45a':'#c7ccd2'}"/>`;
+ const lights={spots:[0,1,2,3].map(k=>`<ellipse cx="${62+k*25}" cy="20" rx="6" ry="2.6" fill="#fff6d8"/>`).join('')+[0,1,2].map(k=>`<ellipse cx="${75+k*25}" cy="32" rx="5" ry="2" fill="#fff6d8"/>`).join(''),ring:`<ellipse cx="100" cy="22" rx="46" ry="9" fill="none" stroke="#fff3cf" stroke-width="4"/>`,panel:`<polygon points="40,10 160,10 145,32 55,32" fill="#fff6dc" opacity=".92"/>`,grid:`<polygon points="40,10 160,10 145,32 55,32" fill="#fff2cc" opacity=".8"/>`+[1,2,3].map(k=>`<line x1="${40+k*30}" y1="10" x2="${55+k*22.5}" y2="32" stroke="#00000055"/>`).join(''),strip:`<line x1="30" y1="18" x2="170" y2="18" stroke="#fff3cf" stroke-width="3"/><line x1="44" y1="30" x2="156" y2="30" stroke="#fff3cf" stroke-width="3"/>`}[lt];
+ const fx=fl==='medal'?`<path d="${star(100,230,24,12,8)}" fill="${flc[1]}" opacity=".85" transform="translate(0 0) scale(1 .45) translate(0 280)"/>`:fl==='star'?`<ellipse cx="100" cy="230" rx="38" ry="13" fill="none" stroke="${flc[1]}" stroke-width="3"/>`:fl==='stripe'?[0,1,2,3,4].map(k=>`<line x1="${30+k*35}" y1="260" x2="${62+k*19}" y2="200" stroke="${flc[1]}" stroke-width="2" opacity=".7"/>`).join(''):'';
+ return `<svg viewBox="0 0 200 260" role="img"><defs>${lg(id+'b',m,1)}${lg(id+'s',ms)}${lg(id+'m',['#f7fafc','#7d8893','#cfd7de'])}<pattern id="${id}p" width="14" height="14" patternUnits="userSpaceOnUse"><path d="M7 0 L14 7 L7 14 L0 7Z" fill="none" stroke="#fff" stroke-width="1"/></pattern><linearGradient id="${id}c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d2126"/><stop offset="1" stop-color="#3b4148"/></linearGradient></defs>
+ <polygon points="0,0 200,0 150,40 50,40" fill="url(#${id}c)"/>${lights}<polygon points="0,0 50,40 50,200 0,260" fill="url(#${id}s)"/><polygon points="0,0 50,40 50,200 0,260" fill="#000" opacity=".22"/><polygon points="200,0 150,40 150,200 200,260" fill="url(#${id}s)"/><polygon points="200,0 150,40 150,200 200,260" fill="#000" opacity=".1"/>${back}
+ <polygon points="50,200 150,200 200,260 0,260" fill="${flc[0]}"/>${fx}<polygon points="50,200 150,200 200,260 0,260" fill="url(#${id}m)" opacity=".18"/>${vip?`<rect x="0" y="0" width="200" height="260" fill="none" stroke="#c89a32" stroke-width="0"/>`:''}</svg>`}
+function artDoor(seed,gold){const r=rnd(seed+7),id='dd'+seed+(gold?'g':''),m=gold?MAT.gold:MAT.steel,orn=Math.floor(r()*6),st=gold?'#7a5a1c':'#6e7781';
+ const leaf=x=>{const cx=x+27;let o='';
+  if(orn===0)o=rosette(cx,100,20,8,st,1.1);
+  if(orn===1)o=`<path d="M${x+8} 175 V70 Q${cx} 30 ${x+46} 70 V175" fill="none" stroke="${st}" stroke-width="1.4"/><path d="M${x+14} 175 V76 Q${cx} 42 ${x+40} 76 V175" fill="none" stroke="${st}" stroke-width=".8"/>`;
+  if(orn===2)o=Array.from({length:6},(_,k)=>`<line x1="${x+12+k*6}" y1="${150-k*14}" x2="${x+12+k*6}" y2="178" stroke="${st}" stroke-width="1.6"/>`).join('');
+  if(orn===3)o=`<path d="${star(cx,100,18,8,8)}" fill="none" stroke="${st}" stroke-width="1.2"/><path d="${star(cx,100,10,5,8,.2)}" fill="none" stroke="${st}"/>`;
+  if(orn===4)o=`<path d="M${cx} 175 C${x+5} 140,${x+50} 120,${cx} 60 M${cx} 120 c10 -12 18 -10 20 -20 M${cx} 140 c-10 -10 -18 -8 -20 -18" fill="none" stroke="${st}" stroke-width="1.3"/>`;
+  if(orn===5)o=`<rect x="${x+8}" y="30" width="38" height="150" fill="url(#${id}p)" opacity=".6"/>`;
+  return `<rect x="${x}" y="20" width="54" height="170" fill="url(#${id})" stroke="#00000022"/>${o}`};
+ return `<svg viewBox="0 0 120 200" role="img"><defs>${lg(id,m)}<pattern id="${id}p" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M5 0 L10 5 L5 10 L0 5Z" fill="none" stroke="${st}" stroke-width=".8"/></pattern></defs><rect x="2" y="8" width="116" height="192" fill="#d8dce0"/><rect x="2" y="8" width="116" height="12" fill="#bfc5cb"/>${leaf(6)}${leaf(60)}<line x1="60" y1="20" x2="60" y2="190" stroke="#00000055"/></svg>`}
+function artDoorType(k){const id='dt'+k,g=lg(id,MAT.steel),gG=lg(id+'g',MAT.gold);
+ const fr=`<rect x="10" y="8" width="100" height="190" fill="#e9ecef" stroke="#b9c0c7"/><rect x="10" y="8" width="100" height="14" fill="#cfd5da"/><rect x="48" y="12" width="24" height="6" rx="2" fill="#1b1f24"/>`;
+ const s=[`${fr}<rect x="18" y="22" width="41" height="176" fill="url(#${id})"/><rect x="61" y="22" width="41" height="176" fill="url(#${id})"/>`,
+ `${fr}<rect x="18" y="22" width="84" height="176" fill="url(#${id})"/><line x1="46" y1="22" x2="46" y2="198" stroke="#00000044"/><line x1="74" y1="22" x2="74" y2="198" stroke="#00000044"/>`,
+ `${fr}<rect x="18" y="22" width="41" height="176" fill="url(#${id})"/><rect x="61" y="22" width="41" height="176" fill="url(#${id})"/><rect x="28" y="40" width="21" height="130" rx="2" fill="#ffd77a" opacity=".85"/><rect x="71" y="40" width="21" height="130" rx="2" fill="#ffd77a" opacity=".85"/>`,
+ `<rect x="14" y="8" width="92" height="190" fill="url(#${id}g)" stroke="#8a6414"/>${rosette(60,40,9,8,'#7a5a1c',.8)}<rect x="22" y="22" width="76" height="168" fill="none" stroke="#7a5a1c"/>`,
+ `<rect x="14" y="8" width="92" height="190" fill="url(#${id})" stroke="#8d959e"/><rect x="22" y="22" width="76" height="168" fill="none" stroke="#8d959e"/><rect x="24" y="24" width="72" height="16" fill="url(#${id}p)" opacity=".5"/>`,
+ `<rect x="14" y="8" width="92" height="190" fill="#e6e2d6" stroke="#b8b2a2"/><rect x="74" y="40" width="10" height="70" rx="3" fill="#f7f7f7" stroke="#9aa3ad"/><rect x="77" y="48" width="4" height="54" rx="2" fill="#7d8792"/>`][k%6];
+ return `<svg viewBox="0 0 120 205" role="img"><defs>${g}${gG}<pattern id="${id}p" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M4 0L8 4L4 8L0 4Z" fill="none" stroke="#6e7781" stroke-width=".7"/></pattern></defs>${s}</svg>`}
+function artCeil(seed){const r=rnd(seed+3),n=[6,8,10,12,16][Math.floor(r()*5)],t=Math.floor(r()*4);let o='';
+ if(t===0)o=rosette(50,35,24,n,'#e9edf1',1);
+ if(t===1)o=`<path d="${star(50,35,26,12,n)}" fill="none" stroke="#e9edf1" stroke-width="1.1"/><path d="${star(50,35,15,7,n,Math.PI/n)}" fill="none" stroke="#e9edf1"/><circle cx="50" cy="35" r="4" fill="none" stroke="#e9edf1"/>`;
+ if(t===2)o=Array.from({length:n},(_,i)=>`<path transform="rotate(${360*i/n} 50 35)" d="M50 35 Q60 22 50 9" fill="none" stroke="#e9edf1" stroke-width="1.2"/>`).join('')+`<circle cx="50" cy="35" r="26" fill="none" stroke="#e9edf1" stroke-dasharray="2 3"/>`;
+ if(t===3)o=`<rect x="28" y="13" width="44" height="44" fill="none" stroke="#e9edf1" transform="rotate(45 50 35)"/><rect x="31" y="16" width="38" height="38" fill="none" stroke="#e9edf1"/>`+rosette(50,35,13,n,'#e9edf1',.8);
+ return `<svg viewBox="0 0 100 70" role="img"><rect x="2" y="2" width="96" height="66" fill="#2b3137" stroke="#e9edf1" stroke-width="1.4"/>${[[8,8],[92,8],[8,62],[92,62]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="2" fill="none" stroke="#e9edf1"/>`).join('')}${o}</svg>`}
+function artHandle(seed){const r=rnd(seed+11),m=MAT[['steel','gold','steel','black','gold','rose','steel','champ'][seed%8]],id='hd'+seed,curve=r()>.5;
+ return `<svg viewBox="0 0 160 100" role="img"><defs>${lg(id,m,1)}</defs><rect width="160" height="100" fill="#f2f2f0"/><rect x="0" y="0" width="160" height="100" fill="url(#${id}w)" opacity="0"/>${curve?`<path d="M18 70 Q80 ${30+seed*3} 142 60" fill="none" stroke="url(#${id})" stroke-width="10" stroke-linecap="round"/>`:`<rect x="14" y="44" width="132" height="12" rx="6" fill="url(#${id})"/>`}<rect x="34" y="52" width="8" height="26" rx="2" fill="url(#${id})"/><rect x="118" y="52" width="8" height="26" rx="2" fill="url(#${id})"/><rect x="28" y="76" width="20" height="5" rx="2" fill="#9aa3ad"/><rect x="112" y="76" width="20" height="5" rx="2" fill="#9aa3ad"/></svg>`}
+function artMarble(seed){const P=[['#f3efe9','#8d8576'],['#e9e4dc','#b07a55'],['#9c2f2a','#f0d8c8'],['#d8d0c4','#6c6258'],['#efe7dc','#c46b4b'],['#2e3236','#e9e2d4'],['#f6f3ee','#b9a98d'],['#b84a3c','#f6e8dd'],['#e4dbcf','#776a5a'],['#f2ece2','#d4b996']][seed%10],id='mb'+seed,med=seed%3===1;
+ return `<svg viewBox="0 0 120 90" role="img"><defs>${marbleDefs(id,P[0],hex2(P[1]),0.012+0.006*(seed%4),seed)}</defs><rect width="120" height="90" fill="${P[0]}"/><rect width="120" height="90" fill="${P[1]}" filter="url(#${id}c)"/><rect width="120" height="90" fill="${P[1]}" filter="url(#${id})"/>${med?`<path d="${star(60,45,34,16,8)}" fill="${P[1]}" opacity=".8"/><path d="${star(60,45,18,9,8,.4)}" fill="${P[0]}"/><circle cx="60" cy="45" r="5" fill="${P[1]}"/>`:''}</svg>`}
+function artCop(seed){const m=MAT[['steel','gold','black','steel','gold','champ'][seed%6]],id='cp'+seed,w=seed%3===2?34:26;
+ return `<svg viewBox="0 0 120 200" role="img"><defs>${lg(id,m)}</defs><rect width="120" height="200" fill="#f1f1ef"/><rect x="${60-w}" y="12" width="${w*2}" height="176" rx="8" fill="url(#${id})" stroke="#00000033"/><rect x="${60-w+6}" y="22" width="${w*2-12}" height="26" rx="3" fill="#111"/><text x="60" y="41" text-anchor="middle" font-family="Inter" font-weight="700" font-size="16" fill="#ff3b30">2▲</text>${Array.from({length:8},(_,k)=>`<circle cx="${60+(k%2?8:-8)}" cy="${64+Math.floor(k/2)*18}" r="5.2" fill="${seed%3===1?'#1b1f24':'#e8ebee'}" stroke="#00000044"/>`).join('')}<circle cx="52" cy="150" r="5" fill="#2b7" /><circle cx="68" cy="150" r="5" fill="#e33"/><rect x="${60-w+8}" y="164" width="${w*2-16}" height="12" rx="3" fill="#0003"/></svg>`}
+function artTech(kind){const G='#c89a32',B='#2f5d9b',Y='#f2c230',D2='#2b3137';const S={
+ gearless:`<rect x="20" y="70" width="80" height="60" rx="10" fill="${B}"/><circle cx="110" cy="100" r="34" fill="${Y}" stroke="#a37d10" stroke-width="3"/><circle cx="110" cy="100" r="10" fill="#555"/>${[0,1,2,3,4].map(k=>`<line x1="76" y1="${82+k*9}" x2="144" y2="${82+k*9}" stroke="#a37d1088"/>`).join('')}`,
+ gearbox:`<rect x="18" y="80" width="54" height="40" rx="8" fill="${B}"/><rect x="66" y="74" width="40" height="52" rx="6" fill="#3a6fb0"/><circle cx="124" cy="100" r="28" fill="${Y}" stroke="#a37d10" stroke-width="3"/><circle cx="124" cy="100" r="7" fill="#555"/>`,
+ dumb:`<rect x="30" y="86" width="50" height="30" rx="6" fill="${B}"/><circle cx="104" cy="100" r="20" fill="${Y}" stroke="#a37d10" stroke-width="3"/><rect x="74" y="94" width="14" height="12" fill="#888"/>`,
+ ctrl:`<rect x="44" y="20" width="72" height="160" rx="4" fill="#e9ecef" stroke="#9aa3ad" stroke-width="2"/><rect x="52" y="30" width="56" height="70" fill="#d3d8dd"/>${[0,1,2,3].map(k=>`<rect x="${56+k*13}" y="36" width="9" height="18" fill="#3b4148"/>`).join('')}<rect x="56" y="62" width="48" height="30" fill="${B}"/><path d="M94 120 l8 14 h-16z" fill="${Y}" stroke="#333"/>`,
+ ctrl2:`<rect x="40" y="26" width="80" height="150" rx="3" fill="#dfe3e7" stroke="#8d959e" stroke-width="2"/>${[0,1,2,3,4,5].map(k=>`<rect x="${50+(k%3)*22}" y="${40+Math.floor(k/3)*30}" width="16" height="22" fill="#3b4148"/>`).join('')}<rect x="50" y="110" width="60" height="40" fill="#5a6470"/>`,
+ card:`<rect x="24" y="40" width="112" height="120" rx="4" fill="#1f7a3e" stroke="#0d4d24" stroke-width="2"/>${[0,1,2,3,4,5].map(k=>`<rect x="${34+(k%3)*32}" y="${54+Math.floor(k/3)*40}" width="22" height="16" fill="#222"/>`).join('')}${Array.from({length:10},(_,k)=>`<rect x="${30+k*10}" y="146" width="6" height="8" fill="${G}"/>`).join('')}<rect x="90" y="56" width="36" height="14" fill="#3a7"/>`,
+ inv:`<rect x="46" y="24" width="68" height="152" rx="6" fill="#2b3137"/><rect x="56" y="36" width="48" height="24" rx="2" fill="#7fd1ff"/><text x="80" y="53" text-anchor="middle" font-family="Inter" font-size="12" font-weight="700" fill="#06324d">50.0</text>${[0,1,2,3].map(k=>`<circle cx="${62+k*12}" cy="74" r="3.5" fill="#cfd5db"/>`).join('')}${Array.from({length:6},(_,k)=>`<line x1="56" y1="${100+k*10}" x2="104" y2="${100+k*10}" stroke="#ffffff22" stroke-width="3"/>`).join('')}`,
+ ups:`<rect x="50" y="30" width="60" height="140" rx="6" fill="#16191d"/><rect x="60" y="44" width="40" height="18" rx="2" fill="#3a9"/><circle cx="80" cy="80" r="5" fill="#e33"/>`,
+ ard:`<rect x="40" y="40" width="80" height="120" rx="4" fill="#eceff2" stroke="#9aa3ad" stroke-width="2"/><text x="80" y="88" text-anchor="middle" font-family="Inter" font-weight="800" font-size="26" fill="${B}">ARD</text><path d="M72 110 l8 14 h-16z" fill="#e33" transform="translate(8 0)"/>`,
+ bat:`<rect x="32" y="66" width="96" height="70" rx="4" fill="#f2f2f2" stroke="#888" stroke-width="2"/><rect x="32" y="66" width="96" height="22" fill="${Y}"/><rect x="44" y="58" width="14" height="8" fill="#e33"/><rect x="102" y="58" width="14" height="8" fill="#333"/>`,
+ rope:Array.from({length:7},(_,k)=>`<path d="M20 ${60+k*12} C60 ${40+k*12},100 ${80+k*12},140 ${60+k*12}" fill="none" stroke="#9aa3ad" stroke-width="5" stroke-linecap="round"/>`).join(''),
+ rail:`<path d="M30 70 h100 v12 h-44 v50 h-12 v-50 h-44z" fill="#59626c"/><path d="M40 120 h90" stroke="#3b4148" stroke-width="6"/>`,
+ gov:`<rect x="60" y="120" width="40" height="40" fill="${B}"/><circle cx="80" cy="86" r="34" fill="${Y}" stroke="#a37d10" stroke-width="3"/><circle cx="80" cy="86" r="8" fill="#333"/>${[0,1,2,3,4,5].map(k=>`<line transform="rotate(${k*60} 80 86)" x1="80" y1="58" x2="80" y2="74" stroke="#a37d10" stroke-width="3"/>`).join('')}`,
+ spring:`<rect x="62" y="40" width="36" height="16" rx="4" fill="#333"/>${Array.from({length:8},(_,k)=>`<ellipse cx="80" cy="${66+k*11}" rx="22" ry="6" fill="none" stroke="#222" stroke-width="5"/>`).join('')}<rect x="54" y="150" width="52" height="12" rx="3" fill="#333"/>`,
+ cable:`<path d="M24 150 C70 150,60 60,136 50" fill="none" stroke="#222" stroke-width="16" stroke-linecap="round"/><path d="M24 150 C70 150,60 60,136 50" fill="none" stroke="#555" stroke-width="2" stroke-dasharray="4 6"/>`,
+ box:`<rect x="34" y="60" width="92" height="80" rx="6" fill="${Y}" stroke="#a37d10" stroke-width="2"/><circle cx="56" cy="88" r="9" fill="#e33"/><rect x="74" y="80" width="40" height="8" fill="#333"/><rect x="74" y="98" width="30" height="8" fill="#333"/>`,
+ magnet:`<rect x="34" y="78" width="92" height="44" rx="6" fill="#2b3137"/><rect x="44" y="88" width="30" height="24" fill="#e33"/><rect x="86" y="88" width="30" height="24" fill="#3a9"/>`,
+ curtain:`<rect x="40" y="20" width="16" height="160" rx="4" fill="#2b3137"/><rect x="104" y="20" width="16" height="160" rx="4" fill="#2b3137"/>${Array.from({length:12},(_,k)=>`<line x1="56" y1="${30+k*12}" x2="104" y2="${30+k*12}" stroke="#ff4d4d" stroke-width="1" opacity=".7"/>`).join('')}`,
+ oper:`<rect x="20" y="70" width="120" height="30" rx="4" fill="#59626c"/><circle cx="40" cy="85" r="10" fill="${Y}"/><rect x="60" y="78" width="66" height="14" fill="#3b4148"/>`};
+ return `<svg viewBox="5 15 150 170" role="img">${S[kind]||''}</svg>`}
+const pad=n=>String(n).padStart(2,'0');
+const CAT_DEF={
+ vip:Array.from({length:12},(_,i)=>({code:'C-'+pad(i+1),g:['vip',i+1],ar:'كابينة VIP '+(i+1),en:'VIP cabin '+(i+1)})),
+ std:Array.from({length:12},(_,i)=>({code:'CB-'+pad(i+1),g:['std',i+1],ar:'كابينة ستاندرد '+(i+1),en:'Standard cabin '+(i+1)})),
+ doors:[['dt',0,'باب أوتوماتيك (سنتر)','Automatic centre-opening'],['dt',1,'باب أوتوماتيك (جانبي)','Automatic side-opening'],['dt',2,'باب أوتوماتيك بانوراما زجاجي','Automatic panoramic glass'],['dt',3,'باب نصف أوتوماتيك ستيل ذهبي','Semi-automatic gold stainless'],['dt',4,'باب نصف أوتوماتيك ستيل فضي','Semi-automatic silver stainless'],['dt',5,'باب نصف أوتوماتيك','Semi-automatic door']].map((d,i)=>({code:'DT-'+pad(i+1),g:[d[0],d[1]],ar:d[2],en:d[3]})),
+ ddec:Array.from({length:12},(_,i)=>({code:'D-'+pad(i+1),g:['dd',i+1,i>=6],ar:'ديكور باب '+(i>=6?'ذهبي ':'فضي ')+(i+1),en:(i>=6?'Gold':'Silver')+' door décor '+(i+1)})),
+ ceil:Array.from({length:20},(_,i)=>({code:'A-'+(21+i),g:['ce',i+1],ar:'لوح سقف '+(21+i),en:'Ceiling panel '+(21+i)})),
+ hand:Array.from({length:8},(_,i)=>({code:'H-'+pad(i+1),g:['hd',i],ar:'مقبض '+(i+1),en:'Handrail '+(i+1)})),
+ floor:Array.from({length:10},(_,i)=>({code:'MF-'+pad(i+1),g:['mf',i],ar:'أرضية رخام '+(i+1),en:'Marble floor '+(i+1)})),
+ cop:Array.from({length:6},(_,i)=>({code:'P-'+pad(i+1),g:['cp',i],ar:'لوحة طلب '+(i+1),en:'Call panel '+(i+1)})),
+ mech:[['gearless','ماكينة جيرلس','Gearless machine'],['gearbox','ماكينة جير بوكس','Gearbox machine'],['dumb','ماكينة مصعد طعام','Dumbwaiter machine'],['ctrl','كنترول جيرلس','Gearless control panel'],['ctrl2','كنترول سرعتين','Two-speed control'],['card','كرت تشغيل','Control card'],['inv','انفيرتر تحكم بالسرعة','Speed inverter (VVVF)'],['ups','جهاز طوارئ UPS','Emergency UPS'],['ard','جهاز إنقاذ آلي ARD','Automatic rescue device'],['bat','بطارية جهاز الطوارئ','Emergency battery']].map((m,i)=>({code:'M-'+pad(i+1),g:['tk',m[0]],ar:m[1],en:m[2]})),
+ spare:[['rope','حبال جر','Traction ropes'],['rail','سكك المصعد','Guide rails'],['gov','منظم السرعة (البراشوت)','Overspeed governor'],['spring','سوستة البئر','Pit buffer spring'],['cable','كيبل مرن','Flexible travelling cable'],['box','علبة الصيانة','Inspection box'],['magnet','مغناطيس الفرامل','Brake magnet'],['curtain','ستارة أمان ضوئية','Door light curtain'],['oper','محرك الأبواب','Door operator']].map((m,i)=>({code:'S-'+pad(i+1),g:['tk',m[0]],ar:m[1],en:m[2]}))};
+const CAT_KEYS=['vip','std','doors','ddec','ceil','hand','floor','cop','mech','spare'],DESIGN_KEYS=['vip','std','doors','ddec','ceil','hand','floor','cop'];
+const ART_CACHE={};
+const artOf=g=>{const k=g.join('|');if(ART_CACHE[k])return ART_CACHE[k];const [t2,a,b]=g;
+ const s=t2==='vip'?artCabin(a,true):t2==='std'?artCabin(a,false):t2==='dt'?artDoorType(a):t2==='dd'?artDoor(a,b):t2==='ce'?artCeil(a):t2==='hd'?artHandle(a):t2==='mf'?artMarble(a):t2==='cp'?artCop(a):artTech(a);return ART_CACHE[k]=s};
+const catItems=k=>((CMS.cat&&CMS.cat[k])||CAT_DEF[k]).filter(x=>!x.off);
+const itemArt=x=>x.img?`<img src="${mediaUrl(x.img)}" alt="${esc(N(x))}" loading="lazy">`:(x.g?artOf(x.g):'');
+let CATK='vip',DSGN={};try{DSGN=JSON.parse(sessionStorage.getItem('pe_dsgn')||'{}')}catch(e){}
+const slot=k=>k==='vip'||k==='std'?'cab':k;
+const saveD=()=>{try{sessionStorage.setItem('pe_dsgn',JSON.stringify(DSGN))}catch(e){}drawTray()};
+
+/* ---------- kufic pattern & diamond emblem ---------- */
+const KUFIC=c=>`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='48' height='48'><path d='M4 4H44V44H10V10H38V38H16V16H32V32H22V22H27' fill='none' stroke='${c}' stroke-width='2.6'/></svg>`)}")`;
+const EMB=`<svg viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(45 50 50)"><rect x="18" y="18" width="64" height="64" fill="none" stroke="currentColor" stroke-width="6"/><path d="M28 28H72V72H36V36H64V64H44V44H56V56H50" fill="none" stroke="currentColor" stroke-width="5"/></g></svg>`;
+{const st=document.createElement('style');st.textContent=`
+.bz{position:relative;padding:clamp(34px,5vw,72px) max(5vw,16px) 18px;overflow:hidden}
+.bz-d{background:#22282d;color:#eef0f2}.bz-d::before{content:'';position:absolute;inset:0;background:${KUFIC('#c89a32')} 0 0/48px 48px;opacity:.06;pointer-events:none}
+.bz-l{background:light-dark(#f5f3ef,#171b20);color:var(--ink)}.bz-l::before{content:'';position:absolute;inset:0;background:${KUFIC('#8a7a5a')} 0 0/48px 48px;opacity:.07;pointer-events:none;mask-image:linear-gradient(90deg,transparent,#000 60%)}
+.bz>*{position:relative}
+.bh{margin-bottom:22px}.bh h2{font-size:clamp(26px,3.4vw,40px);font-weight:800;margin:0;line-height:1.25}.bh span{display:block;color:#c89a32;font-weight:700;font-size:clamp(15px,1.6vw,19px);margin-top:4px;font-family:Inter,'IBM Plex Sans Arabic',sans-serif}
+.bz-d .bh h2{color:#fff}.bz .en2{color:#c9a24e;font-size:14.5px;line-height:1.7}.bz-d p{color:#d5d9de}.bz-l p{color:var(--mu)}
+.bz-rule{display:flex;align-items:center;gap:12px;margin-top:30px;color:#c89a32}.bz-rule svg{width:26px;height:26px;flex:none}.bz-rule b{flex:1;height:2px;background:currentColor;opacity:.55}.bz-rule span{font:700 20px Inter;opacity:.9}
+.bz-d .bz-rule{color:#d9dde1}
+.ab{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(20px,4vw,56px);align-items:center}
+.abi{position:relative;padding:18px}.abi::before{content:'';position:absolute;inset:0 30% 30% 0;border-radius:18px;background:linear-gradient(135deg,#d8ae55,#9c7424)}.abi::after{content:'';position:absolute;inset:40% 0 0 40%;border-radius:18px;background:linear-gradient(135deg,#d8ae55,#9c7424)}
+.abi img{position:relative;z-index:1;display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:14px;box-shadow:0 30px 60px -20px #000c}
+.abs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:20px}.abs button{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;border:1px solid #c89a3255;background:#ffffff08;font-weight:700;font-size:15px;transition:background .2s,transform .2s}.abs button:hover{background:#c89a3222;transform:translateY(-2px)}.abs i{font-style:normal;width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:linear-gradient(135deg,#ecc97c,#a87b1e);color:#1a1206;flex:none}
+@media(max-width:820px){.ab{grid-template-columns:1fr}.abi{max-width:420px;margin:0 auto;width:100%}}
+.vm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.vm>div{position:relative;background:light-dark(#fff,#1d2228);border:1px solid var(--ln);border-radius:20px;padding:clamp(20px,3vw,32px);overflow:hidden}
+.vm>div::after{content:'';position:absolute;inset-inline-end:-30px;bottom:-30px;width:140px;height:140px;background:${KUFIC('#c89a32')} 0 0/36px 36px;opacity:.12;transform:rotate(45deg)}
+.vm h3{font-size:clamp(24px,2.8vw,32px);font-weight:800;margin:0;display:inline-block;border-top:4px solid var(--ink);padding-top:6px}.vm h3+span{display:block;color:#c89a32;font-weight:700;margin-bottom:10px}
+.vm .v30{display:inline-flex;gap:6px;align-items:center;margin-top:8px;padding:5px 12px;border-radius:999px;background:#c89a3218;color:var(--ac);font-weight:700;font-size:13px}
+@media(max-width:760px){.vm{grid-template-columns:1fr}}
+.wy{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.wy>div{background:#ffffff07;border:1px solid #ffffff17;border-radius:20px;padding:22px}
+.wy .gp{display:inline-block;background:linear-gradient(135deg,#ecc97c,#c89a32 55%,#a87b1e);color:#1a1206;font-weight:800;padding:6px 16px;border-radius:10px;margin-bottom:12px}
+.wy ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}.wy li{display:grid;grid-template-columns:22px 1fr;gap:8px;color:#d5d9de;font-size:15.5px;line-height:1.6}.wy li::before{content:'';width:10px;height:10px;margin-top:8px;transform:rotate(45deg);background:#c89a32;border-radius:2px}
+@media(max-width:760px){.wy{grid-template-columns:1fr}}
+.dp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.dp>div{border-radius:22px;overflow:hidden;border:1px solid var(--ln);background:light-dark(#fff,#1d2228);display:grid}
+.dp .dh{padding:20px 22px;background:#22282d;color:#fff;display:flex;align-items:center;gap:12px}.dp .dh svg{width:40px;height:40px;color:#c89a32;flex:none}.dp .dh h3{margin:0;font-size:22px}
+.dp dl{margin:0;padding:18px 22px;display:grid;gap:12px}.dp dt{font-weight:800;color:var(--ac)}.dp dd{margin:2px 0 0;color:var(--mu);font-size:15px}.dp .ft2{padding:0 22px 20px}
+@media(max-width:760px){.dp{grid-template-columns:1fr}}
+.ty{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(18px,3vw,34px) clamp(10px,2vw,24px)}
+.ty button{all:unset;cursor:pointer;display:grid;justify-items:center;gap:10px;text-align:center}
+.ty .dm{width:min(100%,170px);aspect-ratio:1;position:relative}
+.ty .dm>i{position:absolute;inset:12%;transform:rotate(45deg);border-radius:18%;overflow:hidden;background:#22282d;box-shadow:0 0 0 4px #c89a32,0 18px 40px -14px #0009;transition:transform .35s,box-shadow .35s}
+.ty .dm>i>span{position:absolute;inset:-21%;transform:rotate(-45deg);display:block}.ty .dm svg{width:100%;height:100%;display:block}
+.ty button:hover .dm>i{transform:rotate(45deg) scale(1.06);box-shadow:0 0 0 4px #e7c27a,0 24px 50px -14px #c89a32aa}
+.ty .dm::after{content:'';position:absolute;inset:6%;transform:rotate(45deg);border:1.5px solid #c89a3266;border-radius:20%}
+.ty b{font-size:15.5px}.ty small{color:var(--mu);font-size:13px;max-width:20em;display:none}
+@media(min-width:900px){.ty small{display:block}}
+@media(max-width:760px){.ty{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ctabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:thin;margin-bottom:8px}
+.ctabs button{all:unset;cursor:pointer;white-space:nowrap;padding:9px 16px;border-radius:999px;border:1px solid #ffffff2e;color:#e5e8eb;font-weight:700;font-size:14px;transition:all .2s}
+.ctabs button.on{background:linear-gradient(135deg,#ecc97c,#c89a32 55%,#a87b1e);color:#1a1206;border-color:transparent}
+.cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--cw,150px),1fr));gap:clamp(10px,1.6vw,18px)}
+.cg button{all:unset;cursor:pointer;display:grid;gap:8px;justify-items:center;text-align:center}
+.cg .fr{position:relative;width:100%;border:1.6px solid #c89a32;border-radius:16px;padding:6px;background:#ffffff08;transition:transform .25s,box-shadow .25s;overflow:hidden}
+.cg .fr svg,.cg .fr img{display:block;width:100%;height:auto;border-radius:11px;aspect-ratio:var(--ca,200/260);object-fit:cover;background:#f2f2f0}
+.cg button:hover .fr{transform:translateY(-4px);box-shadow:0 18px 36px -16px #c89a32}
+.cg .cd{font:700 12.5px Inter;letter-spacing:1px;color:#e8ebee}.cg .nm{font-size:12.5px;color:#aab3bd;margin-top:-6px}
+.cg .fr .ck{position:absolute;top:10px;inset-inline-end:10px;width:26px;height:26px;border-radius:50%;background:#1d7a4c;color:#fff;display:grid;place-items:center;font-weight:800;box-shadow:0 4px 10px #0006}
+.cg.dark .fr svg,.cg.dark .fr img{background:#2b3137}
+#dTray{position:fixed;z-index:29;inset-inline:0;bottom:0;margin:0 auto;width:min(720px,calc(100% - 20px));transform:translateY(130%);transition:transform .35s cubic-bezier(.2,.8,.2,1);background:#16191ded;backdrop-filter:blur(14px);border:1px solid #c89a3266;border-radius:18px 18px 0 0;padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:flex;gap:10px;align-items:center;color:#fff}
+#dTray.on{transform:none}#dTray .chs{flex:1;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}#dTray .chs span{white-space:nowrap;font:700 12px Inter;padding:5px 9px;border-radius:8px;background:#c89a3222;color:#e7c27a;border:1px solid #c89a3255}
+#dTray b{white-space:nowrap;font-size:14px}#dTray .ib{background:#ffffff14!important;border-color:#ffffff2e!important;color:#fff!important;flex:none}
+@media(max-width:760px){#dTray{bottom:64px;border-radius:16px;width:calc(100% - 16px)}}
+.cimg{border:2px solid #c89a32;border-radius:16px;padding:8px;background:#f2f2f0;margin:10px 0}.cimg svg,.cimg img{display:block;width:100%;max-height:52vh;object-fit:contain;border-radius:10px}
+`;document.head.appendChild(st)}
+
+const rule=n=>`<div class="bz-rule">${EMB}<b></b><span>${pad(n)}</span></div>`;
+const bh=(k,en)=>`<div class="bh"><h2>${t(k)}</h2><span dir="${lang==='ar'?'ltr':'rtl'}" style="text-align:${lang==='ar'?'right':'left'}">${lang==='ar'?D.en[k]:D.ar[k]}</span></div>`;
+const TY=[['pass','cabin'],['home','home'],['hosp','hosp'],['car','car'],['dumb','dumb'],['pano','pano'],['esc','esc'],['stair','stair']];
+const tyArt=k=>{const sky='#2b3137';const S={
+ cabin:artCabin(3,true),pano:artCabin(5,false),
+ home:`<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#e9e4dc"/><rect x="0" y="150" width="200" height="50" fill="#c9b9a0"/><rect x="66" y="30" width="68" height="130" rx="4" fill="#cfd5db" stroke="#9aa3ad" stroke-width="3"/><rect x="72" y="36" width="56" height="118" fill="#8fd3ff" opacity=".55"/><rect x="40" y="96" width="20" height="54" fill="#6b4a2a"/><circle cx="160" cy="70" r="18" fill="#7aa36b"/><rect x="156" y="86" width="8" height="64" fill="#6b4a2a"/></svg>`,
+ hosp:`<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#eef3f6"/><rect x="30" y="20" width="140" height="160" fill="#dfe8ee" stroke="#9fb3c2" stroke-width="3"/><rect x="50" y="110" width="100" height="16" rx="4" fill="#fff" stroke="#9fb3c2" stroke-width="2"/><rect x="50" y="98" width="30" height="12" rx="4" fill="#cfe3f2"/><rect x="56" y="126" width="6" height="30" fill="#9fb3c2"/><rect x="138" y="126" width="6" height="30" fill="#9fb3c2"/><rect x="88" y="40" width="24" height="8" fill="#e33"/><rect x="96" y="32" width="8" height="24" fill="#e33"/></svg>`,
+ car:`<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#2b3137"/><rect x="20" y="40" width="160" height="130" fill="#3b4148" stroke="#c89a32" stroke-width="2"/><path d="M40 140 h120 l-10 -28 q-6 -14 -22 -14 h-56 q-16 0 -22 14z" fill="#c89a32"/><circle cx="66" cy="144" r="12" fill="#111"/><circle cx="134" cy="144" r="12" fill="#111"/><rect x="70" y="104" width="60" height="14" rx="3" fill="#8fd3ff" opacity=".7"/></svg>`,
+ dumb:`<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#ece8e1"/><rect x="50" y="40" width="100" height="120" fill="#cfd5db" stroke="#8d959e" stroke-width="3"/><rect x="58" y="60" width="84" height="4" fill="#8d959e"/><rect x="58" y="104" width="84" height="4" fill="#8d959e"/><circle cx="80" cy="88" r="12" fill="#f2c230"/><rect x="100" y="76" width="26" height="24" rx="3" fill="#e8574a"/><rect x="74" y="122" width="50" height="20" rx="6" fill="#fff" stroke="#bbb"/></svg>`,
+ esc:`<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#1f2a3a"/><path d="M20 170 L60 170 L150 60 L185 60" fill="none" stroke="#c9d1da" stroke-width="16" stroke-linecap="round"/><path d="M20 150 L55 150 L145 40 L185 40" fill="none" stroke="#8fd3ff" stroke-width="5" stroke-linecap="round"/>${Array.from({length:9},(_,i)=>`<line x1="${66+i*10}" y1="${160-i*12}" x2="${76+i*10}" y2="${160-i*12}" stroke="#59626c" stroke-width="3"/>`).join('')}</svg>`,
+ stair:`<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#efe9df"/>${Array.from({length:6},(_,i)=>`<rect x="${20+i*28}" y="${160-i*22}" width="${200-(20+i*28)}" height="22" fill="#c9b9a0" stroke="#a8977c"/>`).join('')}<line x1="20" y1="150" x2="190" y2="30" stroke="#8d959e" stroke-width="6"/><rect x="92" y="58" width="34" height="40" rx="6" fill="#b3262b"/><rect x="88" y="94" width="42" height="10" rx="4" fill="#7a1a1d"/></svg>`};return S[k]};
+function drawBro(){const el=document.getElementById('bro');if(!el)return;
+ const ab=[['ab1','✔'],['ab2','☎'],['ab3','⚙'],['ab4','📷']];
+ el.innerHTML=`<section class="bz bz-d rv" id="about"><div class="ab"><div>${bh('abT')}<p style="font-size:17px;line-height:1.9">${t('abP')}</p><p class="en2" dir="${lang==='ar'?'ltr':'rtl'}">${lang==='ar'?D.en.abP:D.ar.abP}</p>
+  <div class="abs">${ab.map(a=>`<button data-bro="${a[0]==='ab2'?'rep':a[0]==='ab4'?'why':'quote'}"><i>${a[1]}</i>${t(a[0])}</button>`).join('')}</div></div>
+  <div class="abi"><img src="${mediaUrl((CMS.about&&CMS.about.img)||'/img/hero.jpg')}" alt="" loading="lazy"></div></div>${rule(1)}</section>
+ <section class="bz bz-l rv" id="vision"><div class="vm"><div><h3>${t('viT')}</h3><span>${lang==='ar'?D.en.viT:D.ar.viT}</span><p>${t('viP')}</p><span class="v30">🇸🇦 ${lang==='ar'?'رؤية المملكة 2030':'Saudi Vision 2030'}</span></div><div><h3>${t('msT')}</h3><span>${lang==='ar'?D.en.msT:D.ar.msT}</span><p>${t('msP')}</p></div></div>${rule(2)}</section>
+ <section class="bz bz-d rv" id="whyb">${bh('whT')}<div class="wy"><div><span class="gp">${t('whI')}</span><ul>${[1,2,3,4,5,6].map(i=>`<li>${t('wi'+i)}</li>`).join('')}</ul></div><div><span class="gp">${t('whM')}</span><ul>${[1,2,3,4,5,6].map(i=>`<li>${t('wm'+i)}</li>`).join('')}</ul></div></div>${rule(3)}</section>
+ <section class="bz bz-l rv" id="depts">${bh('dpT')}<div class="dp">
+  <div><div class="dh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg><h3>${t('dsT')}</h3></div><dl>${[1,2,3,4].map(i=>`<div><dt>${t('ds'+i)}</dt><dd>${t('ds'+i+'p')}</dd></div>`).join('')}</dl><div class="ft2"><button class="btn" data-bro="install">${t('nQuote')}</button></div></div>
+  <div><div class="dh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg><h3>${t('dmT')}</h3></div><dl>${[1,2,3,4].map(i=>`<div><dt>${t('dm'+i)}</dt><dd>${t('dm'+i+'p')}</dd></div>`).join('')}</dl><div class="ft2"><button class="btn rd" data-bro="rep">${t('nRep')}</button> <button class="btn gh" data-bro="maint">${t('calcCta')}</button></div></div>
+ </div>${rule(4)}</section>
+ <section class="bz bz-l rv" id="types">${bh('tyT')}<p class="sample" style="margin-top:-12px">${t('tyP')}</p><div class="ty">${TY.map(([k,a])=>`<button data-ty="${k}"><div class="dm"><i><span>${tyArt(a)}</span></i></div><b>${t('ty_'+k)}</b><small>${t('typ_'+k)}</small></button>`).join('')}</div>${rule(5)}</section>
+ <section class="bz bz-d rv" id="cat">${bh('caT')}<p style="margin-top:-10px">${t('caP')}</p><div class="ctabs" id="cTabs">${CAT_KEYS.map(k=>`<button data-ck="${k}" class="${k===CATK?'on':''}">${t('k_'+k)}</button>`).join('')}</div><div id="cGrid"></div>${rule(6)}</section>`;
+ drawCat();drawTray();
+ el.querySelectorAll('.rv').forEach(s=>{if(window.IntersectionObserver){const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.08});io.observe(s)}else s.classList.add('in')})}
+const CW_={vip:'150px',std:'150px',doors:'130px',ddec:'110px',ceil:'130px',hand:'150px',floor:'130px',cop:'120px',mech:'140px',spare:'140px'},CA_={vip:'200/260',std:'200/260',doors:'120/205',ddec:'120/200',ceil:'100/70',hand:'160/100',floor:'120/90',cop:'120/200',mech:'150/170',spare:'150/170'};
+function drawCat(){const g=document.getElementById('cGrid');if(!g)return;const k=CATK,its=catItems(k),dk=['ceil','mech','spare'].includes(k);
+ g.innerHTML=`<div class="cg${dk?' dark':''}" style="--cw:${CW_[k]};--ca:${CA_[k]}">${its.map((x,i)=>`<button data-ci="${i}"><div class="fr">${itemArt(x)}${DSGN[slot(k)]&&DSGN[slot(k)].code===x.code?'<span class="ck">✓</span>':''}</div><span class="cd">${esc(x.code)}</span><span class="nm">${esc(N(x))}</span></button>`).join('')}</div>`;
+ document.querySelectorAll('#cTabs [data-ck]').forEach(b=>b.classList.toggle('on',b.dataset.ck===k))}
+function drawTray(){let tr=document.getElementById('dTray');if(!tr){tr=document.createElement('div');tr.id='dTray';document.getElementById('site').appendChild(tr)}
+ const sel=Object.entries(DSGN);tr.classList.toggle('on',sel.length>0&&!document.getElementById('site').hidden);
+ tr.innerHTML=`<b>✨ ${t('myD')}</b><div class="chs">${sel.map(([s,x])=>`<span>${esc(x.code)}</span>`).join('')}</div><button class="btn sm" id="dSend">${t('sendD')}</button><button class="ib" id="dClr" aria-label="${t('clrD')}" title="${t('clrD')}">✕</button>`}
+const itemModal=(k,i)=>{const x=catItems(k)[i];if(!x)return;const isD=DESIGN_KEYS.includes(k),inD=DSGN[slot(k)]&&DSGN[slot(k)].code===x.code;
+ show(`<h3>${esc(N(x))} · <span class="num">${esc(x.code)}</span></h3><p class="sample" style="margin:0">${t('k_'+k)}</p><div class="cimg" style="${['ceil','mech','spare'].includes(k)?'background:#2b3137':''}">${itemArt(x)}</div><div class="ft">${isD?`<button class="btn" id="imAdd">${inD?t('inD'):t('addD')}</button>`:`<button class="btn" id="imReq">${t('reqP')}</button>`}</div>`);
+ const a=document.getElementById('imAdd');if(a)a.onclick=()=>{if(inD)delete DSGN[slot(k)];else DSGN[slot(k)]={code:x.code,k,n:x.ar};saveD();drawCat();hide();toast(inD?'✕ '+x.code:'✓ '+x.code)};
+ const q=document.getElementById('imReq');if(q)q.onclick=()=>{hide();QDET=`${D.ar['k_'+k]}: ${x.ar} (${x.code})`;openSheet('quote','mod');const qd=document.getElementById('qDet');if(qd){qd.textContent=t('prAtt')+QDET;qd.hidden=false}}};
+document.addEventListener('click',e=>{if(document.getElementById('site').hidden)return;let x;
+ if((x=e.target.closest('[data-ck]'))){CATK=x.dataset.ck;drawCat();return}
+ if((x=e.target.closest('[data-ci]'))&&x.closest('#cGrid')){itemModal(CATK,+x.dataset.ci);return}
+ if((x=e.target.closest('[data-ty]'))){const k=x.dataset.ty;show(`<h3>${t('ty_'+k)}</h3><div class="cimg" style="max-width:320px;margin-inline:auto">${tyArt(TY.find(y=>y[0]===k)[1])}</div><p>${t('typ_'+k)}</p><div class="ft"><button class="btn" id="tyQ">${t('nQuote')}</button><button class="btn gh" id="tyC">${t('nCat')}</button></div>`);
+  document.getElementById('tyQ').onclick=()=>{hide();QDET=`${D.ar['ty_'+k]}`;openSheet('quote','install');const qd=document.getElementById('qDet');if(qd){qd.textContent=t('prAtt')+QDET;qd.hidden=false}};
+  document.getElementById('tyC').onclick=()=>{hide();document.getElementById('cat').scrollIntoView({behavior:'smooth'})};return}
+ if((x=e.target.closest('[data-bro]'))){const v=x.dataset.bro;if(v==='rep')openSheet('rep');else if(v==='why')document.getElementById('whyb').scrollIntoView({behavior:'smooth'});else openSheet('quote',v==='quote'?'maint':v);return}
+ if(e.target.closest('#dClr')){DSGN={};saveD();drawCat();return}
+ if(e.target.closest('#dSend')){QDET=t('dsgnAtt')+Object.values(DSGN).map(v=>`${D.ar['k_'+v.k]}: ${v.code}`).join(' · ');openSheet('quote','install');const qd=document.getElementById('qDet');if(qd){qd.textContent=QDET;qd.hidden=false}return}
+});
+/* site wiring: container, hide superseded sections, nav links, redraw with language */
+{const emg=document.querySelector('#site .emg');if(emg)emg.insertAdjacentHTML('afterend','<div id="bro"></div>');
+ ['cabs','parts','why'].forEach(id=>{const s=document.getElementById(id);if(s)s.hidden=true});
+ const nav=document.querySelector('#site nav');if(nav){nav.insertAdjacentHTML('afterbegin','<a href="#about" data-t="nAbout"></a><a href="#types" data-t="nTypes"></a><a href="#cat" data-t="nCat"></a>');const oc=nav.querySelector('a[href="#cabs"]');if(oc)oc.remove()}
+ BRO.draw=drawBro}
+/* CMS: catalogue editor */
+const catCms=()=>{const k=F.ccat||'vip';CW.cat=CW.cat||{};if(!CW.cat[k])CW.cat[k]=JSON.parse(JSON.stringify(CAT_DEF[k]));const its=CW.cat[k];
+ return `<div class="pnl" style="margin-bottom:14px"><h3>${t('cCat')}</h3><p class="sample">${t('cCatP')}</p><div class="chips">${CAT_KEYS.map(c=>`<button data-ccat="${c}" class="${c===k?'on':''}">${t('k_'+c)}</button>`).join('')}</div>
+ <div style="display:flex;gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap"><b>${t('nAbout')}:</b><img src="${mediaUrl((CW.about&&CW.about.img)||'/img/hero.jpg')}" style="height:54px;border-radius:8px"><label class="btn gh sm">📷 ${t('cUp')}<input type="file" accept="image/*" data-cab hidden></label></div></div>
+ <div class="bar2"><button class="btn gh" id="cAddI">+ ${t('cAddI')}</button><button class="btn gh" id="cRst">${t('cRestore')}</button></div>
+ <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px">${its.map((x,i)=>`<div class="pnl" style="padding:12px;${x.off?'opacity:.5':''}"><div style="border:1.5px solid #c89a32;border-radius:12px;padding:5px;background:${['ceil','mech','spare'].includes(k)?'#2b3137':'#f2f2f0'};max-height:190px;overflow:hidden;display:grid;place-items:center">${itemArt(x).replace('<svg','<svg style="max-height:176px;width:auto;max-width:100%"').replace('<img','<img style="max-height:176px;max-width:100%;object-fit:contain"')}</div>
+  <label class="l">${t('cCode')}</label><input class="f" dir="ltr" data-cm="cat.${k}.${i}.code" value="${esc(x.code)}"><label class="l">${t('cAr')}</label><input class="f" data-cm="cat.${k}.${i}.ar" value="${esc(x.ar)}"><label class="l">${t('cEn')}</label><input class="f" dir="ltr" data-cm="cat.${k}.${i}.en" value="${esc(x.en)}">
+  <div class="ft" style="flex-wrap:wrap"><label class="btn sm">📷 ${t('cUp')}<input type="file" accept="image/*" data-cu="${i}" hidden></label><button class="btn sm gh" data-chd="${i}">${x.off?t('cShow'):t('cHide')}</button><button class="btn sm rd" data-cdl="${i}">${t('cDel')}</button></div></div>`).join('')}</div>`};
+document.getElementById('main').addEventListener('change',async e=>{if(view!=='cms'||F.cms!=='k')return;const k=F.ccat||'vip';
+ const u=e.target.closest('[data-cu]'),ab=e.target.closest('[data-cab]');if(!u&&!ab)return;const f=e.target.files[0];if(!f)return;toast(t('iUp'));
+ try{const p=await upImg(f);if(ab){CW.about={...(CW.about||{}),img:p}}else{CW.cat[k][+u.dataset.cu].img=p}CDIRTY=true;toast(t('iUpOk'));drawAdmin()}catch(x){toast(t('chErr'))}});
+document.getElementById('main').addEventListener('click',e=>{if(view!=='cms'||F.cms!=='k')return;const k=F.ccat||'vip';let x;
+ if((x=e.target.closest('[data-ccat]'))){F.ccat=x.dataset.ccat;drawAdmin();return}
+ if(e.target.closest('#cAddI')){const its=CW.cat[k];its.push({code:(its[0]?its[0].code.replace(/[0-9]+$/,''):'X-')+String(its.length+1).padStart(2,'0'),ar:'',en:'',g:its[0]&&its[0].g?its[0].g:null});CDIRTY=true;drawAdmin();return}
+ if(e.target.closest('#cRst')){CW.cat[k]=JSON.parse(JSON.stringify(CAT_DEF[k]));CDIRTY=true;drawAdmin();return}
+ if((x=e.target.closest('[data-chd]'))){const it=CW.cat[k][+x.dataset.chd];it.off=!it.off;CDIRTY=true;drawAdmin();return}
+ if((x=e.target.closest('[data-cdl]'))){CW.cat[k].splice(+x.dataset.cdl,1);CDIRTY=true;drawAdmin();return}});
+BRO.cms=catCms;
+
+}
 
 /* live SLA clock */
 setInterval(()=>{tickets.filter(isOpen).forEach(x=>x.mins++);if(!app.hidden&&(view==='dash'||view==='tickets')&&mdl.hidden)drawAdmin()},60000);
