@@ -29,9 +29,9 @@ h1,h2,h3{line-height:1.1;margin:0}
 <script src="/digits-en.js"></script>
 <style>@font-face{font-family:'Great Vibes';src:url(/fonts/greatvibes.woff2) format('woff2');font-display:swap}@font-face{font-family:'Cinzel';font-weight:600;src:url(/fonts/cinzel600.woff2) format('woff2');font-display:swap}
 .hbrand{display:grid;justify-items:center;text-align:center;gap:4px;padding:18px 12px 6px;width:100%}
-.hbrand img{height:clamp(54px,9vw,84px);width:auto;filter:drop-shadow(0 8px 24px #000a);margin-bottom:6px}
+.hbrand .bx{display:inline-grid;justify-items:stretch;text-align:center;gap:6px}.hbrand .bx img{width:0;min-width:100%;height:auto;filter:drop-shadow(0 8px 24px #000a);margin-bottom:4px}
 .hbrand h1{margin:0;font-size:clamp(30px,6vw,52px);font-weight:800;line-height:1.2;background:linear-gradient(180deg,#fff 30%,#e7c27a);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hbrand .en{font-family:'Cinzel',serif;font-weight:600;letter-spacing:.32em;font-size:clamp(15px,2.6vw,22px);color:#e7c27a;margin-inline-start:.32em}
+.hbrand .en{font-family:'Cinzel',serif;font-weight:600;letter-spacing:.2em;font-size:clamp(25px,6vw,41px);line-height:1.2;color:#e7c27a;margin-inline-start:.2em;white-space:nowrap}
 .hbrand .tg{font-family:'Great Vibes',cursive;font-size:clamp(34px,7vw,60px);line-height:1.15;color:#f3dfae;text-shadow:0 4px 24px #c89a3266;margin-top:6px;direction:ltr}
 .hbrand .ln{width:min(220px,50%);height:1px;background:linear-gradient(90deg,transparent,#c89a32,transparent);margin:6px 0}
 .hero .htx{display:none!important}.hero .ind2{display:none!important}.hero{grid-template-columns:1fr!important;justify-items:center}.hero .vis{width:min(100%,460px);margin-inline:auto}</style>
@@ -243,7 +243,7 @@ footer b{color:#f2f3f4}
 #site nav a{font-size:14px}
 </style>
 <section class="hero">
-  <div class="hbrand"><img src="/img/logo.png" alt="Platinumlift"><h1>المصاعد البلاتينية</h1><span class="en">PLATINUMLIFT</span><span class="ln"></span><span class="tg">The Top is Our Destination</span></div>
+  <div class="hbrand"><div class="bx"><img src="/img/logo.png" alt="Platinumlift"><h1>المصاعد البلاتينية</h1><span class="en">PLATINUMLIFT</span></div><span class="ln"></span><span class="tg">The Top is Our Destination</span></div>
   <div class="htx" hidden>
     <span class="pill"><i></i><span id="live"></span></span>
     <h1 data-t="heroT"></h1>
