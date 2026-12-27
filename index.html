@@ -1383,7 +1383,14 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!sheetEl.hidden)clo
   requestAnimationFrame(loop)};requestAnimationFrame(loop)}
  window.__flrShow=show}
 
-setInterval(()=>{if(ME&&document.visibilityState==='visible'&&(!tapp.hidden||!app.hidden))loadOps(true)},30000);
+/* screen rest: five untouched minutes = no server calls; the first touch or mouse move wakes it and loads the latest (Ghufran, 27 Dec 2026) */
+let nxAt=Date.now(),nxEl=null,nxRestAt=0,nxPos=null;const nxOn=()=>ME&&(!tapp.hidden||!app.hidden);
+const nxWake=p=>{nxAt=Date.now();if(!nxEl)return;nxEl.remove();nxEl=null;if(p){const s=e=>{e.stopPropagation();e.preventDefault()};addEventListener('click',s,{capture:true,once:true});setTimeout(()=>removeEventListener('click',s,{capture:true}),700)}if(nxOn())loadOps(true)};
+['pointerdown','touchstart','mousedown'].forEach(e=>addEventListener(e,()=>nxWake(1),{passive:true,capture:true}));addEventListener('wheel',()=>nxWake(),{passive:true,capture:true});
+addEventListener('keydown',e=>{if(nxEl){e.preventDefault();e.stopPropagation()}nxWake()},true);
+addEventListener('mousemove',e=>{const ok=nxPos&&Math.abs(e.clientX-nxPos[0])+Math.abs(e.clientY-nxPos[1])>=4&&(!nxEl||Date.now()-nxRestAt>1500);nxPos=[e.clientX,e.clientY];if(ok)nxWake()},{passive:true,capture:true});
+setInterval(()=>{if(nxEl||!nxOn()||Date.now()-nxAt<300000)return;nxRestAt=Date.now();nxEl=document.createElement('div');nxEl.id='nxRest';nxEl.style.cssText='position:fixed;inset:0;z-index:2147483000;background:rgba(6,10,20,.95);display:grid;place-items:center;text-align:center;color:#d9dde6;font-size:20px;font-weight:600;line-height:1.7;cursor:pointer;padding:24px';nxEl.textContent=document.documentElement.lang==='en'?'☾ Resting — tap anywhere to continue':'☾ النظام في وضع الراحة — المس الشاشة للمتابعة';document.body.appendChild(nxEl)},15000);
+setInterval(()=>{if(!nxEl&&ME&&document.visibilityState==='visible'&&(!tapp.hidden||!app.hidden))loadOps(true)},30000);
 
 /* ============ WOW layer ============ */
 {const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
