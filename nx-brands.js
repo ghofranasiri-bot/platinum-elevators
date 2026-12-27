@@ -13,21 +13,71 @@
       .filter(function (x) { return (x.host || []).map(function (h) { return h.replace(/^www\./, ''); }).indexOf(host) < 0; });
   }
   function lang() { var l = (document.documentElement.lang || 'ar').slice(0, 2); return l === 'ar' ? 'ar' : 'en'; }
-  var css = '.nxb-wrap{direction:ltr;overflow:hidden;position:relative;height:42px;display:flex;align-items:center;'
+  var css = '.nxb-wrap{direction:ltr;overflow-x:auto;overflow-y:hidden;position:relative;height:42px;display:flex;align-items:center;'
+    + 'scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;touch-action:pan-x pan-y;cursor:grab;'
     + 'background:rgba(8,14,40,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid rgba(231,195,107,.28);'
     + '-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}'
+    + '.nxb-wrap::-webkit-scrollbar{display:none}.nxb-wrap.nxb-drag{cursor:grabbing}.nxb-wrap.nxb-drag .nxb-i{pointer-events:none}'
     + '.nxb-fixed{position:fixed;left:0;right:0;bottom:0;z-index:40}'
-    + '.nxb-track{display:flex;gap:10px;width:max-content;animation:nxb-run var(--nxb-d,60s) linear infinite;padding:0 5px}'
-    + '.nxb-wrap:hover .nxb-track{animation-play-state:paused}'
-    + '.nxb-i{flex:none;display:flex;align-items:center;justify-content:center;height:30px;min-width:30px;padding:3px 10px;border-radius:10px;'
+    + '.nxb-track{display:flex;gap:10px;width:max-content;padding:0 5px}'
+    + '.nxb-i{flex:none;display:flex;align-items:center;justify-content:center;height:30px;min-width:30px;padding:3px 10px;border-radius:10px;-webkit-user-drag:none;user-select:none;'
     + 'background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);opacity:.82;transition:opacity .2s,transform .2s,border-color .2s;text-decoration:none}'
-    + '.nxb-i:hover,.nxb-i:focus-visible{opacity:1;transform:translateY(-1px);border-color:rgba(231,195,107,.6)}'
-    + '.nxb-i img{display:block;max-height:22px;max-width:92px;width:auto;height:auto}'
-    + '@keyframes nxb-run{to{transform:translateX(-50%)}}'
-    + '@media (prefers-reduced-motion:reduce){.nxb-track{animation:none}.nxb-wrap{overflow-x:auto}}'
+    + '.nxb-i:focus-visible{opacity:1;border-color:rgba(231,195,107,.6)}'
+    + '@media (hover:hover){.nxb-i:hover{opacity:1;transform:translateY(-1px);border-color:rgba(231,195,107,.6)}}'
+    + '.nxb-i img{display:block;max-height:22px;max-width:92px;width:auto;height:auto;pointer-events:none;-webkit-user-drag:none}'
     + 'html.nxb-on body{padding-bottom:42px}'
     + '@media print{.nxb-wrap{display:none!important}}';
   var el, items;
+  /* حركة الشريط: يمشي لحاله ببطء، والمستخدم يسحبه يمين ويسار بإصبعه أو بالماوس أو بعجلة الماوس،
+     ويرجع يمشي لحاله بعد ثانيتين من آخر لمسة. الدوران بلا نهاية: القائمة مكررة مرتين ونرجع نص المسافة. */
+  function motion() {
+    var SPEED = 28, pos = el.scrollLeft, last = 0, hold = 0, hover = false, drag = null, moved = false;
+    var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var finePtr = window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches;
+    function half() { return el.scrollWidth / 2; }
+    function wrap() {
+      var h = half(); if (h <= el.clientWidth) return;
+      if (el.scrollLeft >= h) { el.scrollLeft -= h; pos = el.scrollLeft; }
+      else if (el.scrollLeft <= 0) { el.scrollLeft += h; pos = el.scrollLeft; }
+    }
+    function busy() { hold = Date.now() + 2200; }
+    function frame(t) {
+      var dt = last ? Math.min(64, t - last) : 0; last = t;
+      if (!still && !drag && !hover && Date.now() > hold && el.style.display !== 'none' && !document.hidden) {
+        if (Math.abs(el.scrollLeft - pos) > 2) pos = el.scrollLeft; /* المستخدم حرّكه: نكمل من مكانه */
+        pos += SPEED * dt / 1000; el.scrollLeft = pos; wrap();
+      } else pos = el.scrollLeft;
+      requestAnimationFrame(frame);
+    }
+    el.addEventListener('scroll', function () { if (drag || Date.now() < hold) wrap(); }, { passive: true });
+    ['touchstart', 'touchmove', 'wheel'].forEach(function (e) { el.addEventListener(e, busy, { passive: true }); });
+    el.addEventListener('touchend', busy, { passive: true });
+    if (finePtr) {
+      el.addEventListener('mouseenter', function () { hover = true; });
+      el.addEventListener('mouseleave', function () { hover = false; busy(); });
+    }
+    /* سحب بالماوس (اللمس يسحب لحاله من المتصفح) */
+    el.addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      drag = { x: e.clientX, s: el.scrollLeft }; moved = false;
+    });
+    window.addEventListener('pointermove', function (e) {
+      if (!drag) return;
+      var dx = e.clientX - drag.x;
+      if (!moved && Math.abs(dx) > 5) { moved = true; el.classList.add('nxb-drag'); }
+      if (moved) { el.scrollLeft = drag.s - dx; wrap(); drag.s = el.scrollLeft + dx; }
+    });
+    window.addEventListener('pointerup', function () {
+      if (!drag) return; drag = null; busy();
+      setTimeout(function () { el.classList.remove('nxb-drag'); }, 0);
+    });
+    el.addEventListener('click', function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+    /* الرجوع للصفحة من زر الرجوع (bfcache) أو من تبويب ثاني: يكمل الحركة */
+    window.addEventListener('pageshow', function () { hover = false; drag = null; last = 0; busy(); hold = Date.now() + 600; });
+    document.addEventListener('visibilitychange', function () { last = 0; hover = false; });
+    window.addEventListener('blur', function () { hover = false; });
+    requestAnimationFrame(function () { el.scrollLeft = pos = 1; requestAnimationFrame(frame); });
+  }
   function build() {
     if (el || !items || !items.length) return;
     var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
@@ -36,11 +86,12 @@
     el.setAttribute('role', 'navigation'); el.setAttribute('aria-label', lang() === 'ar' ? 'شركات NEXORA' : 'NEXORA companies');
     var one = items.map(function (x) {
       var n = lang() === 'ar' ? x.ar : x.en;
-      return '<a class="nxb-i" href="' + x.url + '" target="_blank" rel="noopener" title="' + n + '"><img src="' + BASE + x.logo + '" alt="' + n + '" loading="lazy" decoding="async"></a>';
+      return '<a class="nxb-i" href="' + x.url + '" target="_blank" rel="noopener" draggable="false" title="' + n + '"><img src="' + BASE + x.logo + '" alt="' + n + '" decoding="async" draggable="false"></a>';
     }).join('');
-    el.innerHTML = '<div class="nxb-track" style="--nxb-d:' + Math.max(30, items.length * 4.5) + 's">' + one + one.replace(/<a /g, '<a aria-hidden="true" tabindex="-1" ') + '</div>';
+    el.innerHTML = '<div class="nxb-track">' + one + one.replace(/<a /g, '<a aria-hidden="true" tabindex="-1" ') + '</div>';
     (slot || document.body).appendChild(el);
     tick();
+    motion();
   }
   function visible() {
     if (!show) return true;
