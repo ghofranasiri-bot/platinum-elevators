@@ -27,7 +27,10 @@
     + '.nxb-i{flex:none;display:flex;align-items:center;justify-content:center;height:30px;min-width:30px;padding:3px 10px;border-radius:10px;-webkit-user-drag:none;user-select:none;'
     + 'background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);opacity:.82;transition:opacity .2s,transform .2s,border-color .2s;text-decoration:none}'
     + '.nxb-i:focus-visible{opacity:1;border-color:rgba(231,195,107,.6)}'
-    + '@media (hover:hover){.nxb-i:hover{opacity:1;transform:translateY(-1px);border-color:rgba(231,195,107,.6)}}'
+    + '@media (hover:hover){.nxb-i:hover{opacity:1;transform:scale(1.12);border-color:rgba(231,195,107,.6)}}'
+    + '.nxb-tip{position:fixed;z-index:45;pointer-events:none;padding:4px 10px;border-radius:8px;font:600 12px/1.4 system-ui,"Segoe UI",Tahoma,sans-serif;white-space:nowrap;'
+    + 'color:#f3e3b3;background:rgba(8,14,40,.92);border:1px solid rgba(231,195,107,.45);box-shadow:0 4px 14px rgba(0,0,0,.35);opacity:0;transform:translate(-50%,4px);transition:opacity .15s,transform .15s}'
+    + '.nxb-tip.on{opacity:1;transform:translate(-50%,0)}'
     + '.nxb-i img{display:block;max-height:22px;max-width:92px;width:auto;height:auto;pointer-events:none;-webkit-user-drag:none}'
     + 'html.nxb-on body{padding-bottom:42px}'
     + '@media print{.nxb-wrap{display:none!important}}';
@@ -95,8 +98,26 @@
     }).join('');
     el.innerHTML = '<div class="nxb-track">' + one + one.replace(/<a /g, '<a aria-hidden="true" tabindex="-1" ') + '</div>';
     (slot || document.body).appendChild(el);
+    tip();
     tick();
     motion();
+  }
+  /* اسم الشركة يطلع تحت الشعار لما الماوس عليه (وفوقه لو الشريط تحت الشاشة وما فيه مكان) */
+  function tip() {
+    if (!(window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches)) return;
+    var t = document.createElement('div'); t.className = 'nxb-tip'; t.setAttribute('aria-hidden', 'true'); document.body.appendChild(t);
+    function hide() { t.classList.remove('on'); }
+    el.addEventListener('mouseover', function (e) {
+      var a = e.target.closest && e.target.closest('.nxb-i'); if (!a || el.classList.contains('nxb-drag')) return hide();
+      t.textContent = a.getAttribute('title') || '';
+      var r = a.getBoundingClientRect(), h = t.offsetHeight || 24, below = r.bottom + 6 + h <= innerHeight;
+      t.style.left = Math.max(60, Math.min(innerWidth - 60, r.left + r.width / 2)) + 'px';
+      t.style.top = (below ? r.bottom + 6 : r.top - h - 6) + 'px';
+      t.classList.add('on');
+    });
+    el.addEventListener('mouseleave', hide);
+    window.addEventListener('pointerdown', hide, true);
+    window.addEventListener('scroll', hide, { passive: true });
   }
   function visible() {
     if (!show) return true;
@@ -107,7 +128,7 @@
   function tick() {
     if (!el) return;
     var v = visible();
-    el.style.display = v ? '' : 'none';
+    el.style.display = v ? '' : 'none'; if (!v) { var tp = document.querySelector('.nxb-tip'); if (tp) tp.classList.remove('on'); }
     document.documentElement.classList.toggle('nxb-on', v && el.classList.contains('nxb-fixed'));
   }
   function start(raw) { items = list(raw); if (document.body) build(); else document.addEventListener('DOMContentLoaded', build); }
