@@ -10,14 +10,18 @@
   var host = location.hostname.replace(/^www\./, '');
   function list(raw) {
     return raw.map(function (x) { return Array.isArray(x) ? { id: x[0], ar: x[1], en: x[2], url: x[3], logo: x[4], host: x[5] } : x; })
-      .filter(function (x) { return (x.host || []).map(function (h) { return h.replace(/^www\./, ''); }).indexOf(host) < 0; });
+      .filter(function (x) { return x && SAFE_URL.test(String(x.url || '')) && SAFE_LOGO.test(String(x.logo || '')) && String(x.logo).indexOf('..') < 0; })
+      .filter(function (x) { return (Array.isArray(x.host) ? x.host : []).map(function (h) { return String(h).replace(/^www\./, ''); }).indexOf(host) < 0; });
   }
+  /* القائمة جاية من موقع ثاني (nexora-sa.net) وتنحط في صفحة الدخول: كل نص يتنظّف، والرابط https بس، والشعار اسم ملف بس */
+  var SAFE_URL = /^https:\/\/[^\s"'<>]+$/i, SAFE_LOGO = /^[A-Za-z0-9._-]+$/;
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
   function lang() { var l = (document.documentElement.lang || 'ar').slice(0, 2); return l === 'ar' ? 'ar' : 'en'; }
   var css = '.nxb-wrap{direction:ltr;overflow-x:auto;overflow-y:hidden;position:relative;height:42px;display:flex;align-items:center;'
     + 'scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;touch-action:pan-x pan-y;cursor:grab;'
     + 'background:rgba(8,14,40,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid rgba(231,195,107,.28);'
     + '-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}'
-    + '.nxb-wrap::-webkit-scrollbar{display:none}.nxb-wrap.nxb-drag{cursor:grabbing}.nxb-wrap.nxb-drag .nxb-i{pointer-events:none}'
+    + '.nxb-wrap{scroll-behavior:auto!important;scroll-snap-type:none!important}.nxb-wrap::-webkit-scrollbar{display:none}.nxb-wrap.nxb-drag{cursor:grabbing}.nxb-wrap.nxb-drag .nxb-i{pointer-events:none}'
     + '.nxb-fixed{position:fixed;left:0;right:0;bottom:0;z-index:40}'
     + '.nxb-track{display:flex;gap:10px;width:max-content;padding:0 5px}'
     + '.nxb-i{flex:none;display:flex;align-items:center;justify-content:center;height:30px;min-width:30px;padding:3px 10px;border-radius:10px;-webkit-user-drag:none;user-select:none;'
@@ -28,8 +32,9 @@
     + 'html.nxb-on body{padding-bottom:42px}'
     + '@media print{.nxb-wrap{display:none!important}}';
   var el, items;
-  /* حركة الشريط: يمشي لحاله ببطء، والمستخدم يسحبه يمين ويسار بإصبعه أو بالماوس أو بعجلة الماوس،
-     ويرجع يمشي لحاله بعد ثانيتين من آخر لمسة. الدوران بلا نهاية: القائمة مكررة مرتين ونرجع نص المسافة. */
+  /* حركة الشريط (قرار غفران 29 ديسمبر 2026): يمشي بنفس السرعة دايمًا، ويوقف بس والماوس فوقه،
+     وأول ما يطلع الماوس يكمل من نفس مكانه فورًا بدون انتظار. اللمس والعجلة يسحبونه ويرجع يمشي بعد ثانيتين.
+     الدوران بلا نهاية: القائمة مكررة مرتين ونرجع نص المسافة. */
   function motion() {
     var SPEED = 28, pos = el.scrollLeft, last = 0, hold = 0, hover = false, drag = null, moved = false;
     var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -42,7 +47,7 @@
     }
     function busy() { hold = Date.now() + 2200; }
     function frame(t) {
-      var dt = last ? Math.min(64, t - last) : 0; last = t;
+      var dt = last ? Math.min(250, t - last) : 0; last = t;
       if (!still && !drag && !hover && Date.now() > hold && el.style.display !== 'none' && !document.hidden) {
         if (Math.abs(el.scrollLeft - pos) > 2) pos = el.scrollLeft; /* المستخدم حرّكه: نكمل من مكانه */
         pos += SPEED * dt / 1000; el.scrollLeft = pos; wrap();
@@ -54,7 +59,7 @@
     el.addEventListener('touchend', busy, { passive: true });
     if (finePtr) {
       el.addEventListener('mouseenter', function () { hover = true; });
-      el.addEventListener('mouseleave', function () { hover = false; busy(); });
+      el.addEventListener('mouseleave', function () { hover = false; hold = 0; last = 0; pos = el.scrollLeft; });
     }
     /* سحب بالماوس (اللمس يسحب لحاله من المتصفح) */
     el.addEventListener('pointerdown', function (e) {
@@ -68,7 +73,7 @@
       if (moved) { el.scrollLeft = drag.s - dx; wrap(); drag.s = el.scrollLeft + dx; }
     });
     window.addEventListener('pointerup', function () {
-      if (!drag) return; drag = null; busy();
+      if (!drag) return; drag = null; if (!finePtr) busy();
       setTimeout(function () { el.classList.remove('nxb-drag'); }, 0);
     });
     el.addEventListener('click', function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
@@ -85,8 +90,8 @@
     el = document.createElement('div'); el.className = 'nxb-wrap' + (slot ? '' : ' nxb-fixed');
     el.setAttribute('role', 'navigation'); el.setAttribute('aria-label', lang() === 'ar' ? 'شركات NEXORA' : 'NEXORA companies');
     var one = items.map(function (x) {
-      var n = lang() === 'ar' ? x.ar : x.en;
-      return '<a class="nxb-i" href="' + x.url + '" target="_blank" rel="noopener" draggable="false" title="' + n + '"><img src="' + BASE + x.logo + '" alt="' + n + '" decoding="async" draggable="false"></a>';
+      var n = esc(lang() === 'ar' ? x.ar : x.en);
+      return '<a class="nxb-i" href="' + esc(x.url) + '" target="_blank" rel="noopener" draggable="false" title="' + n + '"><img src="' + esc(BASE + x.logo) + '" alt="' + n + '" decoding="async" draggable="false"></a>';
     }).join('');
     el.innerHTML = '<div class="nxb-track">' + one + one.replace(/<a /g, '<a aria-hidden="true" tabindex="-1" ') + '</div>';
     (slot || document.body).appendChild(el);
