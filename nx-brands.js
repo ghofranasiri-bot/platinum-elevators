@@ -21,7 +21,7 @@
     + 'scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;touch-action:pan-x pan-y;cursor:grab;'
     + 'background:rgba(8,14,40,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid rgba(231,195,107,.28);'
     + '-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}'
-    + '.nxb-wrap{scroll-behavior:auto!important;scroll-snap-type:none!important}.nxb-wrap::-webkit-scrollbar{display:none}.nxb-wrap.nxb-drag{cursor:grabbing}.nxb-wrap.nxb-drag .nxb-i{pointer-events:none}'
+    + '.nxb-wrap{-webkit-user-select:none;user-select:none;scroll-behavior:auto!important;scroll-snap-type:none!important}.nxb-wrap::-webkit-scrollbar{display:none}.nxb-wrap.nxb-drag{cursor:grabbing}.nxb-wrap.nxb-drag .nxb-i{pointer-events:none}'
     + '.nxb-fixed{position:fixed;left:0;right:0;bottom:0;z-index:40}'
     + '.nxb-track{display:flex;gap:10px;width:max-content;padding:0 5px}'
     + '.nxb-i{flex:none;display:flex;align-items:center;justify-content:center;height:30px;min-width:30px;padding:3px 10px;border-radius:10px;-webkit-user-drag:none;user-select:none;'
@@ -48,7 +48,7 @@
       if (el.scrollLeft >= h) { el.scrollLeft -= h; pos = el.scrollLeft; }
       else if (el.scrollLeft <= 0) { el.scrollLeft += h; pos = el.scrollLeft; }
     }
-    function busy() { hold = Date.now() + 2200; }
+    function busy() { hold = Date.now() + 2000; }
     function frame(t) {
       var dt = last ? Math.min(250, t - last) : 0; last = t;
       if (!still && !drag && !hover && Date.now() > hold && el.style.display !== 'none' && !document.hidden) {
@@ -65,6 +65,8 @@
       el.addEventListener('mouseleave', function () { hover = false; hold = 0; last = 0; pos = el.scrollLeft; });
     }
     /* سحب بالماوس (اللمس يسحب لحاله من المتصفح) */
+    /* بدونها المتصفح يسحب الرابط نفسه بدل الشريط، فالسحب بالماوس ما يتحرك */
+    el.addEventListener('dragstart', function (e) { e.preventDefault(); });
     el.addEventListener('pointerdown', function (e) {
       if (e.pointerType !== 'mouse' || e.button !== 0) return;
       drag = { x: e.clientX, s: el.scrollLeft }; moved = false;
