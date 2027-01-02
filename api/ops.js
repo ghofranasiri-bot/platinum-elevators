@@ -6,8 +6,27 @@ const MNA = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو',
 const now = () => new Date().toISOString();
 // the invoice line ZATCA receives: a parts invoice keeps its own text, a prepaid invoice names its months
 const lineName = (inv, n, pre) => { if (inv.desc) return ((pre || '') + String(inv.desc)).slice(0, 200); const m = new Date(inv.m); return `${pre || ''}عقد صيانة مصاعد — ${+inv.pre > 1 ? `${+inv.pre} شهر من ${MNA[m.getMonth()]} ${m.getFullYear()}` : `${MNA[m.getMonth()]} ${m.getFullYear()}`} (${n} مصعد)`; };
+// the buyer ZATCA gets: a business (VAT number, or a 10-digit commercial registration when it is not VAT-registered) has a full tax invoice
+const buyerOf = c => { const cr = /^\d{10}$/.test(c.cr || '') ? c.cr : null; return c.vat || cr ? { name: c.legal || c.ar, vat: c.vat || null, crn: c.vat ? null : cr, street: c.street, bno: c.bno, district: c.district, city: c.city || 'جدة', zip: c.zip } : null; };
+const badBuyer = b => b && !(b.street && /^\d{4}$/.test(b.bno || '') && /^\d{5}$/.test(b.zip || '') && b.district);
+const xmlPath = (no, icv) => `zatca/inv/${no}-${String(icv).padStart(8, '0')}.xml`;
+const putXml = (no, icv, xml) => put(xmlPath(no, icv), xml, { access: 'private', addRandomSuffix: false, allowOverwrite: true, contentType: 'application/xml' });
+const readXml = async no => { const { list, get } = require('@vercel/blob'), l = await list({ prefix: 'zatca/inv/' + no + '-' }); if (!l.blobs.length) return null; const last = l.blobs.sort((x, y) => x.pathname < y.pathname ? 1 : -1)[0], g = await get(last.pathname, { access: 'private' }); return new Response(g.stream).text(); };
+const qrOf = (xml, qr) => { const m = xml.match(/<cbc:ID>QR<\/cbc:ID>\s*<cac:Attachment>\s*<cbc:EmbeddedDocumentBinaryObject[^>]*>([^<]+)</); return m ? m[1] : qr; };
+// signs and sends, or sends again what ZATCA has not received yet; the document is stored before it leaves
+async function zGo(z, cur, no, make, mark) {
+  let r;
+  if (cur && cur.pend && cur.env === z.env && cur.hash) { const xml = await readXml(no); if (xml) r = await ZT.resendInvoice(z, { xml, hash: cur.hash, uuid: cur.uuid, icv: cur.icv, simp: cur.simp, qr: cur.qr }); }
+  if (!r) r = await ZT.sendInvoice(z, make(), async d => {
+    await ZT.saveZ(z); await putXml(no, d.icv, d.xml);
+    await mark({ ok: false, pend: true, st: 'PENDING', simp: d.simp, uuid: d.uuid, icv: d.icv, hash: d.hash, at: new Date().toISOString(), env: z.env, qr: d.simp ? d.qr : undefined, msgs: [] }); // on the invoice before it leaves: a cut in the middle sends the same document again
+  });
+  if (r.ok) await putXml(no, r.icv, r.xml);
+  // a simplified invoice may be printed with its signed QR while it waits; a full one needs ZATCA's stamp
+  return { ok: r.ok, ...(r.pend ? { pend: true } : {}), st: r.st, simp: r.simp, uuid: r.uuid, icv: r.icv, hash: r.hash, at: r.at, env: z.env, qr: r.ok || (r.pend && r.simp) ? qrOf(r.xml, r.qr) : undefined, msgs: r.msgs.slice(0, 8) };
+}
 const nm = (users, u) => { const x = users.find(y => y.u === u); return x ? x.n : (TECH_NAMES[u] || { ar: u, en: u }); };
-module.exports = async (req, res) => {
+const handler = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   const s = await read(req);
   if (!s) return res.status(401).json({ ok: false });
@@ -24,10 +43,23 @@ module.exports = async (req, res) => {
     if (a === 'zxml') {
       if (!admin) return res.status(403).end();
       const no = String(req.query.no || ''); if (!/^[A-Za-z0-9-]{3,30}$/.test(no)) return res.status(400).end();
-      const { list, get } = require('@vercel/blob'); const r = await list({ prefix: 'zatca/inv/' + no + '-' }); if (!r.blobs.length) return res.status(404).end();
-      const last = r.blobs.sort((x, y) => x.pathname < y.pathname ? 1 : -1)[0], g = await get(last.pathname, { access: 'private' });
+      const xml = await readXml(no); if (!xml) return res.status(404).end();
       res.setHeader('Content-Type', 'application/xml; charset=utf-8'); res.setHeader('Content-Disposition', `attachment; filename="${no}.xml"`);
-      return res.send(Buffer.from(await new Response(g.stream).arrayBuffer()));
+      return res.send(Buffer.from(xml));
+    }
+    // one accepted invoice or credit note, to make the PDF/A-3 that carries ZATCA's XML (einv-pdf.js in the browser)
+    if (a === 'zdoc') {
+      if (!admin) return res.status(403).json({ ok: false });
+      const no = String(req.query.no || ''), cn = no.startsWith('CN-'), bz = await loadBiz(), doc = bz.doc || {}, inv = (doc.invoices || []).find(i => i.no === (cn ? no.slice(3) : no)), m = inv && (cn ? inv.cn : inv.z);
+      if (!(m && m.ok)) return res.status(404).json({ ok: false });
+      const xml = await readXml(no); if (!xml) return res.status(404).json({ ok: false });
+      const tag = (k, x = xml) => { const y = x.match(new RegExp(`<cbc:${k}(?: [^>]*)?>([^<]*)</cbc:${k}>`)); return y ? y[1].replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&amp;/g, '&') : ''; };
+      const part = n => (xml.match(new RegExp(`<cac:${n}>[\\s\\S]*?</cac:${n}>`)) || [''])[0], S = part('AccountingSupplierParty'), B = part('AccountingCustomerParty');
+      const ad = x => ({ building: tag('BuildingNumber', x), street: tag('StreetName', x), district: tag('CitySubdivisionName', x), city: tag('CityName', x), postal: tag('PostalZone', x) });
+      const c = (doc.clients || []).find(x => x.id === inv.c) || {}, sa = ad(S), vat = tag('CompanyID', S), date = tag('IssueDate'), time = tag('IssueTime').slice(0, 8);
+      const lines = (xml.match(/<cac:InvoiceLine>[\s\S]*?<\/cac:InvoiceLine>/g) || []).map(l => ({ desc: tag('Name', l), qty: +tag('InvoicedQuantity', l), price: +tag('PriceAmount', l), vat_rate: +tag('Percent', l), net: +tag('LineExtensionAmount', l), vat: +tag('TaxAmount', l), total: +tag('RoundingAmount', l) }));
+      return res.json({ ok: true, xml, file: `${vat}_${date.replace(/-/g, '')}T${time.replace(/:/g, '')}_${no}`, seller: { name: tag('RegistrationName', S), vat, crn: tag('ID', (S.match(/<cac:PartyIdentification>[\s\S]*?<\/cac:PartyIdentification>/) || [''])[0]), address: [sa.building, sa.street, sa.district, sa.city, sa.postal].filter(Boolean).join('، ') },
+        invoice: { kind: 'sale', no, doc_type: cn ? 'credit' : 'invoice', simplified: !!m.simp, date: tag('ActualDeliveryDate') || date, time, issue_date: date, issue_time: time, lines, subtotal: +tag('TaxExclusiveAmount'), vat: +tag('TaxAmount'), total: +tag('TaxInclusiveAmount'), party: B.includes('RegistrationName') ? tag('RegistrationName', B) : c.legal || c.ar || '', party_vat: tag('CompanyID', B), party_cr: tag('ID', (B.match(/<cac:PartyIdentification>[\s\S]*?<\/cac:PartyIdentification>/) || [''])[0]), party_addr: B.includes('CityName') ? ad(B) : null, orig_no: cn ? inv.no : '', reason: cn ? m.reason : '', qr: m.qr || qrOf(xml, '') } });
     }
     // contract profitability: field time and parts per site over the last 12 months (jobs keep the whole history; the
     // regular feed only sends the last week)
@@ -81,7 +113,7 @@ module.exports = async (req, res) => {
       if (bad.length) return res.status(400).json({ ok: false, e: 'bad', bad });
       const env = ['sandbox', 'simulation', 'production'].includes(b.env) ? b.env : 'sandbox';
       const z = await ZT.loadZ();
-      if (z.env !== env || (z.cfg && z.cfg.vat && z.cfg.vat !== cfg.vat)) { delete z.key; delete z.prod; z.icv = 0; z.pih = ZT.PIH0; z.onboardedAt = null; z.steps = null; }
+      ZT.switchEnv(z, env, cfg.vat);
       z.cfg = cfg; z.env = env; await ZT.saveZ(z);
       return res.json({ ok: true, z: ZT.pub(z) });
     }
@@ -103,13 +135,10 @@ module.exports = async (req, res) => {
       if (!inv) return res.status(404).json({ ok: false });
       if (inv.z && inv.z.ok && inv.z.env === z.env) return res.status(409).json({ ok: false, e: 'sent', z: inv.z });
       const c = (doc.clients || []).find(x => x.id === inv.c) || {}, n = (doc.elevators || []).filter(e => e.c === c.id).length || 1, m = new Date(inv.m);
-      const buyer = c.vat ? { name: c.legal || c.ar, vat: c.vat, crn: null, street: c.street, bno: c.bno, district: c.district, city: c.city || 'جدة', zip: c.zip } : null;
-      if (buyer && !(buyer.street && /^\d{4}$/.test(buyer.bno || '') && /^\d{5}$/.test(buyer.zip || '') && buyer.district)) return res.status(400).json({ ok: false, e: 'buyer' });
-      const r = await ZT.sendInvoice(z, { no: inv.no, supply: String(inv.m).slice(0, 10), buyer, lines: [{ name: lineName(inv, n), qty: 1, price: +inv.a }] });
-      const { put } = require('@vercel/blob');
-      await put(`zatca/inv/${inv.no}-${String(r.icv).padStart(8, '0')}.xml`, r.xml, { access: 'private', addRandomSuffix: false, contentType: 'application/xml' });
-      const qrm = r.xml.match(/<cbc:ID>QR<\/cbc:ID>\s*<cac:Attachment>\s*<cbc:EmbeddedDocumentBinaryObject[^>]*>([^<]+)</);
-      inv.z = { ok: r.ok, st: r.st, simp: r.simp, uuid: r.uuid, icv: r.icv, a: +inv.a, at: r.at, env: z.env, qr: qrm ? qrm[1] : r.qr, msgs: r.msgs.slice(0, 8) };
+      const buyer = buyerOf(c);
+      if (badBuyer(buyer)) return res.status(400).json({ ok: false, e: 'buyer' });
+      const r = await zGo(z, inv.z, inv.no, () => ({ no: inv.no, supply: String(inv.m).slice(0, 10), buyer, lines: [{ name: lineName(inv, n), qty: 1, price: +inv.a }] }), async m => { inv.z = { ...m, a: +inv.a }; await saveBiz(bz); });
+      inv.z = { ...r, a: +inv.a };
       await saveBiz(bz); await ZT.saveZ(z);
       return res.json({ ok: r.ok, z: inv.z, ver: bz.ver });
     }
@@ -126,13 +155,11 @@ module.exports = async (req, res) => {
       if (inv.cn && inv.cn.ok) return res.status(409).json({ ok: false, e: 'credited', cn: inv.cn });
       const c = (doc.clients || []).find(x => x.id === inv.c) || {}, n = (doc.elevators || []).filter(e => e.c === c.id).length || 1, m = new Date(inv.m);
       // the buyer exactly as on the original: a B2B (cleared) invoice needs a B2B credit note
-      const buyer = inv.z.simp ? null : { name: c.legal || c.ar, vat: c.vat, crn: null, street: c.street, bno: c.bno, district: c.district, city: c.city || 'جدة', zip: c.zip };
-      if (buyer && !(buyer.vat && buyer.street && /^\d{4}$/.test(buyer.bno || '') && /^\d{5}$/.test(buyer.zip || '') && c.district)) return res.status(400).json({ ok: false, e: 'buyer' });
+      const buyer = inv.z.simp ? null : buyerOf(c);
+      if (!inv.z.simp && (!buyer || badBuyer(buyer))) return res.status(400).json({ ok: false, e: 'buyer' });
       const cno = 'CN-' + inv.no;
-      const r = await ZT.sendInvoice(z, { no: cno, kind: '381', ref: inv.no, reason, supply: String(inv.m).slice(0, 10), buyer, lines: [{ name: lineName(inv, n, 'إشعار دائن — '), qty: 1, price: +inv.a }] });
-      const { put } = require('@vercel/blob');
-      await put(`zatca/inv/${cno}-${String(r.icv).padStart(8, '0')}.xml`, r.xml, { access: 'private', addRandomSuffix: false, contentType: 'application/xml' });
-      inv.cn = { no: cno, ok: r.ok, st: r.st, simp: r.simp, uuid: r.uuid, icv: r.icv, at: r.at, env: z.env, reason, by: me, msgs: r.msgs.slice(0, 8) };
+      const r = await zGo(z, inv.cn, cno, () => ({ no: cno, kind: '381', ref: inv.no, reason, supply: String(inv.m).slice(0, 10), buyer, lines: [{ name: lineName(inv, n, 'إشعار دائن — '), qty: 1, price: +inv.z.a || +inv.a }] }), async m => { inv.cn = { no: cno, ...m, reason, by: me }; await saveBiz(bz); });
+      inv.cn = { no: cno, ...r, reason, by: me };
       // accepted by ZATCA = the invoice is cancelled: the ledger reverses revenue, VAT and the receivable on this date
       // an unpaid invoice leaves collections; a paid one keeps its receipt and the client is owed a refund
       if (r.ok) { inv.void = r.at.slice(0, 10); if (inv.st !== 'paid') inv.st = 'void'; }
@@ -329,3 +356,4 @@ module.exports = async (req, res) => {
     default: return res.status(400).json({ ok: false });
   }
 };
+module.exports = Object.assign(handler, { zGo });

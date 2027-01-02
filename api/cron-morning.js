@@ -1,5 +1,5 @@
 const { loadUsers } = require('./_auth');
-const { day, loadState, saveState, ensureToday, pushTo, loadBiz } = require('./_ops');
+const { day, loadState, saveState, ensureToday, pushTo, loadBiz, saveBiz } = require('./_ops');
 const left = iso => Math.round((new Date(iso) - new Date(day() + 'T00:00:00')) / 864e5);
 module.exports = async (req, res) => {
   if (!process.env.CRON_SECRET || req.headers.authorization !== `Bearer ${process.env.CRON_SECRET}`) return res.status(401).end();
@@ -39,6 +39,25 @@ module.exports = async (req, res) => {
       }
     }
   } catch (e) { }
+  // ZATCA: what has not reached it is sent again (a simplified invoice has 24 hours), and the certificate is renewed before it ends
+  try {
+    const ZT = require('./_zatca'), { zGo } = require('./ops'), z = await ZT.loadZ(), bz = await loadBiz();
+    if (z.prod && bz.doc && !bz.doc.demo) {
+      let n = 0;
+      for (const i of bz.doc.invoices || []) {
+        let down = false;
+        if (i.z && i.z.pend && i.z.env === z.env && i.z.hash) { i.z = { ...(await zGo(z, i.z, i.no, () => { throw new Error('no document'); })), a: i.z.a }; n++; down = i.z.pend; }
+        if (!down && i.cn && i.cn.pend && i.cn.env === z.env && i.cn.hash) {
+          i.cn = { no: i.cn.no, reason: i.cn.reason, by: i.cn.by, ...(await zGo(z, i.cn, i.cn.no, () => { throw new Error('no document'); })) }; n++; down = i.cn.pend;
+          if (i.cn.ok) { i.void = i.cn.at.slice(0, 10); if (i.st !== 'paid') i.st = 'void'; }
+        }
+        if (down || n >= 20) break; // still down: tomorrow, or the send button
+      }
+      if (n) await saveBiz(bz);
+      const d = z.certTill && z.env === 'production' ? Math.ceil((Date.parse(z.certTill) - Date.now()) / 864e5) : 999;
+      if ([60, 30, 7, 3, 1].includes(d)) await pushTo(st, (await loadUsers()).filter(x => (x.r || 'admin') === 'admin' && !x.off).map(x => x.u), { title: 'شهادة الربط مع الزكاة 🔔', body: `تنتهي بعد ${d} يوم — جدّدها برمز جديد من منصة فاتورة`, url: '/admin#finance' });
+    }
+  } catch (e) { console.error('zatca morning', e.message); }
   await saveState(st);
   res.json({ ok: true, techs: techs.length, renew: ren });
 };

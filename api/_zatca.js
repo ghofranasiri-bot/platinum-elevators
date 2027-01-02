@@ -42,7 +42,7 @@ const NS = 'xmlns="urn:oasis:names:specification:ubl:schema:xsd:Invoice-2" xmlns
 const party = p => `<cac:Party>${p.crn ? `<cac:PartyIdentification><cbc:ID schemeID="${p.idType || 'CRN'}">${x(p.crn)}</cbc:ID></cac:PartyIdentification>` : ''}<cac:PostalAddress>${p.street ? `<cbc:StreetName>${x(p.street)}</cbc:StreetName>` : ''}${p.bno ? `<cbc:BuildingNumber>${x(p.bno)}</cbc:BuildingNumber>` : ''}${p.district ? `<cbc:CitySubdivisionName>${x(p.district)}</cbc:CitySubdivisionName>` : ''}${p.city ? `<cbc:CityName>${x(p.city)}</cbc:CityName>` : ''}${p.zip ? `<cbc:PostalZone>${x(p.zip)}</cbc:PostalZone>` : ''}<cac:Country><cbc:IdentificationCode>SA</cbc:IdentificationCode></cac:Country></cac:PostalAddress>${p.vat ? `<cac:PartyTaxScheme><cbc:CompanyID>${x(p.vat)}</cbc:CompanyID><cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:PartyTaxScheme>` : `<cac:PartyTaxScheme><cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:PartyTaxScheme>`}<cac:PartyLegalEntity><cbc:RegistrationName>${x(p.name)}</cbc:RegistrationName></cac:PartyLegalEntity></cac:Party>`;
 // d: {id, uuid, date:'YYYY-MM-DD', time:'HH:mm:ss', simplified, kind:'388'|'381'|'383', ref, reason, icv, pih, seller, buyer, lines:[{name, qty, price}]}
 function buildXML(d, ublExt = '', qr = '') {
-  const L = d.lines.map((l, i) => { const net = l.qty * l.price, vat = net * 0.15; return { ...l, i: i + 1, net, vat }; });
+  const L = d.lines.map((l, i) => { const net = +m2(l.qty * l.price), vat = net * 0.15; return { ...l, i: i + 1, net, vat }; });
   const net = L.reduce((s, l) => s + l.net, 0), vat = L.reduce((s, l) => s + +m2(l.vat), 0), tot = +m2(net) + +m2(vat);
   const note = d.kind !== '388';
   return `<Invoice ${NS}>${ublExt}<cbc:ProfileID>reporting:1.0</cbc:ProfileID><cbc:ID>${x(d.id)}</cbc:ID><cbc:UUID>${d.uuid}</cbc:UUID><cbc:IssueDate>${d.date}</cbc:IssueDate><cbc:IssueTime>${d.time}</cbc:IssueTime><cbc:InvoiceTypeCode name="${d.simplified ? '0200000' : '0100000'}">${d.kind}</cbc:InvoiceTypeCode><cbc:DocumentCurrencyCode>SAR</cbc:DocumentCurrencyCode><cbc:TaxCurrencyCode>SAR</cbc:TaxCurrencyCode>`
@@ -65,7 +65,7 @@ function certInfo(certB64) {
   const top = derRead(der), tbs = derRead(der, top.s), alg = derRead(der, tbs.e), sig = derRead(der, alg.e);
   return { der, issuer: c.issuer.split('\n').reverse().join(', '), serial: BigInt('0x' + c.serialNumber).toString(), spki: c.publicKey.export({ type: 'spki', format: 'der' }), certSig: der.slice(sig.s + 1, sig.e) };
 }
-const qrTLV = arr => Buffer.concat(arr.map((v, i) => { const b = Buffer.isBuffer(v) ? v : Buffer.from(String(v), 'utf8'); return Buffer.concat([Buffer.from([i + 1, b.length]), b]); })).toString('base64');
+const qrTLV = arr => Buffer.concat(arr.map((v, i) => { const b = Buffer.isBuffer(v) ? v : Buffer.from(String(v), 'utf8'); return Buffer.concat([Buffer.from([i + 1]), dlen(b.length), b]); })).toString('base64'); // above 127 bytes the length takes the long form
 const DSNS = 'xmlns:ds="http://www.w3.org/2000/09/xmldsig#"';
 // SignedProperties must be byte-identical to the form ZATCA re-hashes (indented, ds namespace on each ds element when hashing)
 const signedProps = (time, certHash, ci, forHash) => {
@@ -84,7 +84,7 @@ function signInvoice(d, keyPem, certB64) {
   const certHash = Buffer.from(sha(Buffer.from(certB64, 'utf8')).toString('hex')).toString('base64');
   const now = new Date(), time = now.toISOString().slice(0, 19);
   const spHash = Buffer.from(sha(Buffer.from(signedProps(time, certHash, ci, true), 'utf8')).toString('hex')).toString('base64');
-  const L = d.lines.reduce((s, l) => s + l.qty * l.price, 0), vat = d.lines.reduce((s, l) => s + +m2(l.qty * l.price * 0.15), 0);
+  const L = d.lines.reduce((s, l) => s + +m2(l.qty * l.price), 0), vat = d.lines.reduce((s, l) => s + +m2(+m2(l.qty * l.price) * 0.15), 0);
   const qa = [d.seller.name, d.seller.vat, `${d.date}T${d.time}`, m2(+m2(L) + vat), m2(vat), hash, sig, ci.spki];
   if (d.simplified) qa.push(ci.certSig);
   const qr = qrTLV(qa);
@@ -135,19 +135,41 @@ async function onboard(z, otp) {
   steps.push({ k: 'pcsid', ok: true });
   const pcert = Buffer.from(r3.j.binarySecurityToken, 'base64').toString();
   let till = null; try { till = new crypto.X509Certificate(Buffer.from(pcert, 'base64')).validTo; } catch (e) { }
-  Object.assign(z, { key: enc(keyPem), prod: { token: r3.j.binarySecurityToken, secret: enc(r3.j.secret) }, egs, icv: 0, pih: PIH0, onboardedAt: new Date().toISOString(), certTill: till, steps });
+  Object.assign(z, { key: enc(keyPem), prod: { token: r3.j.binarySecurityToken, secret: enc(r3.j.secret) }, egs, icv: z.icv || 0, pih: z.pih || PIH0, onboardedAt: new Date().toISOString(), certTill: till, steps });
   return { ok: true, steps };
 }
-// send one invoice: standard (B2B with buyer VAT) -> clearance, otherwise simplified -> reporting
-async function sendInvoice(z, inv) {
-  const env = z.env || 'sandbox', keyPem = dec(z.key), cert = Buffer.from(z.prod.token, 'base64').toString(), auth = { token: z.prod.token, secret: dec(z.prod.secret) };
-  const now = new Date(Date.now() + 3 * 36e5), simp = !inv.buyer || !inv.buyer.vat;
-  const d = { id: inv.no, uuid: crypto.randomUUID(), date: now.toISOString().slice(0, 10), time: now.toISOString().slice(11, 19), supply: inv.supply, simplified: simp, kind: inv.kind || '388', ref: inv.ref, reason: inv.reason, icv: (z.icv || 0) + 1, pih: z.pih || PIH0, seller: seller(z.cfg), buyer: inv.buyer || null, lines: inv.lines };
-  const s = signInvoice(d, keyPem, cert);
-  const r = await zfetch(env, simp ? '/invoices/reporting/single' : '/invoices/clearance/single', { invoiceHash: s.hash, uuid: d.uuid, invoice: Buffer.from(s.xml).toString('base64') }, { auth, clearance: !simp });
-  const st = r.j && (r.j.clearanceStatus || r.j.reportingStatus), ok = r.ok && (st === 'CLEARED' || st === 'REPORTED');
-  if (ok || (r.status === 202)) { z.icv = d.icv; z.pih = s.hash; }
-  const xmlOut = r.j && r.j.clearedInvoice ? Buffer.from(r.j.clearedInvoice, 'base64').toString('utf8') : s.xml;
-  return { ok: ok || r.status === 202, st: st || ('HTTP ' + r.status), simp, uuid: d.uuid, hash: s.hash, icv: d.icv, msgs: msgs(r.j), xml: xmlOut, qr: s.qr, at: new Date().toISOString() };
+// each environment keeps its own counter: going to the trial and back never restarts the official one
+function switchEnv(z, env, vat) {
+  const key = (e, v) => e + ':' + v, was = z.env || 'sandbox', had = z.cfg && z.cfg.vat;
+  if (was === env && (!had || had === vat)) return;
+  z.chains = z.chains || {}; if (had) z.chains[key(was, had)] = { icv: z.icv || 0, pih: z.pih || PIH0 };
+  const c = z.chains[key(env, vat)] || { icv: 0, pih: PIH0 };
+  delete z.key; delete z.prod; z.icv = c.icv; z.pih = c.pih; z.onboardedAt = null; z.steps = null; z.certTill = null;
 }
-Object.assign(module.exports, { loadZ, saveZ, pub, onboard, sendInvoice });
+// what ZATCA's answer means. pending = it never judged the document (network, its outage, sign-in): the same signed
+// document is sent again. Anything else that is not accepted = rejected: its correction is a new document
+const outcome = (http, resend) => (http === 200 || http === 202 || (http === 409 && resend) ? 'ok' : !http || http >= 500 || [401, 403, 408, 429].includes(http) ? 'pending' : 'rejected');
+async function post(z, { hash, uuid, xml, simp }) {
+  try { return await zfetch(z.env || 'sandbox', simp ? '/invoices/reporting/single' : '/invoices/clearance/single', { invoiceHash: hash, uuid, invoice: Buffer.from(xml).toString('base64') }, { auth: { token: z.prod.token, secret: dec(z.prod.secret) }, clearance: !simp }); }
+  catch (e) { return { status: 0, ok: false, j: null, txt: 'network: ' + e.message }; }
+}
+const settle = (r, d, resend) => {
+  const o = outcome(r.status, resend), st = r.j && (r.j.clearanceStatus || r.j.reportingStatus), m = msgs(r.j);
+  if (o !== 'ok' && !m.length) m.push(String(r.txt || 'HTTP ' + r.status).slice(0, 300));
+  return { ok: o === 'ok', pend: o === 'pending', st: o === 'pending' ? 'PENDING' : st || ('HTTP ' + r.status), simp: d.simp, uuid: d.uuid, hash: d.hash, icv: d.icv, msgs: m, xml: r.j && r.j.clearedInvoice ? Buffer.from(r.j.clearedInvoice, 'base64').toString('utf8') : d.xml, qr: d.qr, at: new Date().toISOString() };
+};
+// send one invoice: standard (a business buyer: VAT number or commercial registration) -> clearance, otherwise simplified -> reporting.
+// The signed document takes its place in the chain and is stored by keep() BEFORE it is sent: ZATCA counts a rejected one too,
+// and a counter is never used twice
+async function sendInvoice(z, inv, keep) {
+  const keyPem = dec(z.key), cert = Buffer.from(z.prod.token, 'base64').toString();
+  const now = new Date(Date.now() + 3 * 36e5), simp = !inv.buyer || !(inv.buyer.vat || inv.buyer.crn);
+  const d = { id: inv.no, uuid: crypto.randomUUID(), date: now.toISOString().slice(0, 10), time: now.toISOString().slice(11, 19), supply: inv.supply, simplified: simp, kind: inv.kind || '388', ref: inv.ref, reason: inv.reason, icv: (z.icv || 0) + 1, pih: z.pih || PIH0, seller: seller(z.cfg), buyer: inv.buyer || null, lines: inv.lines };
+  const s = signInvoice(d, keyPem, cert), doc = { ...s, uuid: d.uuid, icv: d.icv, simp };
+  z.icv = d.icv; z.pih = s.hash;
+  await keep(doc);
+  return settle(await post(z, doc), doc, false);
+}
+// a document ZATCA has not received: exactly the same one again
+const resendInvoice = async (z, doc) => settle(await post(z, doc), doc, true);
+Object.assign(module.exports, { loadZ, saveZ, pub, onboard, sendInvoice, resendInvoice, switchEnv, outcome });
