@@ -5,6 +5,18 @@ const RE = /^photos\/[A-Za-z0-9-]+\/(before|after|sign)-\d+\.jpg$/;
 // Staff see any job photo; a client with a portal link (k) sees only photos of his own buildings' visits.
 module.exports = async (req, res) => {
   const p = String(req.query.p || '');
+  const CT = /^contracts\/[A-Za-z0-9-]{1,20}\/\d+\.(pdf|jpg|png)$/.exec(p);
+  if (CT) { // archived contract copies: admins only
+    const s0 = await read(req);
+    if (!s0 || s0.c || (s0.user.r || 'admin') !== 'admin') return res.status(401).end();
+    const g0 = await get(p, { access: 'private' });
+    if (!g0 || g0.statusCode !== 200) return res.status(404).end();
+    res.setHeader('Content-Type', CT[1] === 'pdf' ? 'application/pdf' : CT[1] === 'png' ? 'image/png' : 'image/jpeg');
+    res.setHeader('Content-Disposition', 'inline');
+    res.setHeader('Cache-Control', 'private, max-age=3600');
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    return res.send(Buffer.from(await new Response(g0.stream).arrayBuffer()));
+  }
   if (!RE.test(p)) return res.status(400).end();
   const s = await read(req);
   if (!s || s.c) {

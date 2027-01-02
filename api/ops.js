@@ -45,6 +45,16 @@ module.exports = async (req, res) => {
       return res.json({ ok: true, by });
     }
     if (a === 'audit') { if (!admin) return res.status(403).json({ ok: false }); const bz = await loadBiz(); return res.json({ ok: true, audit: (bz.audit || []).slice(-400).reverse() }); }
+    if (a === 'sched') { // monthly maintenance schedule grouped by district (techs + admins)
+      const bz = await loadBiz(), d = bz.doc; if (!d) return res.json({ ok: true, ym: day().slice(0, 7), items: [] });
+      const ym = /^\d{4}-\d{2}$/.test(req.query.ym || '') ? req.query.ym : day().slice(0, 7);
+      const T = d.techs || [];
+      const items = (d.elevators || []).map(e => {
+        const c = (d.clients || []).find(x => x.id === e.c) || {}, v = (d.visits || []).find(x => x.e === e.id && String(x.d).startsWith(ym)) || {}, tk = T[v.tech != null ? v.tech : e.tech] || {};
+        return { e: e.id, c: { ar: c.ar || '', en: c.en || '' }, dist: c.district || '', ph: c.ph || '', cp: c.cp || '', tech: { ar: tk.ar || '', en: tk.en || '', u: tk.u || '' }, d: v.d || '', st: v.st === 'done' ? 'done' : 'open', reason: v.reason || '', at: v.at || '', by: v.byN || '' };
+      });
+      return res.json({ ok: true, ym, items, ver: bz.ver || 0 });
+    }
     if (a === 'biz') { if (!admin) return res.status(403).json({ ok: false }); const bz = await loadBiz(); return res.json({ ok: true, ver: bz.ver || 0, doc: bz.doc || null }); }
     if (dirty) await saveState(st);
     const d = day();
@@ -138,6 +148,30 @@ module.exports = async (req, res) => {
       const m = await r.json().catch(() => ({}));
       if (!r.ok) return res.status(502).json({ ok: false, e: 'ai' });
       return res.json({ ok: true, text: (m.content || []).filter(x => x.type === 'text').map(x => x.text).join('\n') });
+    }
+    case 'ctDoc': { // archive a copy of an elevator's contract (PDF or photo) — admins only, private storage
+      if (!admin) return res.status(403).json({ ok: false });
+      const e = String(b.e || ''); if (!/^[A-Za-z0-9-]{1,20}$/.test(e)) return res.status(400).json({ ok: false });
+      const m = String(b.data || '').match(/^data:(application\/pdf|image\/jpeg|image\/png);base64,(.+)$/);
+      if (!m) return res.status(400).json({ ok: false, e: 'type' });
+      const buf = Buffer.from(m[2], 'base64');
+      if (buf.length > 3.2e6) return res.status(413).json({ ok: false, e: 'size' });
+      const ext = m[1] === 'application/pdf' ? 'pdf' : m[1] === 'image/png' ? 'png' : 'jpg';
+      const p = `contracts/${e}/${Date.now()}.${ext}`;
+      await put(p, buf, { access: 'private', addRandomSuffix: false, contentType: m[1] });
+      return res.json({ ok: true, p });
+    }
+    case 'visit': { // technician on site: mark an elevator's monthly visit done / not done (with reason)
+      const e = String(b.e || ''), ym = /^\d{4}-\d{2}$/.test(b.ym || '') ? b.ym : day().slice(0, 7), st = b.st === 'done' ? 'done' : 'miss', reason = String(b.reason || '').trim().slice(0, 200);
+      if (st === 'miss' && !reason) return res.status(400).json({ ok: false, e: 'reason' });
+      const bz = await loadBiz(), d = bz.doc; if (!d || !(d.elevators || []).some(x => x.id === e)) return res.status(404).json({ ok: false });
+      d.visits = d.visits || []; let v = d.visits.find(x => x.e === e && String(x.d).startsWith(ym));
+      if (!v) { const el = d.elevators.find(x => x.id === e); v = { e, d: ym + '-' + day().slice(8, 10), tech: el.tech }; d.visits.push(v); }
+      const users = await require('./_auth').loadUsers(), u = users.find(x => x.u === me);
+      v.st = st === 'done' ? 'done' : (String(v.d) < day() ? 'overdue' : 'pending'); v.reason = st === 'done' ? '' : reason; v.at = new Date().toISOString(); v.by = me; v.byN = u && u.n ? u.n.ar : me;
+      if (st === 'done' && ym === day().slice(0, 7)) v.d = day();
+      const ver = await saveBiz(bz);
+      return res.json({ ok: true, ver });
     }
     case 'bizSave': {
       if (!admin) return res.status(403).json({ ok: false });
